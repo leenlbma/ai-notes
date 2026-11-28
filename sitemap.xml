@@ -2,6 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://leenlbma.github.io/ai-notes/</loc></url>
   <url><loc>https://leenlbma.github.io/ai-notes/en/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/11-shopping-agent-cognition/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/10-shopping-agent-future/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/09-shopping-agent-product/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/08-shopping-agent-data-eval/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/07-shopping-agent-engineering/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/06-shopping-agent-training/</loc></url>
+  <url><loc>https://leenlbma.github.io/ai-notes/posts/05-shopping-agent-overview/</loc></url>
   <url><loc>https://leenlbma.github.io/ai-notes/posts/04-cairn-agent-control/</loc></url>
   <url><loc>https://leenlbma.github.io/ai-notes/posts/03-garden-vs-track/</loc></url>
   <url><loc>https://leenlbma.github.io/ai-notes/posts/02-ai-nihilism/</loc></url>

@@ -6,6 +6,13 @@
 
 ## 文章（中文）
 
+- [11 · 电商架构师的 Agent 认知升级](https://leenlbma.github.io/ai-notes/posts/11-shopping-agent-cognition/): 传统电商架构师面向 Agent 时代的七个认知转变：从人点页面到机器读接口，从流程写死到意图驱动。
+- [10 · 购物 Agent 的未来](https://leenlbma.github.io/ai-notes/posts/10-shopping-agent-future/): 结合业界进展与最佳实践：模型、工程、数据、产品四个维度，购物 Agent 会往哪里走。
+- [09 · 购物助手 Agent 产品视角](https://leenlbma.github.io/ai-notes/posts/09-shopping-agent-product/): 同一个购物助手，产品设计、运营、商家三方各要做什么，又如何分工协作。
+- [08 · 购物助手 Agent 数据与评测](https://leenlbma.github.io/ai-notes/posts/08-shopping-agent-data-eval/): 数据从哪来、轨迹怎么筛怎么洗；离线、在线与人工评测如何分工，指标怎么定才不被刷分骗到。
+- [07 · 购物助手 Agent 工程实现](https://leenlbma.github.io/ai-notes/posts/07-shopping-agent-engineering/): Agent 框架怎么选、Harness 怎么设计：主循环、工具调度、上下文管理与支付护栏。
+- [06 · 电商购物助手 Agent 训练 · 给资深工程师的直觉课](https://leenlbma.github.io/ai-notes/posts/06-shopping-agent-training/): Agent 模型怎么训：数据、SFT、强化学习、评测与常见坑，写给不懂算法的资深工程师，零公式。
+- [05 · 购物 Agent 系列总览 · 七篇串成一套课](https://leenlbma.github.io/ai-notes/posts/05-shopping-agent-overview/): 从消费者的六个真实痛点出发：购物 Agent 是什么、它如何回应这些需求，以及六篇正文如何串成一套完整的课。
 - [04 · 造山的人](https://leenlbma.github.io/ai-notes/posts/04-cairn-agent-control/): 《孤山独影》的画面和玩法，让我想认识做出它的人。读完他们的访谈，也想聊聊自己在做的 Agent。
 - [03 · 在囚徒困境里，种一座花园](https://leenlbma.github.io/ai-notes/posts/03-garden-vs-track/): 从 43 万部微短剧说起：当 AI 让所有人都能更快，我们如何走出囚徒困境？赛道思维与花园思维。
 - [02 · 我理解的“AI 时代虚无主义”](https://leenlbma.github.io/ai-notes/posts/02-ai-nihilism/): 从《博德之门3》的修改器说起：当 AI 让创造变得廉价，我们究竟热爱创造，还是热爱自己比别人更擅长创造？

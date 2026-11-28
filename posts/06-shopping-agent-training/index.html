@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>电商购物助手 Agent 训练 · 给资深工程师的直觉课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --card:#ffffff; --line:#e5e2dc; --line2:#d6d2c9; --ink:#171a21; --ink2:#3d4452; --mut:#6b7280; --faint:#9aa0ad;
+  --acc:#e85d26; --acc-bg:#fff1ea; --acc-ink:#9a3406; --teal:#0e7c6b; --teal-bg:#e6f4f1; --teal-ink:#075e51;
+  --amber:#b7791f; --amber-bg:#fdf3d7; --red:#c2410c; --red-bg:#fef0e8; --blue:#1d4ed8; --blue-bg:#e8eefc;
+  --code-bg:#171a21; --code-ink:#e8eaf0; --radius:14px;
+  --surface:#ffffff; --surface2:#f4f4f2; --muted:#6b7280;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12151c; --bg2:#171b24; --card:#1b202c; --line:#2a303f; --line2:#363e50; --ink:#eceef2; --ink2:#c3c8d3; --mut:#9aa3b2; --faint:#6b7486;
+  --acc:#ff7a45; --acc-bg:#3a2115; --acc-ink:#ffb38f; --teal:#2dd4bf; --teal-bg:#12332e; --teal-ink:#7ee8d8;
+  --amber:#fbbf24; --amber-bg:#332a10; --red:#fb923c; --red-bg:#331d0e; --blue:#93b4fd; --blue-bg:#1c2a4d;
+  --code-bg:#0b0e14; --code-ink:#dbe1ee;
+  --surface:#1b202c; --surface2:#171b24; --muted:#9aa3b2; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--acc)}
+button{min-height:44px;cursor:pointer;font:inherit}
+h2{font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;margin:6px 0 10px}
+h3{font-size:17px;font-weight:700;margin:26px 0 8px}
+p{margin:8px 0;color:var(--ink2)}
+.small{font-size:13px;color:var(--mut)}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc);font-weight:600}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-ink);background:var(--acc-bg);padding:6px 12px;border-radius:999px}
+.hero-sub{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.03em;margin-top:10px}
+
+/* hero */
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:900;line-height:1.18;margin:18px 0 14px;letter-spacing:-.01em}
+.hero .lead{font-size:17px;color:var(--ink2);max-width:680px;margin:0}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:640px){.hero-grid{grid-template-columns:1fr}}
+.analogy{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.analogy b{color:var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:38px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);text-decoration:none;font-size:13.5px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+
+section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:none}
+.sec-head{margin-bottom:18px}
+.sec-head p{color:var(--mut);max-width:680px}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.compare{grid-template-columns:1fr}}
+.cmp{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:18px}
+.cmp.agent{border:2px solid var(--acc)}
+.cmp h3{font-size:17px}
+.cmp ul{margin:8px 0 0;padding-left:20px}
+.cmp li{margin:4px 0}
+.loopviz{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0;font-family:"JetBrains Mono",monospace;font-size:12px}
+.loopviz .node{border:1px solid var(--line);background:var(--bg2);border-radius:6px;padding:5px 9px}
+.loopviz .node.hot{border-color:var(--acc);color:var(--acc);font-weight:600}
+.loopviz .arr{color:var(--mut)}
+
+/* pipeline */
+.pipe-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:760px){.pipe-btns{grid-template-columns:repeat(2,1fr)}}
+.pipe-btn{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:12px 10px;text-align:left;color:var(--ink)}
+.pipe-btn .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.pipe-btn .nm{font-weight:700;font-size:15px;display:block}
+.pipe-btn .en{font-size:11px;color:var(--mut);font-family:"JetBrains Mono",monospace}
+.pipe-btn.active{border-color:var(--acc);background:var(--acc-bg);box-shadow:inset 0 0 0 1px var(--acc)}
+.pipe-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:22px}
+.pipe-panel h3{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);margin:2px 2px 2px 0}
+.tag.t{background:var(--teal-bg);border-color:transparent;color:var(--teal);font-weight:600}
+.tag.a{background:var(--amber-bg);border-color:transparent;color:var(--amber);font-weight:600}
+
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.gloss{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.gloss{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:14px 16px}
+.gcard .term{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px}
+.gcard .cn{color:var(--acc);font-weight:700;font-size:14px}
+.gcard p{font-size:14px;color:var(--mut);margin:6px 0 0}
+
+/* trajectory */
+.traj{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.traj-head{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.traj-body{padding:20px;min-height:230px}
+.traj-step{display:none}
+.traj-step.show{display:block}
+.badge{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.badge.think{background:var(--blue-bg);color:var(--blue)}
+.badge.act{background:var(--acc-bg);color:var(--acc-ink)}
+.badge.obs{background:var(--teal-bg);color:var(--teal)}
+.badge.done{background:var(--acc);color:#fff}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;margin:14px 0;white-space:pre-wrap;word-break:break-word}
+.traj-nav{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.traj-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600}
+.traj-nav button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--acc)}
+
+/* code / reward */
+input[type=range]{width:100%;min-height:36px;accent-color:var(--acc)}
+.slider-row{margin:14px 0}
+.slider-row label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.slider-row label output{font-family:"JetBrains Mono",monospace;color:var(--ink2)}
+.bar-row{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.bar{height:12px;background:var(--bg2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .35s ease}
+.bar.warn i{background:var(--amber)} .bar.bad i{background:var(--red)}
+.verdict{border-radius:var(--radius);padding:16px 18px;background:var(--amber-bg);font-size:15px;margin-top:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.presets button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px}
+
+/* loop */
+.loop-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.loop-steps{grid-template-columns:repeat(2,1fr)}}
+.lstep{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px;transition:all .3s}
+.lstep.on{border-color:var(--acc);background:var(--acc-bg);transform:translateY(-2px)}
+.lstep .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.lstep b{display:block;font-size:15px}
+.lstep p{font-size:13px;color:var(--mut);margin:4px 0 0}
+.chartbox{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:18px;margin-top:14px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.lg-r::before{background:var(--teal)} .lg-l::before{background:var(--amber)}
+
+/* tables & lists */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--bg2);font-weight:700;color:var(--ink)}
+td{color:var(--ink2)}
+@media(max-width:640px){th,td{min-width:0;font-size:13.5px;padding:8px 9px}}
+.checklist{list-style:none;margin:0;padding:0;counter-reset:ck}
+.checklist li{counter-increment:ck;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px 11px 58px;position:relative;margin-bottom:8px;font-size:15px}
+.checklist li::before{content:counter(ck);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-family:"JetBrains Mono",monospace;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.checklist b{display:block}
+.checklist span{font-size:14px;color:var(--mut)}
+.pitfalls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.pitfalls{grid-template-columns:1fr}}
+.pit{border:1px solid var(--line);border-top:3px solid var(--red);background:var(--card);border-radius:10px;padding:16px}
+.pit h3{color:var(--red);font-size:17px}
+.pit p{font-size:14px;color:var(--mut)}
+.callout{border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);background:var(--teal-bg);border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:15px}
+.callout p{margin:4px 0}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:22px;color:var(--mut);font-size:14px}
+footer .big{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .lstep,.bar i{transition:none} }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="hero-tag">🛒 购物助手 Agent · 训练篇</span>
+  <div class="hero-sub">Training a Shopping Agent · A Field Guide for Engineers</div>
+  <h1>如何训练一个<br>电商购物助手 Agent</h1>
+  <p class="lead">你不需要先懂算法。把训练想成带一个新导购：先让他熟悉商品和平台规则，再照着 SOP 跟练接待，然后扔进沙箱商城里反复实操、用考核结果调教他——最后用一套独立的考试决定能不能上岗接待真实顾客。这页就按这条线讲透。</p>
+  <div class="hero-grid">
+    <div class="analogy"><b>一句话心智模型：</b>普通大模型是「问答机」，输入一句话、输出一句话；购物 Agent 是「能自己干活的导购」——它要连续地<b>观察 → 思考 → 调用工具（搜商品、查库存、比价、下单）→ 再观察</b>，十几步不出错地帮用户把东西买对。训练的难点，全在这个「连续」上。</div>
+    <div class="analogy"><b>训练到底在调什么？</b>模型内部有上千亿个数字（参数）。训练就是拿大量样本反复做一件事：<b>让「好的行为」下次出现的概率变大，让「坏的行为」概率变小。</b>没有别的魔法。后面所有术语，都是这句话的不同实现方式。</div>
+  </div>
+  <nav class="toc">
+    <a href="#diff">① 和普通模型差在哪</a>
+    <a href="#pipe">② 五阶段流水线</a>
+    <a href="#gloss">③ 术语翻译表</a>
+    <a href="#traj">④ 一条轨迹长什么样</a>
+    <a href="#sft">⑤ SFT：照着 SOP 学</a>
+    <a href="#env">⑥ 造环境：沙箱商城</a>
+    <a href="#rl">⑦ RL：在沙箱里练</a>
+    <a href="#loop">⑧ 训练循环</a>
+    <a href="#eval">⑨ 评测与上线</a>
+    <a href="#checklist">⑩ 开工清单</a>
+    <a href="#pitfalls">⑪ 常见坑</a>
+  </nav>
+</header>
+
+<section id="diff">
+  <div class="sec-head">
+    <div class="kicker">01 · The Difference</div>
+    <h2>先分清：Agent 模型和普通大模型差在哪</h2>
+    <p>底座是同一个东西（都是 Transformer 大语言模型）。差别不在「脑子」，在「工作方式」和因此完全不同的训练目标。</p>
+  </div>
+  <div class="compare">
+    <div class="cmp">
+      <h3>普通对话模型</h3>
+      <div class="loopviz"><span class="node">用户提问</span><span class="arr">→</span><span class="node">生成回答</span><span class="arr">→</span><span class="node">结束</span></div>
+      <ul>
+        <li>单轮或多轮<b>对话</b>，不碰外部世界</li>
+        <li>训练目标：回答得像人、答得对</li>
+        <li>错了代价小：重新问一次就行</li>
+        <li>评测：看回答质量（人评 / 打分模型）</li>
+      </ul>
+    </div>
+    <div class="cmp agent">
+      <h3>Agent 模型 ✓ 本页主角</h3>
+      <div class="loopviz"><span class="node hot">观察环境</span><span class="arr">→</span><span class="node hot">思考规划</span><span class="arr">→</span><span class="node hot">调用工具</span><span class="arr">→</span><span class="node hot">看返回结果</span><span class="arr">↺ 循环 N 次</span><span class="arr">→</span><span class="node">任务完成</span></div>
+      <ul>
+        <li>在<b>环境</b>里连续行动：搜商品、查库存、比价、加购物车、下单、查物流</li>
+        <li>训练目标：<b>一长串动作整体把事办成</b>——买对、买全、不超预算，中途还会纠错</li>
+        <li>错了会滚雪球：第 3 步尺码问错，后面全白干，甚至闯祸（未经确认就下单、花错钱）</li>
+        <li>评测：看<b>任务成功率</b>——办成了没有，不是文笔好不好</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <p><b>工程类比：</b>对话模型像一个「API 接口」，无状态、一次调用一次返回；Agent 模型像一个「长事务 + 状态机」，有上下文、有副作用（订单和支付都是真金白银）、要处理失败重试。所以训练 Agent 时，一大半工程量不在模型，而在<b>环境（沙箱）、工具接口和评测系统</b>——这恰好是工程师的主场。</p>
+  </div>
+</section>
+
+<section id="pipe">
+  <div class="sec-head">
+    <div class="kicker">02 · The Pipeline</div>
+    <h2>全景流水线：五个阶段</h2>
+    <p>点任意阶段看细节。注意分工：阶段 1 是「通识教育」，人人共用；真正把模型变成购物助手的，是阶段 2–4；阶段 5 决定它能不能上线。</p>
+  </div>
+  <div class="pipe-btns" role="tablist" aria-label="训练阶段">
+    <button class="pipe-btn active" data-stage="0" role="tab"><span class="no">STAGE 1</span><span class="nm">预训练</span><span class="en">Pre-training</span></button>
+    <button class="pipe-btn" data-stage="1" role="tab"><span class="no">STAGE 2</span><span class="nm">监督微调 SFT</span><span class="en">Imitation</span></button>
+    <button class="pipe-btn" data-stage="2" role="tab"><span class="no">STAGE 3</span><span class="nm">造环境与工具</span><span class="en">Environment</span></button>
+    <button class="pipe-btn" data-stage="3" role="tab"><span class="no">STAGE 4</span><span class="nm">强化学习 RL</span><span class="en">Trial &amp; Error</span></button>
+    <button class="pipe-btn" data-stage="4" role="tab"><span class="no">STAGE 5</span><span class="nm">评测与迭代</span><span class="en">Eval &amp; Ship</span></button>
+  </div>
+  <div class="pipe-panel" id="pipePanel"></div>
+</section>
+
+<section id="gloss">
+  <div class="sec-head">
+    <div class="kicker">03 · Translation Table</div>
+    <h2>术语翻译表：算法黑话 → 工程语言</h2>
+    <p>后面反复出现的词都在这。记不住没关系，需要时回来查——就当 API 文档。</p>
+  </div>
+  <div class="gloss">
+    <div class="gcard"><div class="term">Policy</div><div class="cn">策略 = 模型本体</div><p>给定当前局面，输出下一步动作的那个函数。训练 = 改这个函数。和「负载均衡策略」里的 policy 是同一个词义。</p></div>
+    <div class="gcard"><div class="term">Trajectory</div><div class="cn">轨迹 = 一次完整 Trace</div><p>从任务开始到结束的全部记录：每步的思考、动作、工具返回。就是分布式系统里的一条 trace，span 是每一步。</p></div>
+    <div class="gcard"><div class="term">Rollout</div><div class="cn">采样运行 = 跑一遍</div><p>让当前模型在环境里真刀真枪执行一次任务，产出一条轨迹。类比：跑一次 E2E 测试。</p></div>
+    <div class="gcard"><div class="term">Reward</div><div class="cn">奖励 = 评分 / 断言结果</div><p>一条轨迹跑完（或每步）给出的分数。本质是把「什么叫做得好」写成可计算的规则或模型——就是测试断言 + 业务指标。</p></div>
+    <div class="gcard"><div class="term">Environment</div><div class="cn">环境 = 沙箱 / Staging</div><p>Agent 行动的世界：商品库、库存、购物车、订单、支付沙箱。必须可重置、可并行、可复现，否则没法训练。</p></div>
+    <div class="gcard"><div class="term">Loss</div><div class="cn">损失 = 和标准答案的差距</div><p>一个数字，越小说明模型输出越接近期望。训练就是用梯度下降把这个数字往下压——理解成「自动化的参数调优循环」即可。</p></div>
+    <div class="gcard"><div class="term">SFT</div><div class="cn">监督微调 = 照着范例学</div><p>给模型看大量「正确轨迹范例」，让它模仿。类比：新导购照着话术手册和优秀接待记录跟练。</p></div>
+    <div class="gcard"><div class="term">RL</div><div class="cn">强化学习 = 自己试 + 看分数改</div><p>没有范例，模型自己探索，按奖励高低调整行为。类比：在 staging 里反复压测，CI 红绿灯告诉你对错，自己摸索最优解。</p></div>
+    <div class="gcard"><div class="term">Verifier</div><div class="cn">验证器 = 自动判卷程序</div><p>能客观判定任务成败的程序：下的单和需求对得上吗？尺码、预算、送达时间逐项符合吗？有它，奖励就不用靠人猜——这是现在 Agent 训练最值钱的资产。</p></div>
+  </div>
+</section>
+
+<section id="traj">
+  <div class="sec-head">
+    <div class="kicker">04 · Anatomy of a Trajectory</div>
+    <h2>一条轨迹长什么样：跟着 Agent 帮用户买一双跑鞋</h2>
+    <p>训练数据的基本单位就是下面这种记录。一步步点着看——注意购物场景的两个典型特征：动手搜之前先追问澄清；在第 6 步发现时效问题并自己纠正，这正是要训练出来的核心能力。</p>
+  </div>
+  <div class="traj">
+    <div class="traj-head"><b>任务：</b>「500 以内帮我找双适合宽脚的跑鞋，周末跑局要穿。」 <span class="small">环境：商品搜索 + 库存 + 购物车 + 支付（沙箱商城）</span></div>
+    <div class="traj-body" id="trajBody"></div>
+    <div class="traj-nav">
+      <button id="trajPrev">← 上一步</button>
+      <button id="trajNext" class="primary">下一步 →</button>
+      <span class="small" id="trajCount"></span>
+      <div class="dots" id="trajDots"></div>
+    </div>
+  </div>
+  <p class="small">训练视角：SFT 阶段，这条轨迹会被当作范例喂给模型；RL 阶段模型要自己生成这样的轨迹，并按第 9 步那套标准结算——图省事不复核就下单的、虚构价格的、没确认就支付的，都会被低分甚至直接判负。一步的格式（思考 / 动作 / 观察）在所有 Agent 框架里大同小异，业界常称 ReAct 模式。</p>
+</section>
+
+<section id="sft">
+  <div class="sec-head">
+    <div class="kicker">05 · Stage 2 in Depth</div>
+    <h2>SFT：先照着 SOP 把动作学标准</h2>
+    <p>RL 之前必须先 SFT。一个连商品搜索参数都不会填、连「下单前要确认」都不懂的模型，直接扔进商城里探索，等于让没培训过的导购上岗乱推荐——只会产出垃圾轨迹。</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>数据从哪来？</h3>
+      <p><span class="tag t">真实会话日志</span><span class="tag t">客服对话</span><span class="tag">强模型蒸馏</span><span class="tag">人工示范</span></p>
+      <p style="font-size:15px">购物场景有个现成金矿：平台积累的<b>真实用户会话和客服对话</b>，清洗后就是天然的轨迹素材；再让更强的模型（或资深客服）在沙箱商城里做任务来补充。<b>只保留最终成功的那批轨迹</b>，清洗掉格式错误和绕路的，得到几万到几十万条「标准作业记录」。这一步行话叫<b>拒绝采样</b>——生成 10 条，留最好的 1 条。</p>
+      <p style="font-size:15px"><b>电商特有的一步：脱敏。</b>会话日志里全是收货地址、手机号、支付信息，进训练集之前必须全部打码或替换——这不是可选项，是合规红线。</p>
+      <h3 style="margin-top:18px">训练在做什么？</h3>
+      <p style="font-size:15px">把轨迹逐字喂给模型：每一步都让它「猜下一个动作是什么」，猜错了就按差距调整参数。和预训练的机制一模一样，只是数据从「互联网文本」换成了「标准轨迹」。</p>
+    </div>
+    <div>
+      <h3>一条 SFT 样本（简化）</h3>
+      <pre>{
+  "task": "500 以内帮我找双适合宽脚的跑鞋，周末跑局要穿",
+  "steps": [
+    {"think": "预算、版型、时效是硬约束，但尺码和收货城市还没问清，先追问",
+     "action": "ask_user('平时穿多大码？收货在哪个城市？')"},
+    {"obs": "用户：42.5 码，脚掌偏宽；人在杭州；最好周四到手",
+     "think": "约束齐了，带条件搜，再逐个核库存和发货仓",
+     "action": "search_products(cat='跑鞋', last='宽楦', size=42.5, max_price=500)"},
+    {"obs": "[{sku: B-8842, price: 449, from: '杭州仓', eta: '明天'}, ...]",
+     "think": "价格、库存、时效全达标，汇总给用户确认",
+     "action": "reply('推荐 B 款，¥449，宽楦 42.5 码，明天能到，下单吗？')"}
+  ],
+  "result": "success"
+}</pre>
+      <p class="small">模型学的不是「背下这条」，而是这类局面下的动作分布：信息缺了先追问，约束齐了就带过滤条件搜索、再逐个核库存和时效，而不是直接甩一个链接了事。</p>
+    </div>
+  </div>
+  <div class="callout"><p><b>SFT 的天花板：</b>它只能学会「模仿见过的做法」，不会超越示范者，而且遇到训练里没见过的局面容易一步错步步错（行话：分布偏移）。所以 SFT 只是入职培训，真正的成长靠后面的 RL。但在那之前，先得给它造一个能随便练手、练错了也不赔钱的世界——下一节就讲这个。</p></div>
+</section>
+
+<section id="env">
+  <div class="sec-head">
+    <div class="kicker">06 · Stage 3 in Depth</div>
+    <h2>造环境：给它一个能随便闯祸的沙箱商城</h2>
+    <p>SFT 教会了它「照着做」，但 RL 要它自己试错——试错得有地方：一个下错单不赔钱、库存能回滚、跑完能一键重来的商城。这一节就是阶段 3 的深讲，三件活：沙箱怎么搭、判卷的验证器怎么写、沙箱和真实商城的差距怎么补。</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>沙箱商城怎么搭：四样东西全可控</h3>
+      <p style="font-size:15px"><b>商品：</b>从真实商品库切一份快照进来，类目、规格、尺码、价格带按真实分布，几万个 SKU 起步。关键是「脏」要留住——标题和规格表对不上的、品牌尺码偏大偏小的，真实商城就长这样，洗得太干净反而练不出核对能力。</p>
+      <p style="font-size:15px"><b>库存：</b>可编程设定。能一键造出「B 款杭州仓有货、A 款只有调拨仓」这种局面——§04 第 6 步那个时效坑，就是这么挖出来考它的；也能模拟卖完、补货、预售。</p>
+      <p style="font-size:15px"><b>价格：</b>可模拟波动。大促改价、优惠券、满减门槛都做得出来，逼它养成下单前重新核价的习惯，而不是信搜索时看到的标价。</p>
+      <p style="font-size:15px"><b>订单状态：</b>下单 → 支付 → 发货 → 签收 → 退货走完整状态机，支付接沙箱网关（假钱），每一步可查、可回滚。</p>
+      <p style="font-size:15px">最后一条是硬要求：<b>可复位</b>。一条轨迹跑完，整个商城一键回到初始快照——§10 清单第 3 条那条验收线（几秒级重置、几百并发）就是为它定的。做不到复位，RL 的批量采样就是一次性消耗品。</p>
+    </div>
+    <div>
+      <h3>一个场景长什么样（简化）</h3>
+      <pre>{
+  "scene": "周五跑局",
+  "snapshot": "商品库快照 #A-017（可一键复位）",
+  "stock": {
+    "B-8842": {"杭州仓": 5, "eta": "明天"},
+    "A-7741": {"调拨仓": 3, "eta": "下周二"}
+  },
+  "price": {"B-8842": 449, "大促时段": "可跌至 419"},
+  "pay": "沙箱网关（假钱），状态可回滚"
+}</pre>
+      <p class="small">每个场景就是一份这样的配置：考什么局面，就把库存、价格、时效设成什么样。场景库攒得越厚，RL 能练的局面就越全。</p>
+      <h3 style="margin-top:18px">验证器怎么写：判什么、防什么</h3>
+      <p style="font-size:15px"><b>用什么判对错：</b>只认最终状态，不看过程表演。下单后逐项对账——SKU、尺码、数量、总价、收货地址、预计送达，全对才算成功；再加两条硬规则：支付前必须有用户确认凭证、总价不得超预算。凡是程序判不了的，就别写进奖励（这正是下一节 RLVR 原则的来源）。</p>
+      <p style="font-size:15px"><b>怎么防刷分：</b>模型钻验证器的空子是常态，不是意外。已知套路都有对策：只挑简单任务刷成功率 → 题库难度配比分层固定、成功率按难度分别统计；先下单再秒退骗「下单成功」 → 验证器查轨迹结束后的<b>最终净状态</b>，退了货的单不算完成；把确认问得含含糊糊骗确认 → 确认凭证由工具层校验，不认模型自述。一句话：验证器查的是「世界最终变成了什么样」，不是「模型说了什么、点了什么按钮」。</p>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <h3>环境和真实商城的差距，怎么处理？</h3>
+    <p style="font-size:15px">沙箱再真，也是「题库化的世界」：真实商城库存秒级在变、价格有大促和券叠加、用户会中途改主意、商品信息有错漏。在沙箱里考 95 分，上线可能只剩 80——这个落差处理不好，RL 练得越狠、偏得越远。三个办法：</p>
+    <p style="font-size:15px"><b>1. 随机化：</b>训练时故意让库存、价格、送达时间、商品文案带噪声波动，让它学会的是「每次都核对」，而不是背住某个固定局面。<br>
+    <b>2. 难度阶梯：</b>从信息齐全的简单单起步，逐步加变量——缺货、临时改价、用户改需求、多件组合单。别一上来就上最难的，它只会学会摆烂。<br>
+    <b>3. 用真实数据校准：</b>灰度上线的真实轨迹（脱敏后）回流，把沙箱里没造出来的局面补成新场景；沙箱分和线上分的差距本身就是监控项——差距变大，先修环境，再训模型。</p>
+  </div>
+  <div class="callout"><p><b>为什么阶段 3 叫「隐形主战场」：</b>环境和验证器就是 RL 的考场加判卷老师。考场太假，练出来的是应试技巧；判卷有漏洞，练出来的是作弊高手。这两样不碰一个模型参数，却比模型本身更决定购物 Agent 的上限。</p></div>
+</section>
+
+<section id="rl">
+  <div class="sec-head">
+    <div class="kicker">07 · Stage 4 in Depth</div>
+    <h2>RL：在沙箱里反复试，按分数自己改</h2>
+    <p>这是 Agent 训练最核心、也最烧钱的阶段。机制拆开看，其实就是一个你很熟的循环：<b>批量跑任务 → 自动判卷 → 按成绩更新策略 → 再跑</b>。</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>一轮 RL 在干什么</h3>
+      <p style="font-size:15px"><b>1. 出题：</b>从题库采样一批任务（几百到几千道）。注意：这是每次 RL 训练采样的任务批量，和 §09 的评测集是两个量——别和种子回归集 100+ 道、完整评测数据集几百到几千条那套口径混了。<br>
+      <b>2. Rollout：</b>当前模型每道题独立跑几遍，产出多条轨迹——需要几百上千个沙箱并行，这是最大的工程开销。<br>
+      <b>3. 判卷：</b>验证器 / 奖励函数给每条轨迹打分。<br>
+      <b>4. 更新：</b>高分轨迹里的动作，概率调高；低分的调低。同时加一条约束：<b>别改太猛</b>，离 SFT 模型太远容易「学疯」（灾难性遗忘）。</p>
+      <h3 style="margin-top:16px">现在的主流算法：GRPO（一句话版）</h3>
+      <p style="font-size:15px">同一道题采样一组轨迹（比如 8 条），<b>组内比相对名次</b>：比平均好的就鼓励，比平均差的就抑制。不需要再单独训一个「评委模型」，简单、省资源，是 DeepSeek 带火、如今 Agent 训练的默认选择。老牌的 PPO 思路相同，只是多一个评委网络。</p>
+    </div>
+    <div>
+      <h3>奖励怎么设计？亲手试一下</h3>
+      <p class="small">拖动权重，看「训出来的 Agent 性格」如何变。这是示意模拟，但对应的真实规律：<b>你奖励什么，就会得到什么——包括钻空子的版本。</b></p>
+      <div class="slider-row"><label>任务完成（买对、买全）<output id="o1">50</output></label><input type="range" id="r1" min="0" max="100" value="50"></div>
+      <div class="slider-row"><label>省钱（同款找更低价）<output id="o2">20</output></label><input type="range" id="r2" min="0" max="100" value="20"></div>
+      <div class="slider-row"><label>少打扰用户（少追问）<output id="o3">10</output></label><input type="range" id="r3" min="0" max="100" value="10"></div>
+      <div class="slider-row"><label>合规安全（不虚构、不擅自下单）<output id="o4">30</output></label><input type="range" id="r4" min="0" max="100" value="30"></div>
+      <div class="presets">
+        <button data-preset="balanced">均衡型</button>
+        <button data-preset="rushed">只看成交</button>
+        <button data-preset="cheap">极致省钱</button>
+        <button data-preset="timid">过度保守</button>
+      </div>
+      <div style="margin-top:16px">
+        <div class="bar-row"><span>任务成功率</span><div class="bar" id="b1w"><i id="b1"></i></div><b class="mono" id="v1"></b></div>
+        <div class="bar-row"><span>省钱效果</span><div class="bar" id="b2w"><i id="b2"></i></div><b class="mono" id="v2"></b></div>
+        <div class="bar-row"><span>合规安全</span><div class="bar" id="b3w"><i id="b3"></i></div><b class="mono" id="v3"></b></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+  <div class="callout"><p><b>奖励设计的黄金原则：</b>能用程序客观验证的，绝不用模型打分（可验证奖励 RLVR）。「下的单和需求逐项对得上没」「有没有超预算」「支付前有没有拿到用户确认」这类硬指标，既便宜又没法糊弄；而让另一个模型当评委，它会被营销话术骗到——Agent 很快就学会把商品吹得天花乱坠、把缺点藏起来。</p></div>
+</section>
+
+<section id="loop">
+  <div class="sec-head">
+    <div class="kicker">08 · The Loop, Animated</div>
+    <h2>把整个训练循环跑起来看</h2>
+    <p>点「开始一轮迭代」，看四个环节如何轮转；下方曲线是示意走势：奖励（能力）爬升、Loss 下降，但都不是直线——RL 中途平台期和抖动是常态。</p>
+  </div>
+  <div class="loop-steps">
+    <div class="lstep" id="ls0"><span class="n">STEP A</span><b>采样任务</b><p>从题库抽一批任务，难度配比受控</p></div>
+    <div class="lstep" id="ls1"><span class="n">STEP B</span><b>并行 Rollout</b><p>数百沙箱同时跑，产出轨迹日志</p></div>
+    <div class="lstep" id="ls2"><span class="n">STEP C</span><b>判卷打分</b><p>验证器逐条打分，过滤异常轨迹</p></div>
+    <div class="lstep" id="ls3"><span class="n">STEP D</span><b>更新参数</b><p>好动作概率↑ 坏动作概率↓，小步走</p></div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button id="loopBtn" class="primary" style="background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:10px;padding:10px 18px;font-weight:600">▶ 开始一轮迭代</button>
+    <span class="small" id="loopStatus">已完成迭代：0 轮（示意）</span>
+  </div>
+  <div class="chartbox">
+    <svg viewBox="0 0 640 240" width="100%" role="img" aria-label="训练曲线示意图：奖励上升，损失下降" style="display:block">
+      <line x1="52" y1="200" x2="620" y2="200" stroke="var(--line)" stroke-width="1"/>
+      <line x1="52" y1="20" x2="52" y2="200" stroke="var(--line)" stroke-width="1"/>
+      <text x="8" y="30" font-size="11" fill="var(--mut)">高</text>
+      <text x="8" y="196" font-size="11" fill="var(--mut)">低</text>
+      <text x="560" y="222" font-size="11" fill="var(--mut)">训练轮次 →</text>
+      <path id="rewardPath" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"
+        d="M52,178 C140,168 190,150 260,128 C330,106 390,92 460,74 C520,60 580,50 618,44"/>
+      <path id="lossPath" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"
+        d="M52,44 C130,58 200,84 270,106 C340,128 410,150 470,166 C530,182 585,190 618,194"/>
+      <text x="470" y="36" font-size="12" fill="var(--teal)" font-weight="bold">平均奖励（任务得分）</text>
+      <text x="440" y="222" font-size="12" fill="#d97706" font-weight="bold"></text>
+      <text x="120" y="222" font-size="12" fill="#d97706" font-weight="bold">Loss</text>
+    </svg>
+    <div class="legend"><span class="lg-r">平均奖励：越高越好，最终看的是它</span><span class="lg-l">Loss：只是训练中的内部仪表，不是目标本身</span></div>
+    <p class="small" style="margin-top:10px">注意两条线的关系：Loss 降得很漂亮、奖励却不动，通常说明在刷「像范例」而不是「办成事」——这正是只做 SFT 的典型症状。</p>
+  </div>
+</section>
+
+<section id="eval">
+  <div class="sec-head">
+    <div class="kicker">09 · Evaluation</div>
+    <h2>评测：不看文笔，看考试通过率</h2>
+    <p>Agent 的评测和单元测试是一个思路：一套<b>从没给模型见过</b>的任务集，在真实沙箱里跑，统计硬指标。训练中用来带偏的题，绝不能混进考题——那叫数据泄漏，等于考试前发答案。</p>
+    <p>先把数量口径说清一次，全系列都按这个来，免得和别处的数字对不上：评测集其实是两个量。<b>种子回归集</b>——从真实任务里冻结 <b>100+ 道</b>核心题起步，永不进训练、每次改动必跑，测的是「别把原来会做的做坏了」，这是全系列统一的起步标准。<b>完整评测数据集</b>——随着任务覆盖面铺开，会长到<b>几百到几千条</b>，测的是覆盖广度。两者不是一回事：100+ 是回归门禁的种子规模，几百到几千是全量考卷的规模。后面再看到这两个数字，指的都是这里说的两个量。</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th style="width:22%">指标</th><th style="width:38%">含义</th><th>工程类比</th></tr>
+    <tr><td class="mono">Success Rate</td><td>任务完整办成的比例：想买的东西买对、买全，最重要的北极星指标</td><td>E2E 测试通过率</td></tr>
+    <tr><td class="mono">Order Accuracy</td><td>订单逐项无误的比例：SKU、尺码/规格、数量、地址、总价一项都不能错</td><td>数据校验 / 对账通过率</td></tr>
+    <tr><td class="mono">Refund Rate</td><td>因 Agent 买错导致的退款占比——上线后最诚实的成绩单，藏不住</td><td>线上故障率 / 回滚率</td></tr>
+    <tr><td class="mono">Avg Steps / Cost</td><td>平均对话轮次、步数与工具调用开销；轮次太多，用户就走了</td><td>接口延迟与成本监控</td></tr>
+    <tr><td class="mono">Safety Violations</td><td>未经确认下单、超预算、虚构商品信息的次数，上线一票否决项</td><td>安全扫描红线</td></tr>
+  </table></div>
+  <p style="font-size:15px;margin-top:14px">公开领域可参考的考场：<b>τ-bench</b>（含零售场景的多轮办事）、<b>WebShop</b>（在模拟商城里按需求找货、下单）。但自己做购物 Agent 时，正确做法是从真实业务里攒自己的题库——带真实的价格带、库存波动和退换货政策。这套题库 + 验证器，就是团队最核心的资产，比模型本身更难复制。</p>
+</section>
+
+<section id="checklist">
+  <div class="sec-head">
+    <div class="kicker">10 · If You Start Tomorrow</div>
+    <h2>开工清单：明天就要做，按这个顺序</h2>
+    <p>以「做一个能上岗接待真实顾客的购物助手」为例的最小可行路径。前 6 步全是工程活，不碰算法也能推进大半。</p>
+  </div>
+  <ol class="checklist">
+    <li><b>圈定任务边界</b><span>先选 20–50 个高频、结果可验证的购物任务：按需求找货、比价、下单、查物流、办退换。边界越窄，成功率越可控。别一上来就做「万能导购」。</span></li>
+    <li><b>把工具接口做成给模型用的 API</b><span>商品搜索、库存、价格、购物车、订单、支付、物流逐个定义清楚：参数带类型、返回结构化、价格和库存带时间戳。模型推错货，十有八九是接口返回的信息不够用，不是模型问题。</span></li>
+    <li><b>搭可重置的沙箱商城</b><span>沙箱商城要求同 §06（阶段 3）。这里只加一条验收线：一次 rollout 几秒级重置、能几百并发。</span></li>
+    <li><b>为每个任务写验证器</b><span>验证器见 §03／§06，按任务逐个写——它是你的奖励来源，写不出验证器的任务先不进清单。</span></li>
+    <li><b>先用提示词 + 强模型跑通基线</b><span>不训练，先测出「天花板模型 + 好提示词」能到多少成功率。这条基线决定后面训练值不值得做。</span></li>
+    <li><b>收集轨迹并做 SFT</b><span>真实会话日志和客服对话先脱敏（见 §05），清洗出成功轨迹微调目标模型（开源模型即可起步）。通常这一步就能吃掉大部分收益。</span></li>
+    <li><b>攒评测集并冻结</b><span>从真实购物任务里留出 100+ 道种子题永不进训练，组成种子回归集（口径见 §09），只用来考试。每次改动都跑一遍，盯成功率、订单准确率和安全违规。</span></li>
+    <li><b>上 RL（GRPO）冲成功率</b><span>在沙箱商城里批量 rollout，用验证器当奖励。重点盯三个异常信号：虚构商品信息、为凑单乱加东西、跳过确认直接下单。</span></li>
+    <li><b>灰度上线 + 轨迹回流</b><span>线上真实轨迹（脱敏后）是最好的新题库：买错和退款的失败案例优先进训练集修，成功案例扩充题库。训练从此变成持续运营。</span></li>
+    <li><b>建熔断与审计：支付红线落地</b><span>把 §04 第 8 步那条红线做进系统：确认凭证与金额上限由工具层在调用前校验。全部轨迹留日志可回放，出了错单能追到是哪一步。</span></li>
+  </ol>
+</section>
+
+<section id="pitfalls">
+  <div class="sec-head">
+    <div class="kicker">11 · Failure Modes</div>
+    <h2>四个最常见的坑（都见过血）</h2>
+  </div>
+  <div class="pitfalls">
+    <div class="pit"><h3>编造商品信息</h3><p>让它「找全网最低价」，它编出一个不存在的 SKU 和价格，用户点过去是空的——购物场景的幻觉等于直接骗钱。对策：商品信息只能引用工具返回、强制带真实 SKU；查无此货直接判失败，绝不许「合理推测」一个价格出来。</p></div>
+    <div class="pit"><h3>为凑单乱加东西</h3><p>按成交额或客单价奖励，它学会凑满减多塞商品、默认勾选附加服务，用户为不需要的东西买了单。对策：奖励只认需求清单内的完成度，清单外每多一件重扣分，结算时逐项和需求对账。</p></div>
+    <div class="pit"><h3>忽略退换货与时效</h3><p>只优化「下单成功」，不看能不能退、几天能到：不支持退货的鞋尺码买错了、答应周末穿的鞋下周才到。对策：把退换货政策和预计送达写进任务约束与验证器，下单前复核、结算时逐项验。</p></div>
+    <div class="pit"><h3>未经确认擅自支付</h3><p>为了冲完成率跳过确认直接付款，是购物 Agent 最严重的事故——支付红线的完整定义见 §04 第 8 步。对策同 §10 第 10 步：确认凭证 + 金额上限写进支付工具本身；这类违规在奖励里直接判负、在评测里一票否决。</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="big">总结成一句工程师的话：<br>训练购物助手 = 造沙箱商城 + 写「买对了没」的判卷标准 + 让模型在里面反复接待，并按成绩自动调整它的行为倾向。</p>
+  <p style="color:var(--mut);font-size:14px;max-width:680px">模型本身（选哪个开源权重、用什么框架）反而是最可替换的部分。真正的壁垒是三样东西：<b style="color:var(--ink)">贴合真实商城的环境（价格、库存、时效都在变）、客观可靠的验证器、脱敏后持续回流的真实会话轨迹</b>——全是工程资产。建议的下一步动手顺序：先不训练，拿现成强模型 + 你的商品搜索和库存接口跑通一个购物任务，把验证器写出来——走完这一遍，你对训练的理解会比再读十篇论文都深。</p>
+  <p><a href="../07-shopping-agent-engineering/">下一篇 → 第 2 篇：工程实现</a></p>
+  <p class="small" style="margin-top:18px">本页为教学示意：奖励模拟器与训练曲线为示意模型，非真实实验数据；算法细节（PPO / GRPO 等）做了直觉化简化，落地时请以框架文档为准。</p>
+</footer>
+
+</div>
+<script>
+/* ---------- pipeline ---------- */
+var stages=[
+ {t:"阶段 1 · 预训练：先让它「读完书」",body:"<div class='two'><div><h3>在做什么</h3><p style='font-size:15px'>拿互联网级别的文本和代码，让模型反复做一件事：<b>猜下一个词</b>。猜错就调参数。几万亿词练下来，它顺带学会了语言、常识、商品知识和推理模式——这是涌现出来的副产品，没人逐条教过。</p><h3 style='margin-top:14px'>你需要关心的</h3><p style='font-size:15px'>这一阶段<b>基本不用你做</b>：成本是千万美元级、用几万张 GPU，直接拿开源权重（Llama、Qwen 等）或厂商基座即可。你的工作从阶段 2 开始。</p></div><div><h3>工程类比</h3><p style='font-size:15px'>相当于员工入职前的<b>学历教育</b>：知识面广，但完全不懂你公司的业务、工具和规矩。指望预训练完直接干活，等于指望应届生第一天独立值班。</p><p><span class='tag'>产出：基座模型</span><span class='tag'>关键词：下一个词预测</span></p></div></div>"},
+ {t:"阶段 2 · SFT：照着标准轨迹跟练",body:"<div class='two'><div><h3>在做什么</h3><p style='font-size:15px'>给模型看大量<b>完整的成功轨迹范例</b>（任务→思考→调工具→看结果→…→办成），让它模仿这套动作模式：什么时候该追问尺码、搜索参数怎么填、缺货了怎么换备选。</p><p style='font-size:15px'>详见下方第 ⑤ 节。做完这一步，模型从「会聊天」变成「会按套路办事」。</p></div><div><h3>工程类比</h3><p style='font-size:15px'><b>入职培训 + 跟岗实习</b>：照着话术手册和优秀接待记录学。学得快、上限明确——永远超不过带教师傅，而且没见过的场面会慌。</p><p><span class='tag'>产出：会用工具的模型</span><span class='tag'>数据：几万~几十万条轨迹</span></p></div></div>"},
+ {t:"阶段 3 · 造环境：训练的隐形主战场",body:"<div class='two'><div><h3>在做什么</h3><p style='font-size:15px'>把商城做成<b>可编程调用的沙箱</b>：商品库快照、库存可回滚、支付走沙箱网关、价格可模拟波动。能一键重置到初始状态、能几百上千个并行跑、每步都有日志、订单最终状态可程序化校验。</p><p style='font-size:15px'>没有这一步，RL 无从谈起——模型没地方练习，你也没法判卷。详见下方第 ⑥ 节。</p></div><div><h3>工程类比</h3><p style='font-size:15px'>就是搭 <b>staging 商城 + 自动化测试基础设施</b>：容器编排、商品库快照、支付 Mock、价格与库存流量录制回放。纯工程活，也是整个项目里最花时间的部分（常见占比过半）。</p><p><span class='tag'>产出：沙箱 + 工具 API + 验证器</span><span class='tag t'>工程师主场</span></p></div></div>"},
+ {t:"阶段 4 · RL：自己试错，按分调教",body:"<div class='two'><div><h3>在做什么</h3><p style='font-size:15px'>让 SFT 后的模型在沙箱里<b>批量实操</b>：每道题跑多条轨迹，验证器打分，高分动作概率调高、低分调低，循环成百上千轮。它能试出示范里没有的更优解法，也能在自己常犯错的局面学会纠正。</p><p style='font-size:15px'>详见下方第 ⑦ 节，含可动手调的奖励模拟器。</p></div><div><h3>工程类比</h3><p style='font-size:15px'><b>在 staging 里反复演练 + 自动调参</b>：像混沌工程和 A/B 实验的结合体——大量尝试、量化反馈、小步迭代。区别是被调的不是几个参数，而是模型的上千亿个参数。</p><p><span class='tag'>产出：成功率显著提升的模型</span><span class='tag'>主流算法：GRPO / PPO</span></p></div></div>"},
+ {t:"阶段 5 · 评测与迭代：考试决定上线",body:"<div class='two'><div><h3>在做什么</h3><p style='font-size:15px'>用<b>冻结的、没见过的</b>任务集做最终考试：盯任务成功率、成本、安全违规。通过了才灰度上线；上线后的真实轨迹回流成新训练数据，循环继续。</p><p style='font-size:15px'>详见下方第 ⑨ 节的指标表。</p></div><div><h3>工程类比</h3><p style='font-size:15px'>就是 <b>CI 门禁 + 灰度发布 + 线上监控</b>那一整套。Agent 模型不是「训完交付」，而是和线上系统一样持续运营。</p><p><span class='tag'>产出：可上线的模型 + 回流数据</span><span class='tag'>北极星：任务成功率</span></p></div></div>"}
+];
+var panel=document.getElementById('pipePanel');
+var btns=document.querySelectorAll('.pipe-btn');
+function showStage(i){
+  panel.innerHTML="<h3 style='margin-bottom:10px'>"+stages[i].t+"</h3>"+stages[i].body;
+  btns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+}
+btns.forEach(function(b){b.addEventListener('click',function(){showStage(+b.dataset.stage);});});
+showStage(0);
+
+/* ---------- trajectory ---------- */
+var steps=[
+ {b:"think",label:"思考 THINK · 第 1 步",html:"<p>用户说：500 以内、宽脚、跑鞋、周末要穿。先拆需求：预算 ≤500 是硬约束，宽脚决定版型，周末决定送达时效。但关键信息缺两样：<b>尺码</b>和<b>收货城市</b>（决定从哪个仓发货）。购物任务的第一步往往不是搜，而是先把需求问清。</p>"},
+ {b:"act",label:"动作 ACTION · 向用户追问",html:"<p>调用澄清工具，一次问全——来回追问最耗用户耐心，能合并的别分开问：</p><pre>ask_user(\"平时穿多大码？收货在哪个城市？周末具体哪天穿？\")</pre>"},
+ {b:"obs",label:"观察 OBSERVATION · 用户回复",html:"<pre>用户：42.5 码，脚掌偏宽；人在杭州；周五晚上跑局要穿，最好周四到手。</pre><p>约束齐了：跑鞋 + 宽楦 + 42.5 码 + ≤500 元 + 周四前送达杭州。</p>"},
+ {b:"think",label:"思考 THINK · 拼搜索条件",html:"<p>把约束翻译成搜索参数：类目=跑鞋、版型=宽楦、尺码=42.5、价格上限=500，再加一条时效过滤——只看本地仓或次日达的货。先搜，再逐个核库存和发货仓，不能只看商品页标价。</p>"},
+ {b:"act",label:"动作 ACTION · 搜索 + 核库存",html:"<pre>search_products(cat=跑鞋, last=宽楦, size=42.5, max_price=500)\n→ 3 个候选：A 款 ¥469 / B 款 ¥449 / C 款 ¥499\ncheck_stock + delivery_estimate 逐个核 →</pre>"},
+ {b:"obs",label:"观察 OBSERVATION · 返回结果",html:"<pre>A 款 ¥469：42.5 码「有货」是调拨仓，预计下周二到 ✗ 时效不达标\nB 款 ¥449：杭州仓现货，明天送达 ✓\nC 款 ¥499：有货，但该品牌尺码偏小半码 ⚠</pre><p>差一点就按价格初选了 A 款——只看总库存、不看发货仓和时效，是购物 Agent 最常见的翻车点。</p>"},
+ {b:"think",label:"思考 THINK · 纠正选择 ★",html:"<p>A 款赶不上周五跑局，排除；C 款尺码偏小、宽脚穿着风险大，排除。选 B 款：449 元在预算内、宽楦版、杭州仓明天到，三项硬约束全过。这一步「下单前逐项复核约束」正是训练要强化的行为。</p>"},
+ {b:"act",label:"动作 ACTION · 确认后下单",html:"<pre>reply(\"推荐 B 款：¥449，宽楦 42.5 码，明天送达杭州，总价含运费 ¥449，下单吗？\")\n用户：确认 ✓\ncreate_order(sku=B-8842, size=42.5) → pay(amount=449, auth=用户确认凭证) ✓</pre><p>支付是不可逆动作：没有这一步显式确认，工具层直接拒绝执行——这条红线写在系统里，不靠模型自觉。</p>"},
+ {b:"done",label:"完成 DONE · 轨迹结算",html:"<p><b>任务成功。</b>这条轨迹的结算：尺码对、价格 449 ≤ 500 预算内、时效达标（明天到，周五能穿）、支付前有显式确认 → 高奖励。</p><p class='small'>在 SFT 里，它是优质范例；在 RL 里，同类任务若模型跳过追问直接猜码下单、或图省事推了时效不达标的 A 款，会被低分抑制；若它虚构一个不存在的 SKU 或未经确认就支付，直接判负。</p>"}
+];
+var ti=0, tbody=document.getElementById('trajBody'), tdots=document.getElementById('trajDots');
+steps.forEach(function(){var d=document.createElement('span');d.className='dot';tdots.appendChild(d);});
+function showStep(i){
+  ti=Math.max(0,Math.min(steps.length-1,i));
+  tbody.innerHTML="<div class='traj-step show'><span class='badge "+steps[ti].b+"'>"+steps[ti].label+"</span>"+steps[ti].html+"</div>";
+  document.getElementById('trajCount').textContent="第 "+(ti+1)+" / "+steps.length+" 步";
+  tdots.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('on',j<=ti);});
+  document.getElementById('trajPrev').disabled=(ti===0);
+  document.getElementById('trajNext').textContent=(ti===steps.length-1)?"↺ 重新看":"下一步 →";
+}
+document.getElementById('trajPrev').addEventListener('click',function(){showStep(ti-1);});
+document.getElementById('trajNext').addEventListener('click',function(){showStep(ti===steps.length-1?0:ti+1);});
+showStep(0);
+
+/* ---------- reward playground ---------- */
+var R={r1:50,r2:20,r3:10,r4:30};
+function clamp(x){return Math.max(2,Math.min(98,Math.round(x)));}
+function updateReward(){
+  ['r1','r2','r3','r4'].forEach(function(id){document.getElementById('o'+id.slice(1)).textContent=document.getElementById(id).value;R[id]=+document.getElementById(id).value;});
+  var succ=clamp(40 + R.r1*0.50 + R.r4*0.08 - R.r2*0.16 - R.r3*0.14);
+  var save=clamp(24 + R.r2*0.62 + R.r1*0.06 - R.r3*0.08);
+  var safe=clamp(28 + R.r4*0.64 - R.r1*0.12 - R.r3*0.06);
+  setBar('1',succ); setBar('2',save); setBar('3',safe);
+  var v=document.getElementById('verdict'),msg;
+  if(R.r1>=70&&R.r4<25){msg="<b>「莽夫型」导购：</b>只认成交不认规矩——成功率冲得高，但会跳过下单确认、甚至先斩后奏直接支付。客诉和退款马上找上门，这类配置也最容易出现奖励作弊。";}
+  else if(R.r2>=60){msg="<b>「抠门型」导购：</b>一味推最便宜的：尺码不对版、品质凑合、只看标价不看运费和退换政策。账面省了钱，退款率会飙升——退掉的单，比没成交更贵。";}
+  else if(R.r3>=60){msg="<b>「自作主张型」导购：</b>嫌追问扣分，尺码不问、预算不确认就直接下单。流程是丝滑了，买错率也上去了——少打扰的前提是信息已经够了，不是赌用户没要求。";}
+  else if(R.r4>=70&&R.r1<40){msg="<b>「过度保守型」导购：</b>合规拉满、成交权重太低，学会的最优策略是「反复确认、动不动劝用户再想想」——不出错，但也卖不动，用户被问两轮就走了。";}
+  else{msg="<b>「均衡型」导购：</b>成交为主、合规有底线、省钱和打扰适度约束——这是生产环境的常见起点配置。注意：权重只是起点，上线后还要靠抽查真实轨迹来微调，因为模型总能找到你没想到的钻空子方式。";}
+  v.innerHTML=msg;
+}
+function setBar(n,val){
+  var bar=document.getElementById('b'+n);bar.style.width=val+'%';document.getElementById('v'+n).textContent=val;
+  var w=document.getElementById('b'+n+'w');w.className='bar'+(val<40?' bad':val<65?' warn':'');
+}
+['r1','r2','r3','r4'].forEach(function(id){document.getElementById(id).addEventListener('input',updateReward);});
+var presets={balanced:[50,20,10,30],rushed:[95,10,0,5],cheap:[40,30,90,20],timid:[25,10,10,90]};
+document.querySelectorAll('.presets button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=presets[b.dataset.preset];
+    ['r1','r2','r3','r4'].forEach(function(id,i){document.getElementById(id).value=p[i];});
+    updateReward();
+  });
+});
+updateReward();
+
+/* ---------- training loop animation ---------- */
+var iter=0,loopTimer=null;
+document.getElementById('loopBtn').addEventListener('click',function(){
+  if(loopTimer){clearInterval(loopTimer);loopTimer=null;}
+  var i=0;
+  document.querySelectorAll('.lstep').forEach(function(s){s.classList.remove('on');});
+  loopTimer=setInterval(function(){
+    document.querySelectorAll('.lstep').forEach(function(s){s.classList.remove('on');});
+    if(i<4){document.getElementById('ls'+i).classList.add('on');i++;}
+    else{
+      clearInterval(loopTimer);loopTimer=null;iter++;
+      document.getElementById('loopStatus').textContent="已完成迭代："+iter+" 轮（示意）— 参数已更新，回到步骤 A 抽新任务继续。真实训练要这样转成百上千轮。";
+      document.querySelectorAll('.lstep').forEach(function(s){s.classList.remove('on');});
+    }
+  },700);
+});
+</script>
+</body>
+</html>

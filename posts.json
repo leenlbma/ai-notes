@@ -54,6 +54,69 @@
         "title": "造山的人",
         "summary": "《孤山独影》的画面和玩法，让我想认识做出它的人。读完他们的访谈，也想聊聊自己在做的 Agent。"
       }
+    },
+    {
+      "no": "05",
+      "slug": "05-shopping-agent-overview",
+      "date": "2026-11",
+      "zh": {
+        "title": "购物 Agent 系列总览 · 七篇串成一套课",
+        "summary": "从消费者的六个真实痛点出发：购物 Agent 是什么、它如何回应这些需求，以及六篇正文如何串成一套完整的课。"
+      }
+    },
+    {
+      "no": "06",
+      "slug": "06-shopping-agent-training",
+      "date": "2026-11",
+      "zh": {
+        "title": "电商购物助手 Agent 训练 · 给资深工程师的直觉课",
+        "summary": "Agent 模型怎么训：数据、SFT、强化学习、评测与常见坑，写给不懂算法的资深工程师，零公式。"
+      }
+    },
+    {
+      "no": "07",
+      "slug": "07-shopping-agent-engineering",
+      "date": "2026-11",
+      "zh": {
+        "title": "购物助手 Agent 工程实现",
+        "summary": "Agent 框架怎么选、Harness 怎么设计：主循环、工具调度、上下文管理与支付护栏。"
+      }
+    },
+    {
+      "no": "08",
+      "slug": "08-shopping-agent-data-eval",
+      "date": "2026-11",
+      "zh": {
+        "title": "购物助手 Agent 数据与评测",
+        "summary": "数据从哪来、轨迹怎么筛怎么洗；离线、在线与人工评测如何分工，指标怎么定才不被刷分骗到。"
+      }
+    },
+    {
+      "no": "09",
+      "slug": "09-shopping-agent-product",
+      "date": "2026-11",
+      "zh": {
+        "title": "购物助手 Agent 产品视角",
+        "summary": "同一个购物助手，产品设计、运营、商家三方各要做什么，又如何分工协作。"
+      }
+    },
+    {
+      "no": "10",
+      "slug": "10-shopping-agent-future",
+      "date": "2026-11",
+      "zh": {
+        "title": "购物 Agent 的未来",
+        "summary": "结合业界进展与最佳实践：模型、工程、数据、产品四个维度，购物 Agent 会往哪里走。"
+      }
+    },
+    {
+      "no": "11",
+      "slug": "11-shopping-agent-cognition",
+      "date": "2026-11",
+      "zh": {
+        "title": "电商架构师的 Agent 认知升级",
+        "summary": "传统电商架构师面向 Agent 时代的七个认知转变：从人点页面到机器读接口，从流程写死到意图驱动。"
+      }
     }
   ]
 }

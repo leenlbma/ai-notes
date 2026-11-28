@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>购物 Agent 的未来</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --card:#ffffff; --line:#e5e2dc; --line2:#d6d2c9;
+  --ink:#171a21; --ink2:#3d4452; --mut:#6b7280; --faint:#9aa0ad;
+  --acc:#e85d26; --acc-bg:#fff1ea; --acc-ink:#9a3406;
+  --teal:#0e7c6b; --teal-bg:#e6f4f1; --teal-ink:#075e51;
+  --amber:#b7791f; --amber-bg:#fdf3d7;
+  --red:#c2410c; --red-bg:#fef0e8;
+  --blue:#1d4ed8; --blue-bg:#e8eefc;
+  --code-bg:#171a21; --code-ink:#e8eaf0;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151c; --bg2:#171b24; --card:#1b202c; --line:#2a303f; --line2:#363e50;
+    --ink:#eceef2; --ink2:#c3c8d3; --mut:#9aa3b2; --faint:#6b7486;
+    --acc:#ff7a45; --acc-bg:#3a2115; --acc-ink:#ffb38f;
+    --teal:#2dd4bf; --teal-bg:#12332e; --teal-ink:#7ee8d8;
+    --amber:#fbbf24; --amber-bg:#332a10;
+    --red:#fb923c; --red-bg:#331d0e;
+    --blue:#93b4fd; --blue-bg:#1c2a4d;
+    --code-bg:#0b0e14; --code-ink:#dbe1ee;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;margin:14px 0}
+pre .c{color:#8b93a7} pre .k{color:#ff9e7a} pre .s{color:#7ee8d8} pre .f{color:#93b4fd}
+
+.hero{padding:44px 0 8px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-ink);background:var(--acc-bg);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.18;font-weight:900;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:17px;color:var(--ink2);max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card)}
+.analogy{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr}
+.analogy div{padding:18px 20px}
+.analogy div+div{border-left:1px solid var(--line)}
+.analogy b{font-size:15px}
+.analogy p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.analogy .hl{background:var(--acc-bg)}
+@media(max-width:640px){.analogy{grid-template-columns:1fr}.analogy div+div{border-left:none;border-top:1px solid var(--line)}}
+.toc{margin:28px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:13.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+
+section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:none}
+.snum{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc);font-weight:600}
+h2{font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;margin:6px 0 10px}
+h3{font-size:17px;font-weight:700;margin:26px 0 8px}
+p{color:var(--ink2)} p b, li b{color:var(--ink)}
+.sub{color:var(--mut);font-size:15px;margin-top:0}
+ul,ol{color:var(--ink2);padding-left:22px} li{margin:5px 0}
+.callout{border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:15px}
+.callout p{margin:0;color:inherit}
+.callout.warn{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.callout.tip{background:var(--teal-bg);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.callout.note{background:var(--bg2);border:1px solid var(--line)}
+.callout b.t{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--card)}
+.card h4{margin:0 0 6px;font-size:15.5px}
+.card p{margin:0;font-size:14.5px}
+.card .ic{font-size:20px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--bg2);font-weight:700;color:var(--ink)}
+td{color:var(--ink2)}
+@media(max-width:640px){th,td{min-width:0;font-size:13.5px;padding:8px 9px}}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:.82em;background:var(--bg2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;font-size:14px}
+.flow .n{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:600;color:var(--ink)}
+.flow .n a{color:inherit;text-decoration:none}
+.flow .n a:hover{text-decoration:underline}
+.flow .arr{color:var(--faint)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs button{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpane{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:12px;background:var(--card)}
+.tabpane h4{margin:0 0 6px} .tabpane p{margin:0 0 8px;font-size:15px}
+.verdict{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--teal-bg);color:var(--teal-ink);display:inline-block}
+.risk{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--red-bg);color:var(--red);display:inline-block;margin-left:6px}
+
+.stepper{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:18px 0}
+.stepper-head{background:var(--bg2);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.stepper-head b{font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-width:36px;height:36px;min-height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink2);padding:0 8px}
+.dots button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.stepper-body{padding:20px}
+.phase{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.phase.in{background:var(--blue-bg);color:var(--blue)}
+.phase.act{background:var(--acc-bg);color:var(--acc-ink)}
+.phase.obs{background:var(--teal-bg);color:var(--teal-ink)}
+.phase.lab{background:var(--amber-bg);color:var(--amber)}
+.stepper-body h4{margin:0 0 8px;font-size:18px}
+.stepper-body p{margin:0 0 10px;font-size:15px}
+.stepper-body .io{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;color:var(--ink2)}
+.stepper-foot{display:flex;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.btn{border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:10px 18px;font-size:15px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:0 20px 16px}
+.progress i{display:block;height:100%;background:var(--acc);transition:width .3s}
+
+.sim{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--card);margin:16px 0}
+.sim-msg{font-size:14.5px;margin-top:12px;min-height:24px;color:var(--ink2)}
+.sim-msg b{color:var(--ink)}
+
+.lvbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.lvbtns button{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 8px;font-size:14px;font-weight:700;color:var(--ink2);min-height:52px}
+.lvbtns button small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:2px}
+.lvbtns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lvbtns button.on small{color:#ffe3d3}
+@media(max-width:560px){.lvbtns{grid-template-columns:1fr}}
+
+.bars{margin:16px 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar-row .bl{color:var(--ink);font-weight:600}
+.bar-track{height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.bar-row output{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2)}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr 64px}.bar-row .bl{grid-column:1/-1}}
+
+.check{list-style:none;padding:0;margin:14px 0}
+.check li{padding:11px 14px 11px 42px;position:relative;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card);font-size:15px;color:var(--ink2)}
+.check li b{color:var(--ink)}
+.check li::before{content:"✓";position:absolute;left:14px;top:10px;width:20px;height:20px;border-radius:6px;background:var(--teal-bg);color:var(--teal-ink);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.loop-diagram{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:16px 0}
+.loop-diagram .step{flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.loop-diagram .step b{display:block;font-size:14.5px;margin-bottom:4px}
+.loop-diagram .step p{margin:0;font-size:13.5px}
+.loop-diagram .arr{align-self:center;color:var(--faint);font-size:18px}
+@media(max-width:640px){.loop-diagram .arr{display:none}}
+
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:22px;color:var(--mut);font-size:14px}
+.src{font-size:13.5px;color:var(--mut)}
+.src li{margin:4px 0}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="hero-tag">🔮 购物助手 Agent · 未来篇</span>
+  <h1>购物 Agent 的未来：<br>从会聊天的导购，<em>到替你跑腿的买手</em></h1>
+  <p class="lead">前四篇把购物助手从里到外拆了一遍：模型怎么训、系统怎么搭、数据和评测怎么做、产品运营商家各管什么。这一篇抬头看路——结合 2025 到 2026 年业界真实发生的事，判断接下来三到五年，购物 Agent 在<b>产品、工程、模型、数据</b>四条线上会往哪里走，哪些已经是明牌，哪些还是赌注。</p>
+  <div class="hero-meta">
+    <span>系列第五篇 · 训练篇 / 工程篇 / 数据评测篇 / 产品篇 的续篇</span>
+    <span>业界进展截至 2026 年 11 月，文末附来源</span>
+    <span>案例延续：那双 500 元内的宽脚跑鞋</span>
+  </div>
+  <div class="analogy">
+    <div><b>前四篇 · 把店开起来</b><p>店员训好了、店面搭好了、账本和考核有了、店长运营供货商各就各位。</p></div>
+    <div><b>这一年 · 整条街在变</b><p>支付巨头、平台、零售商同时下场：<b>协议、入口、授权</b>三件事在 2025–2026 年集中落子。</p></div>
+    <div class="hl"><b>本篇 · 看这条街往哪修</b><p>四条线一起看：产品上入口怎么变，工程上协议怎么分层，模型上脑子怎么练，数据上燃料怎么换。</p></div>
+  </div>
+  <nav class="toc">
+    <a href="#history">① 业界刚发生了什么</a><a href="#entry">② 产品：入口之争</a><a href="#delegate">③ 产品：从应答到托管</a><a href="#protocol">④ 工程：协议层</a><a href="#runtime">⑤ 工程：运行时进化</a><a href="#model">⑥ 模型：更会买的脑子</a><a href="#data">⑦ 数据：新燃料与新资产</a><a href="#roadmap">⑧ 三段路线图</a><a href="#judge">⑨ 判断与取舍</a><a href="#final">⑩ 收官清单</a>
+  </nav>
+</header>
+
+<section id="history">
+  <span class="snum">01 / 业界进展</span>
+  <h2>先补课：过去一年多，业界到底落了哪些子</h2>
+  <p>产品篇把店开起来了：产品、运营、商家三方分了工，信任兜底也有了方案。但这条街本身在变——三方分工能不能跑通、兜底要兜到什么程度，一半要看业界这盘棋怎么下。先对齐过去一年业界落了哪些子。</p>
+  <p class="sub">谈未来之前先对齐事实。下面六件事都真实发生了，点着看——后面所有判断都建立在它们之上。</p>
+  <div class="stepper" id="histStepper">
+    <div class="stepper-head"><b>2024.11 – 2026 · 关键事件时间线</b><div class="dots" id="histDots"></div></div>
+    <div class="stepper-body" id="histBody"></div>
+    <div class="progress"><i id="histProg"></i></div>
+    <div class="stepper-foot">
+      <button class="btn" id="histPrev">← 上一件</button>
+      <button class="btn pri" id="histNext">下一件 →</button>
+    </div>
+  </div>
+  <div class="callout note">
+    <b class="t">读这段历史的正确姿势</b>
+    <p>不用背协议名词，只看三个同时发生的迁移：<b>入口在迁移</b>（从搜索框到对话）、<b>协议在成形</b>（一家一对接变成行业共同语言）、<b>支付授权在独立成层</b>（从「点一下确认」变成「一张可验证的签名授权书」）。这三件事，就是本篇后面四条线的总源头。</p>
+  </div>
+</section>
+
+<section id="entry">
+  <span class="snum">02 / 产品 · 一</span>
+  <h2>入口之争：用户不再逛街，Agent 替他逛</h2>
+  <p class="sub">产品线最大的变量不是功能，而是「购物从哪里开始」。开始的地方变了，流量、货架、广告全都要重写。</p>
+  <p>过去二十年，购物的起点是<b>搜索框和货架</b>：人自己搜、自己翻、自己比。Agent 时代，起点变成<b>一句话需求</b>：「500 以内，宽脚跑鞋，周五前到。」翻和比的活儿被 Agent 接走，于是出现三个入口形态的正面竞争：</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🏬</div><h4>平台自有 Agent</h4><p>长在电商平台站内：懂自家库存、价格、会员和售后，转化链路最短。亚马逊的 Alexa for Shopping（前 Rufus）、沃尔玛的 Sparky、国内各大平台的站内 AI 导购都是这一路。弱点也明显：只推自家的货，用户天然怀疑它「王婆卖瓜」。</p></div>
+    <div class="card"><div class="ic">🌐</div><h4>通用 Agent 入口</h4><p>ChatGPT、Gemini 这类超级助手：跨平台比价、中立性强，是用户「问第一句」的地方。弱点是离交易远——库存、售后、履约都要靠协议接进来，而且商家凭什么把订单交给它，是个商业问题不只是技术问题。</p></div>
+    <div class="card"><div class="ic">🧳</div><h4>商家 Agent 出巡</h4><p>商家把自己的 Agent 派驻到各个入口里去：Sparky 进驻 ChatGPT 和 Gemini 就是这个打法——对话发生在别人家，但商品、购物车、会员和结账还是商家自己的。产品篇讲的「商家要供好货」，升级成了「商家要派好店员」。</p></div>
+  </div>
+  <h3>连带变的三件事</h3>
+  <ul>
+    <li><b>流量规则变了。</b>过去商家做 SEO，讨好搜索引擎的排名；以后要做「被 Agent 选中」——商品信息写给机器读、参数结构化、口碑数据可引用。业界已经在用 GEO（生成式引擎优化）称呼这门新生意，它是产品篇「商家数据机器可读」的放大版。</li>
+    <li><b>货架变了。</b>Agent 不看装修和主图美颜，它看属性、价格、库存、时效、退货政策。详情页从「说服人」变成「喂饱机器 + 说服人」双写，视觉种草的权重下降，硬参数的权重上升。</li>
+    <li><b>广告变了，也危险了。</b>当推荐由 Agent 给出，「付费能不能排前面」立刻变成行业问题。可以预见的红线是：<b>付费推荐必须可标识、可审计</b>，否则用户一旦发现 Agent 在恰饭，信任崩盘的速度比传统广告快得多——因为用户是把钱包托付给它的。</li>
+  </ul>
+  <div class="callout tip">
+    <b class="t">工程类比</b>
+    <p>入口之争像当年的<b>浏览器之争</b>：谁占住用户发起请求的第一个框，谁就握有分发权。但和浏览器不同的是，这次框后面连着钱包——所以这场战争的胜负手不是装机量，而是<b>谁先让用户敢把支付授权交出来</b>。</p>
+  </div>
+</section>
+
+<section id="delegate">
+  <span class="snum">03 / 产品 · 二</span>
+  <h2>从应答到托管：产品形态的四级跳</h2>
+  <p class="sub">产品篇讲过放权档位 L0–L3。把时间轴拉长，放权不是一次设置，而是整个品类要走完的四级台阶——两边正好一一对应：</p>
+  <div class="flow">
+    <span class="n">L0 → 一级 · 被动应答</span><span class="arr">→</span>
+    <span class="n">L1 → 二级 · 主动导购</span><span class="arr">→</span>
+    <span class="n">L2 → 三级 · 条件托管</span><span class="arr">→</span>
+    <span class="n">L3 → 四级 · 目标托管</span>
+  </div>
+  <p>四级各自的样子，一句话一个：一级是问一句答一句，给建议、做比较，2024 年的导购机器人基本停在这里；二级不用问也开口——降价了、快没货了、常买的纸巾该补了，靠价格监控和补货周期建模；三级是人定条件、Agent 等触发，「这双鞋降到 450 以下直接买」，亚马逊的 Auto Buy 已经是这个形态；四级只给目标和预算，「每月运动装备 800 块，你看着办」，Agent 自主规划、执行、事后汇报。</p>
+  <p>拿跑鞋这单看演化：今天你说「帮我找双跑鞋」，它搜给你看；二级时它会说「你上次买的鞋跑了 600 公里，该换了，同款出了新配色」；三级时你只需留一句话「降到 450 就下单，码数照旧」；四级时，换鞋、买袜子、报名赛事的装备清单，它按你的运动预算整体安排，你只看月度账单。</p>
+  <h3>托管时代，产品设计的新功课</h3>
+  <ul>
+    <li><b>授权书要产品化。</b>额度上限、品类白名单、有效期、随时一键撤销——AP2 的 Mandate 在协议层给了原语，产品层要把它做成普通人看得懂、敢签字的界面。这是未来购物产品最重要的一个页面，比结账页还重要。</li>
+    <li><b>账本要可审计。</b>每笔托管消费都要能回放：当时为什么买、花了多少、有没有更便宜的没选、依据是什么。产品篇的「信任三件套」在这里升级为<b>事后可查账</b>。</li>
+    <li><b>打扰要重新定价。</b>应答时代怕的是答错；托管时代怕的是<b>自作主张和过度请示之间的分寸</b>。哪些事买完再报、哪些事买前必问，要按金额和可逆性分级，并且让用户能调。</li>
+  </ul>
+  <div class="callout warn">
+    <b class="t">别跳级</b>
+    <p>四级台阶的每一级，靠的都是上一级的信任存量。沃尔玛的复盘是个现成的教训：聊天内结账的转化率只有自家网站的约三分之一——用户不是不会用，是<b>还没信到把结账也交出去</b>。产品节奏上，先把「比价、提醒、复购」这些低风险高频动作做扎实，再谈托管，别一上来就宣传「全自动购物」。</p>
+  </div>
+</section>
+
+<section id="protocol">
+  <span class="snum">04 / 工程 · 一</span>
+  <h2>协议层：从一家一对接，到分层成栈</h2>
+  <p class="sub">工程线最确定的趋势：购物 Agent 的基础设施正在像当年的互联网一样分层。点一点每一层，看它管什么、代表是谁、工程上要做什么。</p>
+  <div class="tabs" id="protoTabs"></div>
+  <div class="tabpane" id="protoPane"></div>
+  <p>为什么说分层是必然？因为这四层变化的速度完全不同：<b>工具接入</b>天天有新商家新接口，<b>商业流程</b>一年一变，<b>支付授权</b>涉及合规、十年一变。绑死在一套协议里，等于把快变量和慢变量焊在一起。工程篇讲的 Harness，未来最重要的一个新模块就是<b>协议适配层</b>：上层业务逻辑只认自家的任务模型，下层对 ACP、UCP、商家私有 API 做翻译，协议之争打成什么样，业务代码不动。</p>
+  <div class="callout note">
+    <b class="t">一个具体的工程信号</b>
+    <p>UCP 要求商家在网站根目录放一个 <span class="kbd">/.well-known/ucp</span> 文件，声明自己支持哪些能力、用什么支付、用哪把公钥签名——相当于给 Agent 看的「门牌号 + 营业执照」。可以预见，<b>「Agent 可访问性」会像今天的移动端适配一样，成为商家技术团队的常规验收项</b>：没有门牌号的商家，在 Agent 的世界里等于没开门。</p>
+  </div>
+</section>
+
+<section id="runtime">
+  <span class="snum">05 / 工程 · 二</span>
+  <h2>运行时进化：多 Agent、机器身份、跨组织追踪</h2>
+  <p class="sub">协议解决「怎么说话」，运行时还要解决三件新事：Agent 和 Agent 怎么协作、机器怎么证明自己是谁、出了问题怎么跨公司定位。</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🤝</div><h4>Agent 对 Agent</h4><p>你的买手 Agent 会和商家的销售 Agent 直接谈：能不能再优惠、能不能改地址、退货怎么走。麦肯锡把这叫 agent-to-agent 模式。工程上最怕的不是谈不成，是<b>谈起来没完</b>——两边来回砍价烧掉的推理成本比省下的钱还多。护栏要加新的一条：谈判轮次和总成本上限，超了就转人工或按底价成交。</p></div>
+    <div class="card"><div class="ic">🪪</div><h4>机器要有身份证</h4><p>过去商家防的是爬虫，靠验证码和频率限制一刀切。以后不行了：合法买手 Agent 和黄牛 Agent 长得一模一样。Visa 的 TAP、Mastercard 的 Agent Pay 都在做同一件事——<b>给 Agent 发可验证的身份凭证</b>，商家按身份分级放行。风控的对象，从「防人作弊」变成「给机器分好坏」。</p></div>
+    <div class="card"><div class="ic">🧭</div><h4>Trace 要跨组织</h4><p>一单交易要穿过用户 Agent、协议层、商家系统、支付网络四方。买错了算谁的？没有跨组织的链路追踪，就只能四方互相甩锅。工程篇讲的单机 Trace 会长成<b>带签名的跨域审计链</b>：每一跳谁做了什么决定、依据哪条授权，都可验证、不可抵赖。这也是 AP2 把授权做成签名凭证的原因。</p></div>
+  </div>
+  <h3>一个过渡形态：先「看屏幕」，再等协议</h3>
+  <p>长尾商家短期内不会接任何协议，怎么办？业界的答案是 <b>GUI Agent</b>：像人一样打开网页、看屏幕、点按钮完成下单——亚马逊的 Buy for Me 替用户去品牌官网买东西，靠的就是这类能力。它覆盖广，但脆弱：页面改版就失效、速度慢、出错难定位。所以判断是：<b>GUI 是桥，协议是路</b>。工程投入的比例应该随商家协议覆盖率动态调整，头部商家走协议，长尾靠 GUI 兜底，两条腿走三五年是常态。</p>
+  <div class="callout tip">
+    <b class="t">和工程篇的接头</b>
+    <p>工程篇的五层架构不用推翻，变的是每一层的邻居变多了：工具层多了协议适配，护栏层多了谈判预算和身份校验，可观测层多了跨域审计。Harness 的设计原则没变——<b>把不确定的部分关进可替换的模块里</b>，这次关进去的是「整个行业的标准之争」。</p>
+  </div>
+</section>
+
+<section id="model">
+  <span class="snum">06 / 模型</span>
+  <h2>模型线：从会聊天，到会办事、记得住、算得清</h2>
+  <p class="sub">训练篇讲过 SFT 打底、RL 对齐、评测兜底。往未来看，购物场景对模型提出四个新要求，每个都有明确的训练方法对应。</p>
+  <div class="grid2">
+    <div class="card"><div class="ic">🧭</div><h4>长程办事能力</h4><p>一单托管任务可能跨几十步、等三天、中间还要处理缺货改派。模型要练的不是单步答对，而是<b>长程规划 + 中途纠错</b>。训练方法对应的是在模拟商城里做强化学习：从找货、比价到售后全程演一遍，用最终结果给奖励——训练篇的轨迹学习，规模放大一百倍。</p></div>
+    <div class="card"><div class="ic">✅</div><h4>可验证奖励是购物的天赐条件</h4><p>RL 最难的是奖励从哪来。购物恰好是对错最可机器判定的领域之一：价格真不真、库存有没有、订单对不对、预算超没超，全都能自动核验。所以购物很可能成为 Agent RL 的<b>主训练场</b>之一：在这里练出的「不瞎编、先核实、守约束」，会迁移到其他 Agent 场景。</p></div>
+    <div class="card"><div class="ic">👀</div><h4>多模态成标配</h4><p>拍照搜同款、对着旧鞋拍一张判断磨损和尺码、虚拟试穿、看直播片段找商品——未来的购物模型默认是<b>能看</b>的。纯文本导购会像没有图片的电商页面一样过时。数据侧要提前备多模态轨迹，别等模型到位了才发现训练数据全是文字。</p></div>
+    <div class="card"><div class="ic">🧠</div><h4>记忆与大小模型协同</h4><p>「记得住这个人」会成为核心能力：码数、脚型、品牌雷区、预算习惯，跨会话、跨品类地积累。但记忆也是隐私雷区，合理的架构是<b>大小模型协同</b>：端侧小模型保管敏感偏好、处理高频简单任务，云端大模型只在复杂决策时被调用，且只拿到脱敏后的必要信息。成本账也成立——九成请求根本不用惊动大模型。</p></div>
+  </div>
+  <div class="callout note">
+    <b class="t">一个容易被高估、一个容易被低估</b>
+    <p>容易被高估的是<b>单模型智商</b>：购物任务的上限更多卡在数据新鲜度和工具可靠性上，模型再聪明，库存接口给了假数据照样买错。容易被低估的是<b>拒绝能力</b>：会说「这个我办不了、预算内没有合格的」并且给出替代方案的模型，比硬凑一单的模型长期留存高得多——拒绝，是托管时代最值钱的模型行为之一。</p>
+  </div>
+</section>
+
+<section id="data">
+  <span class="snum">07 / 数据</span>
+  <h2>数据线：燃料在换，资产也在换</h2>
+  <p class="sub">数据与评测篇的三本账（训练、评测、回流）不变，但账里的内容要换四处。</p>
+  <h3>1. 商品数据：从文案到实时接口</h3>
+  <p>详情页文案是给人看的静态快照，Agent 要的是<b>结构化属性 + 实时价格库存接口</b>。价格五分钟一变、库存按件算，喂给 Agent 的数据慢一拍，买错的责任就是数据的。商家侧会出现新的数据岗位：维护「Agent 货架」——和给人看的货架是两套，前者拼准确和时效，后者拼美观和转化。产品篇的商家自检清单，未来会从「建议做」变成协议接入的<b>硬性门槛</b>。</p>
+  <h3>2. 用户数据：偏好记忆是资产，也是战场</h3>
+  <p>谁掌握用户的长期偏好，谁的 Agent 就更懂他——这份数据会成为平台间最激烈的争夺点，也必然是最严的监管点。可以预期的产品形态是<b>偏好可携带</b>：用户能查看、导出、删除自己的购物记忆，换一个 Agent 也能带走。做不到这一点的平台，短期占便宜，长期会被信任和合规两头夹击。</p>
+  <h3>3. 训练数据：多了谈判与售后轨迹</h3>
+  <p>真实会话回流仍然是主燃料（数据篇的老规矩：脱敏、筛选、分账）。新增两类高价值轨迹：<b>跨商家比价轨迹</b>（教 Agent 货比三家而不是只推自家）和 <b>Agent 间谈判与售后轨迹</b>（教它怎么协商、怎么退换）。同时，合成数据会从补充变成主力之一：用<b>模拟用户</b>（不同预算、性格、挑剔程度的人格模拟）在模拟商城里批量生成轨迹，先在沙盘里练够，再上真实流量。</p>
+  <h3>4. 评测数据：评测集必须是活的</h3>
+  <p>价格库存天天变，静态题库考不出真实水平。评测会向<b>动态环境</b>走：题目在真实或仿真商城里现场生成，答案现场核验。种子回归集 100+ 道起步的口径不变（区分见训练篇），变的是题目从静态题库变成现场生成。行业层面会出现第三方基准和审计——就像今天 App 要过应用商店审核，未来敢接支付授权的 Agent，可能要先过一本公开的「驾照考试」：幻觉率、越权率、拒答率都有线，过了才准上路。</p>
+  <div class="callout warn">
+    <b class="t">一条数据主权的新问题</b>
+    <p>商家的商品数据被 Agent 平台拿去训练模型，训出来的模型又来决定推不推这家商家的货——这笔账怎么算，已经从技术问题变成合同和协议问题。做平台的一方要提前想清楚<b>数据使用边界并写进协议</b>；做商家的一方，接入协议前先看清楚这一条，别只盯着流量。</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <span class="snum">08 / 路线图</span>
+  <h2>三段路线图：接入期、托管期、编排期</h2>
+  <p class="sub">把四条线合到一条时间轴上。点选三个阶段，看每一段的标志、以及对产品 / 工程 / 模型 / 数据各自的要求。条形图为示意，帮助建立量级感，不是预测数据。</p>
+  <div class="sim">
+    <div class="lvbtns" id="rmBtns"></div>
+    <div id="rmBody"></div>
+    <div class="bars" id="rmBars"></div>
+    <div class="sim-msg" id="rmMsg"></div>
+  </div>
+  <div class="callout note">
+    <b class="t">市场量级（引用预测，口径要看清）</b>
+    <p>麦肯锡 2025 年 10 月的测算：到 2030 年，仅美国 B2C 零售就可能有 <b>0.9–1 万亿美元</b>营收由 Agent「编排」，全球可达 <b>3–5 万亿美元</b>——注意口径：只含商品、不含服务与 B2B，且「编排」包含 Agent 参与调研但人点下单的情况。贝恩的口径更保守（美国 3000–5000 亿美元）。两家差一倍很正常，<b>方向一致、斜率存疑</b>，引用时把口径带上，别只报最大的那个数。</p>
+  </div>
+</section>
+
+<section id="judge">
+  <span class="snum">09 / 判断</span>
+  <h2>收官前的判断：什么不会变，什么别急着信</h2>
+  <p class="sub">六篇写下来，有些结论在未来篇里反而更成立了；也有些热闹，最好先让子弹飞一会儿。</p>
+  <div class="grid2">
+    <div class="card"><h4>✓ 不会变的两件事</h4>
+      <p><b>支付红线不会变。</b>协议再先进，授权、额度、确认这三样只会更严，不会消失（第 ③④ 节已展开）。<br><b>数据质量决定上限。</b>模型和协议都是放大器，商品数据烂，放大的是错误。</p></div>
+    <div class="card"><h4>？ 先别急着信的三件事</h4>
+      <p><b>「聊天内结账将取代网站」。</b>沃尔玛的试点信号已经很清楚（见第 ③ 节），OpenAI 侧也在往「发现 + 跳转商家结账」调。更可能的终局是混合形态。<br><b>「某一家协议会赢家通吃」。</b>ACP 与 UCP 更可能像当年的支付通道一样长期共存、分层组合。<br><b>「Agent 广告是免费的午餐」。</b>恰饭一旦被用户识破，烧掉的是托管授权这个根基。</p></div>
+  </div>
+</section>
+
+<section id="final">
+  <span class="snum">10 / 收官</span>
+  <h2>一张总图，一份清单</h2>
+  <p class="sub">这个系列从「怎么训一个购物 Agent」一路走到「它会走向哪里」。最后把六篇收成一条线：</p>
+  <div class="flow">
+    <span class="n"><a href="../06-shopping-agent-training/">训练篇 · 让它会做事</a></span><span class="arr">→</span>
+    <span class="n"><a href="../07-shopping-agent-engineering/">工程篇 · 让它靠得住</a></span><span class="arr">→</span>
+    <span class="n"><a href="../08-shopping-agent-data-eval/">数据评测篇 · 让它学对考准</a></span><span class="arr">→</span>
+    <span class="n"><a href="../09-shopping-agent-product/">产品篇 · 让它成为生意</a></span><span class="arr">→</span>
+    <span class="n"><a href="../05-shopping-agent-overview/">未来篇 · 让它接入世界</a></span>
+  </div>
+  <p>如果只带走一句话：<b>购物 Agent 的竞争，短期拼模型，中期拼工程和数据，长期拼的是谁先建成「敢把钱包交给你」的信任基础设施。</b>协议、授权、审计、兜底——这些看起来最不性感的部分，恰恰是托管时代真正的护城河。</p>
+  <h3>面向未来的准备清单（现在就能动手）</h3>
+  <ul class="check">
+    <li><b>商家：</b>把商品属性、尺码表、退换政策结构化，库存价格给实时接口——先拿到 Agent 世界的入场券</li>
+    <li><b>工程：</b>Harness 里预留协议适配层，ACP / UCP 先接一个，业务逻辑不绑死任何一家</li>
+    <li><b>工程：</b>给 Agent 的每次跨系统调用留带签名的审计记录，出了问题能定位到跳</li>
+    <li><b>模型：</b>在可验证的模拟商城里练 RL，把幻觉率、越权率、拒答率纳入发布门禁</li>
+    <li><b>数据：</b>偏好记忆做分级授权和一键导出删除，先把合规欠账还上再谈个性化深度</li>
+    <li><b>产品：</b>把授权书页面（额度 / 品类 / 有效期 / 撤销）当一级页面设计，别藏在设置深处</li>
+    <li><b>产品：</b>托管从低风险品类灰度起步：补货、降价触发、复购，先攒信任再放权</li>
+    <li><b>运营：</b>盯盘指标加一类「Agent 间行为」：谈判轮次、协议调用失败率、跨商家比价覆盖率</li>
+  </ul>
+  <footer>
+    <p><a href="../11-shopping-agent-cognition/">下一篇 → 第 6 篇：认知升级</a></p>
+    <p style="margin-top:10px"><b style="color:var(--ink)">主要来源</b></p>
+    <ul class="src">
+      <li>OpenAI：《Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol》（2025-09）<br><a href="https://openai.com/index/buy-it-in-chatgpt/?utm_campaign=article_email&utm_content=article-16713&utm_medium=email&utm_source=sg" target="_blank" rel="noopener">openai.com</a></li>
+      <li>Stripe：《Developing an open standard for agentic commerce》（2025-09-29）<br><a href="https://stripe.com/blog/developing-an-open-standard-for-agentic-commerce" target="_blank" rel="noopener">stripe.com</a></li>
+      <li>McKinsey：《The agentic commerce opportunity》（2025-10）<br><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants" target="_blank" rel="noopener">mckinsey.com</a></li>
+      <li>Eco：《Universal Commerce Protocol (UCP) Explained》（含 UCP 与 AP2、MCP 的分层关系）<br><a href="https://eco.com/support/en/articles/14839408-universal-commerce-protocol-ucp-explained" target="_blank" rel="noopener">eco.com</a></li>
+      <li>AppBrew：《ACP vs UCP vs AP2: Which AI Shopping Protocol Matters?》（2026-11，含 ACP 重心变化与 AP2 捐赠 FIDO 的时间线）<br><a href="https://www.appbrew.com/blogs/acp-vs-ucp-vs-ap2" target="_blank" rel="noopener">appbrew.com</a></li>
+      <li>AI Magazine：《AI in Retail (2026): Shopping Agents, Results, Risks》（含 Alexa for Shopping 使用数据与沃尔玛 Sparky 试点复盘，数据截至 2026-11-25）<br><a href="https://ai-magazine.com/ai-in-retail/" target="_blank" rel="noopener">ai-magazine.com</a></li>
+    </ul>
+  </footer>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  /* ---------- 1. 历史时间线 stepper ---------- */
+  var hist = [
+    {date:"2024.11", cls:"in", tag:"工具层", title:"MCP 发布：Agent 接工具，先有了标准插头",
+     body:"Anthropic 开源 Model Context Protocol（MCP），2025 年相继被 OpenAI、Google 采纳。它具体管什么、和购物协议怎么分层，后文第 ④ 节展开。",
+     io:"意义：工具接入从「一家一对接」变成「标准插头」。\n这是后面所有商业协议的地基——先有插头，才有电器。"},
+    {date:"2025.09", cls:"act", tag:"商业流程层", title:"ACP + Instant Checkout：对话里第一次能直接买单",
+     body:"OpenAI 与 Stripe 发布 Agentic Commerce Protocol（ACP），ChatGPT 内上线即时结账：Etsy 先行，百万级 Shopify 商家跟进。支付用 Shared Payment Token——一张限定商家、限定金额的一次性令牌，Agent 全程碰不到你的卡号。",
+     io:"意义：「对话即货架」第一次跑通发现→下单→支付全链路。\n注意细节：商家保留订单的接受/拒绝权，交易关系还在商家手里。"},
+    {date:"2025.09", cls:"lab", tag:"支付授权层", title:"AP2：把「我同意付款」做成一张签名授权书",
+     body:"Google 发布 Agent Payments Protocol（AP2），60 多家支付与科技机构参与。它把用户授权拆成可密码学签名的凭证（Mandate）：你批准买什么、多少钱封顶，都有据可查、不可抵赖。2026 年 4 月，Google 把 AP2 捐给 FIDO 联盟托管。",
+     io:"意义：支付授权从界面上的「点一下确认」，独立成一层\n可验证的凭证体系——这是托管购物的法律地基。"},
+    {date:"2026.01", cls:"act", tag:"商业流程层", title:"UCP 发布：购物全流程有了跨平台共同语言",
+     body:"Google 与 Shopify 在零售业大会 NRF 上发布 Universal Commerce Protocol（UCP），Walmart、Target、Etsy、Wayfair 共同制定，接入 Google AI Mode 与 Gemini。UCP 管发现、购物车、结账、售后，支付层与 AP2 组合，工具层与 MCP 组合——分层而不是大包大揽。",
+     io:"意义：协议之争进入「分层组栈」阶段。商家接一次，\n就能被多个入口的 Agent 找到并完成交易。"},
+    {date:"2026", cls:"obs", tag:"平台与零售商", title:"零售商下场：自己做 Agent，并守住自家结账",
+     body:"亚马逊把 Rufus 并入 Alexa for Shopping（2026.05），推出 Buy for Me（替用户去品牌官网下单）和按目标价自动买的 Auto Buy；亚马逊称其购物助手 2025 年被超过 3 亿用户使用。沃尔玛的 Sparky 则进驻 ChatGPT 与 Gemini，但商品、购物车与结账都留在沃尔玛自己手里。",
+     io:"意义：零售商的共识是——入口可以借，交易不能丢。\n「商家 Agent 出巡」成为第三种入口形态。"},
+    {date:"2026", cls:"lab", tag:"复盘信号", title:"第一轮狂热后的冷静：结账未必留在聊天里",
+     body:"沃尔玛试点发现聊天内结账的转化明显不敌自家网站（数据见第 ③ 节），随后结束该试点、改走 Sparky 出巡路线；OpenAI 侧也在 2026 年把 ACP 的重心从聊天内结账往「商品发现 + 回商家结账」调整。",
+     io:"意义：技术上能买 ≠ 用户愿意在这里买。信任没到位之前，\n「Agent 帮你选、人回商家买」仍是主力形态。"}
+  ];
+  var hi = 0;
+  var hDots = document.getElementById('histDots'), hBody = document.getElementById('histBody'),
+      hProg = document.getElementById('histProg'),
+      hPrev = document.getElementById('histPrev'), hNext = document.getElementById('histNext');
+  hist.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.textContent = (i+1); b.setAttribute('aria-label', '事件 ' + (i+1));
+    b.addEventListener('click', function(){ hi = i; renderHist(); });
+    hDots.appendChild(b);
+  });
+  function renderHist(){
+    var s = hist[hi];
+    hBody.innerHTML = '<span class="phase ' + s.cls + '">' + s.date + ' · ' + s.tag + '</span>' +
+      '<h4>' + s.title + '</h4><p>' + s.body + '</p><div class="io">' + s.io + '</div>';
+    Array.prototype.forEach.call(hDots.children, function(d, i){ d.className = (i===hi ? 'on' : ''); });
+    hProg.style.width = ((hi+1)/hist.length*100) + '%';
+    hPrev.disabled = hi===0; hNext.disabled = hi===hist.length-1;
+  }
+  hPrev.addEventListener('click', function(){ if(hi>0){ hi--; renderHist(); } });
+  hNext.addEventListener('click', function(){ if(hi<hist.length-1){ hi++; renderHist(); } });
+  renderHist();
+
+  /* ---------- 2. 协议栈 tabs ---------- */
+  var protos = [
+    {name:"工具接入层 · MCP", title:"MCP（Model Context Protocol）",
+     body:"管 Agent「怎么调用工具、读取数据」：商家的搜索、库存、订单接口按 MCP 暴露，任何 Agent 框架都能即插即用。它是四层里最先成熟、也最没有争议的一层。",
+     eng:"工程动作：把自家工具按 MCP 规范封装；调用外部工具时优先选 MCP 接口，别再写一次性胶水代码。"},
+    {name:"商业流程层 · ACP / UCP", title:"ACP（OpenAI + Stripe）与 UCP（Google + Shopify）",
+     body:"管「怎么完成一笔买卖」：商品发现、购物车、结账、订单与售后。ACP 偏轻量、绑 Stripe 支付令牌；UCP 覆盖全流程、支付层外置。两家背后分别是最大的对话入口和最大的搜索入口，短期不会合并。",
+     eng:"工程动作：做协议适配层，业务逻辑只认自家任务模型；头部市场先接一家，另一家留好接口位。"},
+    {name:"支付授权层 · AP2", title:"AP2（Agent Payments Protocol）",
+     body:"不管买卖流程，只管一件事：证明「这笔钱是用户批准的」。用签名凭证记录批准的商品、金额上限和有效期，商家和支付方都能独立验证。现由 FIDO 联盟托管，中立性是它的卖点。",
+     eng:"工程动作：把授权当独立工件存储与校验——任何一笔 Agent 发起的支付，都要能出示对应的授权凭证。"},
+    {name:"支付通道层 · x402 等", title:"x402：给机器之间的小额支付留的通道",
+     body:"源自 Coinbase，把 HTTP 的 402 状态码复活成机器可读的「付费才能继续」：Agent 调用付费接口、买数据、买算力时自动完成小额结算。它主要服务 Agent 之间、Agent 与服务之间的交易，不是给人买鞋用的，但会成为 Agent 经济的底层管道之一。",
+     eng:"工程动作：暂时以观察为主；如果你的 Agent 要调用付费 API 或对外提供付费能力，提前在账本里给「机器支出」留科目。"},
+    {name:"身份层 · TAP / Agent Pay", title:"Visa TAP 与 Mastercard Agent Pay",
+     body:"管「来的这个 Agent 是谁、能不能信」：卡组织给 Agent 发可验证身份，商家据此区分合法买手和黄牛爬虫，支付时也能把 Agent 身份纳入风控判断。这一层决定商家敢对 Agent 开多大的门。",
+     eng:"工程动作：Agent 出站请求要带可验证身份，别再伪装成浏览器——伪装策略在新风控体系里会越来越吃亏。"}
+  ];
+  var pTabs = document.getElementById('protoTabs'), pPane = document.getElementById('protoPane'), pi = 0;
+  protos.forEach(function(p, i){
+    var b = document.createElement('button');
+    b.textContent = p.name;
+    b.addEventListener('click', function(){ pi = i; renderProto(); });
+    pTabs.appendChild(b);
+  });
+  function renderProto(){
+    var p = protos[pi];
+    pPane.innerHTML = '<h4>' + p.title + '</h4><p>' + p.body + '</p><p><span class="verdict">' + p.eng + '</span></p>';
+    Array.prototype.forEach.call(pTabs.children, function(d, i){ d.className = (i===pi ? 'on' : ''); });
+  }
+  renderProto();
+
+  /* ---------- 3. 路线图 ---------- */
+  var rms = [
+    {label:"近期 · 2026–2027", small:"接入期", title:"关键词：接协议、补功课",
+     body:"头部商家完成 ACP / UCP 接入，站内导购 Agent 成为大平台标配；托管只在最低风险处冒头——降价提醒、目标价自动买、耗材复购。模型侧多模态导购上线，数据侧开始治理「Agent 货架」。",
+     bars:[["协议接入覆盖（头部商家）",35],["托管消费占比",10],["Agent 间交易量",5]],
+     msg:"这一段的胜负手是<b>入场券</b>：商品数据机器可读、协议接好、授权与审计补齐。做不到的商家，在 Agent 入口里直接隐形。"},
+    {label:"中期 · 2028–2029", small:"托管期", title:"关键词：放权限、拼信任",
+     body:"复购型品类（日用品、耗材、常买品牌）大面积进入条件托管与目标托管；商家 Agent 上岗与买手 Agent 谈判、处理售后；行业出现公开评测基准和「买错险」这类配套服务，Agent 的驾照考试从概念变成现实。",
+     bars:[["协议接入覆盖（头部商家）",70],["托管消费占比",35],["Agent 间交易量",30]],
+     msg:"这一段的胜负手是<b>信任产品化</b>：授权书、账本、兜底谁做得让用户无感又安心，谁的托管额度就涨得快。"},
+    {label:"远期 · 2030+", small:"编排期", title:"关键词：管目标、不管过程",
+     body:"购物对用户从「逛」变成「管」：人只管目标、预算和偏好，Agent 管执行、谈判和售后；跨平台、跨品类的预算整体编排成为常态。麦肯锡测算的万亿级「编排营收」若兑现，零售的权力结构会完成一次迁移——货架属于谁不再重要，用户的授权在谁手里才重要。",
+     bars:[["协议接入覆盖（头部商家）",90],["托管消费占比",60],["Agent 间交易量",55]],
+     msg:"这一段的胜负手是<b>偏好资产</b>：谁沉淀了用户可携带、跨平台的购物记忆，谁就握着下一个时代的入口。"}
+  ];
+  var rBtns = document.getElementById('rmBtns'), rBody = document.getElementById('rmBody'),
+      rBars = document.getElementById('rmBars'), rMsg = document.getElementById('rmMsg'), ri = 0;
+  rms.forEach(function(r, i){
+    var b = document.createElement('button');
+    b.innerHTML = r.label + '<small>' + r.small + '</small>';
+    b.addEventListener('click', function(){ ri = i; renderRm(); });
+    rBtns.appendChild(b);
+  });
+  function renderRm(){
+    var r = rms[ri];
+    rBody.innerHTML = '<h4 style="margin:4px 0 6px;font-size:17px">' + r.title + '</h4><p style="margin:0;font-size:15px">' + r.body + '</p>';
+    rBars.innerHTML = r.bars.map(function(x){
+      return '<div class="bar-row"><span class="bl">' + x[0] + '</span><span class="bar-track"><i style="width:' + x[1] + '%;background:var(--acc)"></i></span><output>' + x[1] + '</output></div>';
+    }).join('');
+    rMsg.innerHTML = r.msg;
+    Array.prototype.forEach.call(rBtns.children, function(d, i){ d.className = (i===ri ? 'on' : ''); });
+  }
+  renderRm();
+})();
+</script>
+</body>
+</html>

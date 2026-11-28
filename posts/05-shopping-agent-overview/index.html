@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>购物 Agent 系列总览 · 七篇串成一套课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --card:#ffffff; --line:#e5e2dc; --line2:#d6d2c9;
+  --ink:#171a21; --ink2:#3d4452; --mut:#6b7280; --faint:#9aa0ad;
+  --acc:#e85d26; --acc-bg:#fff1ea; --acc-ink:#9a3406;
+  --teal:#0e7c6b; --teal-bg:#e6f4f1; --teal-ink:#075e51;
+  --amber:#b7791f; --amber-bg:#fdf3d7;
+  --red:#c2410c; --red-bg:#fef0e8;
+  --blue:#1d4ed8; --blue-bg:#e8eefc;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151c; --bg2:#171b24; --card:#1b202c; --line:#2a303f; --line2:#363e50;
+    --ink:#eceef2; --ink2:#c3c8d3; --mut:#9aa3b2; --faint:#6b7486;
+    --acc:#ff7a45; --acc-bg:#3a2115; --acc-ink:#ffb38f;
+    --teal:#2dd4bf; --teal-bg:#12332e; --teal-ink:#7ee8d8;
+    --amber:#fbbf24; --amber-bg:#332a10;
+    --red:#fb923c; --red-bg:#331d0e;
+    --blue:#93b4fd; --blue-bg:#1c2a4d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+
+.hero{padding:44px 0 8px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-ink);background:var(--acc-bg);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.18;font-weight:900;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:17px;color:var(--ink2);max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card)}
+.analogy{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:repeat(6,1fr)}
+.analogy div{padding:16px 16px 14px}
+.analogy div+div{border-left:1px solid var(--line)}
+.analogy b{font-size:14.5px;display:block;line-height:1.45}
+.analogy .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);font-weight:600}
+.analogy p{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6}
+.analogy .hl{background:var(--acc-bg)}
+@media(max-width:760px){.analogy{grid-template-columns:1fr 1fr}.analogy div+div{border-left:none}.analogy div{border-top:1px solid var(--line)}.analogy div:nth-child(-n+2){border-top:none}.analogy div:nth-child(even){border-left:1px solid var(--line)}}
+.toc{margin:28px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:13.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+
+section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:none}
+.snum{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc);font-weight:600}
+h2{font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;margin:6px 0 10px}
+h3{font-size:17px;font-weight:700;margin:26px 0 8px}
+p{color:var(--ink2)} p b, li b{color:var(--ink)}
+.sub{color:var(--mut);font-size:15px;margin-top:0}
+ul,ol{color:var(--ink2);padding-left:22px} li{margin:5px 0}
+.callout{border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:15px}
+.callout p{margin:0;color:inherit}
+.callout.tip{background:var(--teal-bg);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.callout.note{background:var(--bg2);border:1px solid var(--line)}
+.callout.warn{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+
+/* ---- 全景图 ---- */
+.map-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 6px}
+.map-node{position:relative;text-align:left;border:1.5px solid var(--line2);background:var(--card);border-radius:var(--radius);padding:14px 14px 12px;min-height:118px;transition:border-color .15s, background .15s}
+.map-node .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);font-weight:600}
+.map-node b{display:block;font-size:16px;line-height:1.4;margin:4px 0 4px;color:var(--ink)}
+.map-node span{font-size:12.5px;color:var(--mut);line-height:1.55;display:block}
+.map-node::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--faint);font-weight:700;z-index:1}
+.map-node:last-child::after{content:""}
+.map-node[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-bg)}
+.map-node[aria-pressed="true"] .no{color:var(--acc)}
+@media(max-width:760px){
+  .map-flow{grid-template-columns:1fr}
+  .map-node{min-height:0}
+  .map-node::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
+}
+.map-detail{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:16px;background:var(--card)}
+.map-detail h3{margin:0 0 4px;font-size:18px}
+.map-detail .q{font-size:15px;color:var(--acc-ink);font-weight:700;margin:0 0 10px}
+.map-detail p{margin:0 0 10px;font-size:15px}
+.map-detail ul{margin:0 0 14px;font-size:14.5px}
+.read-link{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:10px;min-height:44px}
+.read-link:hover{opacity:.9}
+.read-link.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+
+/* ---- 逐篇串联 ---- */
+.thread{position:relative;margin-top:24px}
+.thread::before{content:"";position:absolute;left:23px;top:12px;bottom:12px;width:2px;background:var(--line2)}
+@media(max-width:560px){.thread::before{left:17px}}
+.art{position:relative;margin:0 0 22px;padding-left:64px}
+@media(max-width:560px){.art{padding-left:48px}}
+.art .dot{position:absolute;left:8px;top:2px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+@media(max-width:560px){.art .dot{left:2px}}
+.art-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:var(--card)}
+.art-card .kicker{font-size:12.5px;font-weight:700;color:var(--teal-ink);letter-spacing:.03em}
+.art-card h3{margin:4px 0 6px;font-size:20px;line-height:1.35}
+.art-card h3 a{color:var(--ink);text-decoration:none}
+.art-card h3 a:hover{color:var(--acc)}
+.art-card .pos{font-size:15px;margin:0 0 10px}
+.art-card ul{font-size:14.5px;margin:0 0 12px}
+.handoff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+@media(max-width:640px){.handoff{grid-template-columns:1fr}}
+.handoff div{border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.handoff .from{background:var(--bg2);border:1px solid var(--line)}
+.handoff .to{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
+.handoff b{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+.handoff .from b{color:var(--mut)} .handoff .to b{color:var(--amber)}
+
+/* ---- 跑鞋线索 ---- */
+.shoe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
+.shoe div{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--card)}
+.shoe .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);font-weight:600}
+.shoe b{display:block;font-size:14.5px;margin:4px 0;line-height:1.45}
+.shoe p{margin:0;font-size:13px;line-height:1.6}
+@media(max-width:760px){.shoe{grid-template-columns:1fr}}
+
+.recap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+.recap div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:13px 18px;align-items:baseline}
+.recap div+div{border-top:1px solid var(--line)}
+.recap .t{font-weight:700;font-size:14.5px}
+.recap p{margin:0;font-size:14.5px}
+@media(max-width:560px){.recap div{grid-template-columns:1fr;gap:2px}}
+footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="hero-tag">购物 Agent 系列 · 总览</span>
+  <h1>七篇，讲清一件事：<br>怎么做出一个<em>真能替你买东西</em>的购物 Agent</h1>
+  <p class="lead">这套系列用同一个案例——帮用户在 500 元以内买一双适合宽脚的跑鞋——从头到尾讲了六遍：模型怎么训、系统怎么搭、数据和评测怎么做、产品运营商家怎么分工、以及这件事接下来往哪走、以及面向 Agent 时代架构师要换哪些认知。全程不堆公式，算法概念都翻译成工程师熟悉的话：API、状态机、Trace、CI、灰度。</p>
+  <div class="hero-meta">
+    <span>共 7 篇 · 按顺序读是一套课</span>
+    <span>同一单跑鞋，贯穿七篇</span>
+    <span>零公式 · 每篇都有可动手的部分</span>
+    <span>全系列约 1.5 小时读完</span>
+  </div>
+  <div class="analogy" aria-label="七篇分工速览">
+    <div><span class="no">第 1 篇</span><b>训练</b><p>造发动机：让模型学会怎么办事</p></div>
+    <div><span class="no">第 2 篇</span><b>工程实现</b><p>造整辆车：让模型在真实系统里稳定跑</p></div>
+    <div><span class="no">第 3 篇</span><b>数据与评测</b><p>油品与路试：喂什么、考什么、怎么变好</p></div>
+    <div><span class="no">第 4 篇</span><b>产品视角</b><p>开店做生意：产品、运营、商家三方分工</p></div>
+    <div><span class="no">第 5 篇</span><b>未来</b><p>看路往哪修：协议、托管与 Agent 互谈</p></div>
+    <div class="hl"><span class="no">第 6 篇</span><b>认知升级</b><p>换脑子：架构师七个默认假设必须换掉</p></div>
+  </div>
+  <nav class="toc">
+    <a href="#consumer">先说消费者</a>
+    <a href="#intro">这套系列是什么</a>
+    <a href="#map">一张总图</a>
+    <a href="#series">七篇串联</a>
+    <a href="#threads">三条贯穿线</a>
+    <a href="#recap">一页记住七篇</a>
+  </nav>
+</header>
+
+<section id="consumer">
+  <span class="snum">序 / 消费者</span>
+  <h2>先说消费者：为什么需要一个购物 Agent</h2>
+  <p>讲模型和系统之前，先回到买东西的人身上。打开任何一个购物 App，消费者的日常大概是这样的——不缺商品，缺的是把东西买对的力气：</p>
+  <ul>
+    <li><b>需求说不清。</b>嘴上说「随便看看」，心里其实全是约束：预算有上限、脚是宽的、要能跑、颜色别太花。真要自己一条条填进筛选框，又累又容易漏。</li>
+    <li><b>选择太多，挑花眼。</b>同类商品几千个，参数看不懂，评价真假难辨，比价比到一半就放弃，最后凭感觉下单。</li>
+    <li><b>怕买错。</b>尺码差半码、版本差一代，穿上才发现不对，退换一趟折腾好几天。</li>
+    <li><b>怕买贵。</b>今天下单明天降价；优惠券、满减、会员价层层叠叠，算不明白，总觉得自己买在了高点。</li>
+    <li><b>怕被凑单。</b>为了包邮、为了满减，多买一堆用不上的东西，购物车里躺着的全是「当时觉得划算」。</li>
+    <li><b>没时间。</b>下单前反复确认规格、地址、发票，下单后盯物流、催售后、走退货——买东西变成了办手续。</li>
+  </ul>
+  <p>购物 Agent 就是冲着这些痛点来的。它不是一个更会聊天的客服，而是一个<b>能替你办事的买手</b>：你用大白话把需求说出来，它先帮你把模糊的话翻译成可执行的约束——预算多少、尺码多少、什么必须有、什么绝对不要——再拿着这份清单去搜索、比价、核库存、校验参数，把几千个选项收敛成两三个能直接拍板的方案。说不清、挑花眼、怕买贵，这三件事它先替你扛下来。</p>
+  <p>它还有一条分寸：找东西、比价格、查库存这些活全包，但<b>花钱这一步必须停下来等你点头</b>，不替你做主，也不会为了凑满减擅自往订单里塞东西——怕买错、怕被凑单，靠的就是这条规矩。下单之后也不撒手：物流到哪了、价格降了没、退换货走到哪一步，它都能替你盯着。下面这七篇，讲的就是这样一个 Agent 是怎么被一步步做出来的。</p>
+</section>
+
+<section id="intro">
+  <span class="snum">00 / 总介绍</span>
+  <h2>先说清楚：这套系列解决什么问题</h2>
+  <p>市面上讲 Agent 的内容大多停在某一层：要么只讲模型训练，好像训完就上线了；要么只讲框架和提示词，好像拼个 Demo 就是产品。这个系列的出发点是把六层打通——<b>一个购物助手从「模型会办事」到「生意能运转」，中间隔着的每一层，都单独成篇。</b></p>
+  <h3>写给谁看</h3>
+  <ul>
+    <li><b>资深工程师</b>：不懂算法没关系。SFT、RL、奖励函数这些词，每篇都先翻译成工程语言再讲。</li>
+    <li><b>产品和运营</b>：第 4 篇是主场，但前三篇决定了你的产品边界在哪——放权多少、为什么总出 Bad case，答案都在前面。</li>
+    <li><b>商家</b>：第 4 篇讲你的商品页为什么要「写给机器读」，第 5 篇讲流量规则接下来怎么变。</li>
+  </ul>
+  <h3>怎么读</h3>
+  <p>七篇是<b>一条链</b>，不是七篇散文：每一篇结尾留下的问题，正是下一篇的开头。按顺序读，你会看到同一个系统被一层层补完；时间紧可以跳读，每篇都自带案例回顾，不依赖前文细节。下面先给一张总图，再逐篇串。</p>
+</section>
+
+<section id="map">
+  <span class="snum">01 / 全景</span>
+  <h2>一张总图：七篇拼成一个完整的购物 Agent</h2>
+  <p class="sub">点任意一篇，看它在整套系统里管哪一层、回答什么问题。</p>
+  <div class="map-flow" role="group" aria-label="七篇全景图">
+    <button class="map-node" data-art="0" aria-pressed="true"><span class="no">第 1 篇</span><b>训练</b><span>模型从哪来，怎么学会购物这件事</span></button>
+    <button class="map-node" data-art="1" aria-pressed="false"><span class="no">第 2 篇</span><b>工程实现</b><span>框架、Harness、护栏与上线</span></button>
+    <button class="map-node" data-art="2" aria-pressed="false"><span class="no">第 3 篇</span><b>数据与评测</b><span>燃料、考卷，和越用越好的闭环</span></button>
+    <button class="map-node" data-art="3" aria-pressed="false"><span class="no">第 4 篇</span><b>产品视角</b><span>产品、运营、商家三方怎么分工</span></button>
+    <button class="map-node" data-art="4" aria-pressed="false"><span class="no">第 5 篇</span><b>未来</b><span>协议成栈、从应答到托管的路线图</span></button>
+    <button class="map-node" data-art="5" aria-pressed="false"><span class="no">第 6 篇</span><b>认知升级</b><span>给架构师的认知升级：七个默认假设必须换掉</span></button>
+  </div>
+  <div class="map-detail" id="mapDetail" aria-live="polite"></div>
+</section>
+
+<section id="series">
+  <span class="snum">02 / 串联</span>
+  <h2>七篇逐篇串：每篇接住上一篇的问题</h2>
+  <p class="sub">每张卡片都标了两句话：它从上一篇接过什么，又给下一篇留下什么。这就是整个系列的骨架。</p>
+  <div class="thread">
+
+    <article class="art">
+      <span class="dot">1</span>
+      <div class="art-card">
+        <span class="kicker">模型层 · 训练</span>
+        <h3><a href="../06-shopping-agent-training/">如何训练一个电商购物助手 Agent</a></h3>
+        <p class="pos">起点。先分清 Agent 模型和普通聊天模型差在哪，再走完五阶段训练流水线：数据、SFT、RL、评测、上线。</p>
+        <ul>
+          <li><b>一条 9 步轨迹实演</b>：跟着 Agent 买一双宽脚跑鞋——追问尺码、带约束搜索、发现时效不达标自己纠正、确认后才支付。</li>
+          <li><b>奖励权重模拟器</b>：拖滑杆调任务完成、省钱、少打扰、合规安全，看 Agent 怎么长成莽夫型、抠门型、自作主张型或过度保守型。</li>
+          <li>评测不看文笔看「考试通过率」：任务成功率、订单准确率、退款率。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>从哪来</b>系列起点：假设你手上只有一个通用大模型，什么都不会。</div>
+          <div class="to"><b>留给下一篇</b>模型在沙箱里考得再好，到了真实系统里谁来管它的循环、状态和支付？→ 工程篇</div>
+        </div>
+        <a class="read-link" href="../06-shopping-agent-training/">读第 1 篇 · 训练</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">2</span>
+      <div class="art-card">
+        <span class="kicker">系统层 · 工程实现</span>
+        <h3><a href="../07-shopping-agent-engineering/">模型是发动机，工程才是整辆车</a></h3>
+        <p class="pos">接住训练篇的模型，把它装进一个确定的系统：五层架构、Agent 框架选型、以及这一篇的主角——Harness 设计。</p>
+        <ul>
+          <li><b>运行时实演</b>：同一单跑鞋在 Harness 里跑 8 步——校验、裁剪、拦截、落盘，看不确定的模型怎么被确定的状态机管住。</li>
+          <li><b>上下文容量模拟器</b>：往里加搜索结果看「内存」怎么涨，点压缩看它怎么降。</li>
+          <li><b>支付护栏开关模拟</b>：关掉确认开关，就能看到事故剧本——护栏靠规则，不靠模型自觉。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>训练篇的结尾问题：模型训好了，怎么让它在真实系统里稳定、安全地跑？</div>
+          <div class="to"><b>留给下一篇</b>系统跑起来了，但它靠什么持续变好？燃料和考卷没人管，模型只会原地踏步。→ 数据与评测篇</div>
+        </div>
+        <a class="read-link" href="../07-shopping-agent-engineering/">读第 2 篇 · 工程实现</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">3</span>
+      <div class="art-card">
+        <span class="kicker">燃料层 · 数据与评测</span>
+        <h3><a href="../08-shopping-agent-data-eval/">模型学什么，取决于数据喂什么、考卷考什么</a></h3>
+        <p class="pos">训练、评测、回流是三本账，不能混。这一篇讲数据从哪来、怎么洗、谁来判对错，以及评测怎么做才不会被「刷分」骗到。</p>
+        <ul>
+          <li><b>一条轨迹数据的六段解剖</b>：一条购物轨迹到底存了些什么，脱敏在哪一段做。</li>
+          <li><b>数据配比滑杆</b>：调真实、合成、专家数据的比例，看模型「性格」怎么变。</li>
+          <li><b>你来当评测员</b>：三个案例先自己判分，再对照专家判定——其中一个就是擅自凑单踩了支付红线。指标分四层，安全层一票否决。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>工程篇留下的迭代问题：上线之后靠什么变好，靠的就是这一篇的数据闭环。</div>
+          <div class="to"><b>留给下一篇</b>技术闭环齐了，可它还是个「系统」，不是一门生意：谁来定边界、谁来兜底、商家怎么接？→ 产品视角篇</div>
+        </div>
+        <a class="read-link" href="../08-shopping-agent-data-eval/">读第 3 篇 · 数据与评测</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">4</span>
+      <div class="art-card">
+        <span class="kicker">生意层 · 产品视角</span>
+        <h3><a href="../09-shopping-agent-product/">模型和系统都有了，为什么还是做不成一个产品？</a></h3>
+        <p class="pos">换视角：一个购物助手是产品、运营、商家三方合开的店。产品定边界和放权，运营养语料和分诊 Bad case，商家把商品数据治理成机器可读。</p>
+        <ul>
+          <li><b>L0–L3 放权模拟器</b>：把授权档位往上推，看省心程度、转化和事故成本怎么一起变——这是产品设计里最贵的一个决定。</li>
+          <li><b>五步分诊台实演</b>：一个儿童鞋客诉，怎么被拆成三张分别归属的工单。</li>
+          <li><b>商家「Agent 可读性」自检</b>：逐项开关，看你的商品在 Agent 眼里长什么样、为什么落选。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>数据篇的闭环需要人来转：Bad case 谁分诊、规则谁维护、指标谁盯盘——都是这一篇的活。</div>
+          <div class="to"><b>留给下一篇</b>今天这套分工，是建立在今天的入口和规则上的。如果入口和协议都变了呢？→ 未来篇</div>
+        </div>
+        <a class="read-link" href="../09-shopping-agent-product/">读第 4 篇 · 产品视角</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">5</span>
+      <div class="art-card">
+        <span class="kicker">方向层 · 未来</span>
+        <h3><a href="../10-shopping-agent-future/">购物 Agent 的未来：从会聊天的导购，到替你跑腿的买手</a></h3>
+        <p class="pos">展望篇。先拿业界已经落地的事对齐事实，再分产品、工程、模型、数据四条线看方向，最后收成三段路线图和一份准备清单。预测部分页内都标明是判断，不是事实。</p>
+        <ul>
+          <li><b>六件业界大事</b>：MCP、OpenAI 与 Stripe 的 ACP、Google 的 AP2 与 UCP、亚马逊和沃尔玛的实践，以及「聊天内结账转化率只有网站三分之一」这个复盘信号。</li>
+          <li>产品线看入口之争和「从应答到托管」的四级跳；工程线看协议分层成栈、Agent 对 Agent 谈判、机器身份。</li>
+          <li>模型线看长程办事、多模态和记忆；数据线看商品数据实时接口化、偏好记忆成为资产。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>产品篇的三方分工是「今天的最优解」；这一篇回答它还能成立多久、往哪演化。</div>
+          <div class="to"><b>留给下一篇</b>路线图画完了，但路线图是给人执行的——架构师脑子里那七个默认假设不换，路线图落不了地。→ 认知篇</div>
+        </div>
+        <a class="read-link" href="../10-shopping-agent-future/">读第 5 篇 · 未来</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">6</span>
+      <div class="art-card">
+        <span class="kicker">认知层 · 认知升级</span>
+        <h3><a href="../11-shopping-agent-cognition/">电商架构师的 Agent 认知升级</a></h3>
+        <p class="pos">收束篇。接住未来篇的路线图：路线图是给人执行的，架构师的默认假设不换，Agent 系统落不了地。</p>
+        <ul>
+          <li><b>七个默认假设对照表</b>：流程编排→目标委托、数据一致性→上下文一致性、接口契约→意图契约……</li>
+          <li><b>参考架构</b>：Agent 系统比传统电商系统多出来的五层，以及什么不该交给 Agent 的分界线</li>
+          <li><b>给架构师的十条建议 + 自检</b>：读完能上手评审一份 Agent 架构方案</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>未来篇画了接入期、托管期、编排期三段路线图；这一篇回答路线图由谁来执行：架构师的思维转过来没有。</div>
+          <div class="to"><b>回到总图</b>七篇收束：技术五层讲完了，最后一层讲人：从认知层面收束，面向架构师的思维升级。</div>
+        </div>
+        <a class="read-link" href="../11-shopping-agent-cognition/">读第 6 篇 · 认知升级</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="threads">
+  <span class="snum">03 / 贯穿线</span>
+  <h2>三条线，把七篇缝在一起</h2>
+  <h3>线一：同一单跑鞋，跑了七篇</h3>
+  <p>全系列没有换过案例。那双「500 元以内、宽脚、要能跑」的鞋，在每一篇里换一个身份出场——记住它的旅程，七篇的关系就清楚了。</p>
+  <div class="shoe">
+    <div><span class="no">第 1 篇</span><b>一份教材</b><p>它是一条 9 步训练轨迹，Agent 照着它学怎么办事、什么时候必须停下来问人。</p></div>
+    <div><span class="no">第 2 篇</span><b>一次运行时实演</b><p>同一单在 Harness 里跑 8 步：参数校验、上下文裁剪、护栏拦截、状态落盘。</p></div>
+    <div><span class="no">第 3 篇</span><b>一条被解剖的数据</b><p>它被拆成六段存下来、脱敏、判分；它的反面——擅自凑单的那一单——成了评测案例。</p></div>
+    <div><span class="no">第 4 篇</span><b>一件三方协作的事</b><p>订单出了问题，它变成工单在产品、运营、商家之间流转，谁兜底、谁改数据，都有归属。</p></div>
+    <div><span class="no">第 5 篇</span><b>一次未来的交易</b><p>明天买这双鞋，可能不再是人对页面，而是你的 Agent 和商家的 Agent 按协议谈完的。</p></div>
+    <div><span class="no">第 6 篇</span><b>一次委托的边界</b><p>还是那单跑鞋——“给我爸买双舒服的跑鞋，预算 500 以内”：没有按钮没有表单，Agent 自己拆任务；架构师的手艺变成把边界、护栏和兜底提前想全。</p></div>
+  </div>
+  <h3>线二：支付红线，七篇都没松口</h3>
+  <p>「支付不可逆，必须显式确认 + 金额上限」这条红线，在每一篇里换一种形态出现：训练篇里它是奖励函数的<b>硬约束</b>（踩了直接判负分）；工程篇里它是 Harness 的<b>护栏开关</b>（靠规则拦截，不靠模型自觉）；数据评测篇里它是<b>一票否决的安全层指标</b>；产品篇里它是<b>放权档位</b>的上限（L3 也轮不到支付自动过）；未来篇里，它变成了协议层的 <b>AP2 授权凭证</b>——红线没消失，只是从一条规则长成了行业协议。</p>
+  <h3>线三：同一套工程语言</h3>
+  <p>七篇共用一套翻译：SFT 是照着 SOP 练动作，RL 是在沙箱里按分数试错，离线评测是 CI，在线实验是灰度，人工抽检是 Code Review，Harness 是运行时容器。读通任何一篇，这套语言在剩下六篇里都通用。认知篇再补一层：这套语言之上还有架构师的默认假设——流程编排、数据一致性、接口契约，到了 Agent 时代都要换说法。</p>
+  <div class="callout tip"><p><b>一句话记住这条线：</b>模型负责「想」，工程负责「管」，数据负责「喂」，评测负责「考」，产品负责「定边界」，而支付这条线，永远由规则说了算。</p></div>
+</section>
+
+<section id="recap">
+  <span class="snum">04 / 收尾</span>
+  <h2>一页记住七篇</h2>
+  <div class="recap">
+    <div><span class="t">第 1 篇 · 训练</span><p>Agent 不是聊出来的，是训出来的：先照 SOP 学标准动作，再在沙箱里按多维奖励自己改；奖励怎么设，Agent 就长成什么性格。</p></div>
+    <div><span class="t">第 2 篇 · 工程</span><p>把不确定的模型装进确定的系统：Harness 管循环和状态，工具层把电商 API 改成模型能用的样子，支付护栏靠规则不靠自觉。</p></div>
+    <div><span class="t">第 3 篇 · 数据评测</span><p>训练、评测、回流三本账分开记；离线是 CI、在线是灰度、人工抽检是 Code Review；指标分四层，安全层一票否决。</p></div>
+    <div><span class="t">第 4 篇 · 产品</span><p>购物助手是三方合开的店：产品定边界和放权档位，运营做分诊和盯盘，商家把商品数据治理成机器可读、把履约兑现。</p></div>
+    <div><span class="t">第 5 篇 · 未来</span><p>协议正在分层成栈，产品形态从应答走向托管；先接入、再托管、后编排——但支付红线和评测闭环，哪个阶段都不会变。</p></div>
+    <div><span class="t">第 6 篇 · 认知</span><p>最后一层不在系统里，在架构师脑子里：七个默认假设换掉——目标委托、上下文一致性、意图契约——再拿十条建议和一张五层参考架构去评审方案。</p></div>
+  </div>
+  <p style="margin-top:22px">准备好了就从第一篇开始——那双跑鞋还在等着被买下来。</p>
+  <a class="read-link" href="../06-shopping-agent-training/">从第 1 篇开始读 →</a>
+  <a class="read-link ghost" href="../11-shopping-agent-cognition/" style="margin-left:8px">先看收官篇 · 认知升级</a>
+</section>
+
+<footer><a class="read-link" href="../06-shopping-agent-training/">下一篇 → 第 1 篇：训练</a></footer>
+
+</div>
+
+<script>
+var ARTICLES = [
+  {
+    layer: "模型层",
+    title: "第 1 篇 · 如何训练一个电商购物助手 Agent",
+    q: "回答的问题：模型从哪来，怎么从「会聊天」变成「会办事」？",
+    desc: "全系列的地基。五阶段流水线走一遍：准备数据、SFT 学标准动作、RL 在沙箱里按奖励试错、评测把关、上线。购物的「买对了」是多维的——尺码、预算、时效、合规——奖励怎么配比，Agent 就长成什么性格，这是本篇的核心。",
+    points: ["可动手：9 步购物轨迹实演、奖励权重模拟器", "关键概念：轨迹、SFT、RL、奖励函数、硬约束", "产出：一份能直接照着开工的训练清单"],
+    href: "../06-shopping-agent-training/",
+    cta: "读第 1 篇 · 训练"
+  },
+  {
+    layer: "系统层",
+    title: "第 2 篇 · 购物助手 Agent 工程实现",
+    q: "回答的问题：训好的模型，怎么在真实系统里稳定、安全地跑起来？",
+    desc: "发动机造好了，这一层造整辆车。五层架构、框架选型、四种技术路线怎么选，重点是 Harness：循环怎么跑、工具怎么接、上下文怎么管、状态怎么落盘，以及支付这类不可逆动作怎么用规则护栏兜住。",
+    points: ["可动手：五层架构点选、上下文容量模拟器、支付护栏开关、8 步运行时实演", "关键概念：Harness、上下文工程、状态机、护栏、灰度", "产出：从 Demo 到敢接支付的三关路线"],
+    href: "../07-shopping-agent-engineering/",
+    cta: "读第 2 篇 · 工程实现"
+  },
+  {
+    layer: "燃料层",
+    title: "第 3 篇 · 购物助手 Agent 数据与评测",
+    q: "回答的问题：系统靠什么持续变好？数据怎么喂，考卷怎么出？",
+    desc: "训练、评测、回流是三本账，混了就会自己骗自己。这一篇把一条轨迹数据拆开看，讲五条数据渠道各自的坑、清洗脱敏、标注判分，再讲三层评测防线和四层指标体系——以及为什么总分好看也可能是在刷分。",
+    points: ["可动手：轨迹数据六段解剖、数据配比滑杆、你来当评测员", "关键概念：三本账、数据配比、离线/在线/人工三层防线、安全一票否决", "产出：一个能自己转起来的数据闭环"],
+    href: "../08-shopping-agent-data-eval/",
+    cta: "读第 3 篇 · 数据与评测"
+  },
+  {
+    layer: "生意层",
+    title: "第 4 篇 · 购物助手 Agent 产品视角",
+    q: "回答的问题：技术都齐了，为什么还是做不成一个产品？",
+    desc: "视角从系统切到生意。产品设计管岗位说明书、放权档位和信任兜底；运营管冷启动、Bad case 分诊和盯盘；商家管商品数据机器可读、履约兑现和新流量规则。最后一张三方协同时序表把三方怎么配合收齐。",
+    points: ["可动手：三方分工点选、L0–L3 放权模拟器、五步分诊台、商家可读性自检", "关键概念：放权档位、澄清/确认/接管、分诊归因、Agent 可读性", "产出：一张三方协作总清单"],
+    href: "../09-shopping-agent-product/",
+    cta: "读第 4 篇 · 产品视角"
+  },
+  {
+    layer: "方向层",
+    title: "第 5 篇 · 购物 Agent 的未来",
+    q: "回答的问题：今天这套做法，接下来往哪演化？",
+    desc: "展望篇先对齐事实：MCP、ACP、AP2、UCP 这些协议已经落地到哪一步，大厂的实践和复盘信号是什么。再分产品、工程、模型、数据四条线展开，最后收成接入期、托管期、编排期三段路线图和八项准备清单。",
+    points: ["可动手：四条线逐条展开、三段路线图、八项准备清单", "关键概念：协议成栈、从应答到托管、Agent 对 Agent、机器身份、偏好记忆", "产出：哪些是事实、哪些是判断，页内分开标注"],
+    href: "../10-shopping-agent-future/",
+    cta: "读第 5 篇 · 未来"
+  },
+  {
+    layer: "认知层",
+    title: "第 6 篇 · 电商架构师的 Agent 认知升级",
+    q: "回答的问题：传统电商架构师面向 Agent 时代，架构设计上要换哪些认知、给什么建议？",
+    desc: "收束篇。不讲怎么搭 Agent，只讲架构师脑子里七个默认假设必须换掉：流程编排变目标委托、数据一致性变上下文一致性、接口契约变意图契约……再给一张 Agent 系统多出来的五层参考架构、什么不该交给 Agent 的分界，和给架构师的十条建议。",
+    points: ["可动手：七个假设对照表、架构思维自检、十条建议清单", "关键概念：概率性执行者、目标委托、上下文一致性、意图契约", "产出：读完能上手评审一份 Agent 架构方案"],
+    href: "../11-shopping-agent-cognition/",
+    cta: "读第 6 篇 · 认知升级"
+  }
+];
+
+var detail = document.getElementById('mapDetail');
+var nodes = document.querySelectorAll('.map-node');
+function showArt(i){
+  var a = ARTICLES[i];
+  nodes.forEach(function(n, j){ n.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  detail.innerHTML =
+    '<h3>' + a.title + '</h3>' +
+    '<p class="q">' + a.q + '</p>' +
+    '<p>' + a.desc + '</p>' +
+    '<ul>' + a.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+    '<a class="read-link" href="' + a.href + '">' + a.cta + ' →</a>';
+}
+nodes.forEach(function(n){
+  n.addEventListener('click', function(){ showArt(parseInt(n.getAttribute('data-art'), 10)); });
+});
+showArt(0);
+</script>
+</body>
+</html>

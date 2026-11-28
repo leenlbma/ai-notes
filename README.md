@@ -12,6 +12,13 @@ AI 手记：技术让事情变快，我想让它们仍然有意义。
 | 02 | [我理解的“AI 时代虚无主义”](https://leenlbma.github.io/ai-notes/posts/02-ai-nihilism/) | — | 2026-10 |
 | 03 | [在囚徒困境里，种一座花园](https://leenlbma.github.io/ai-notes/posts/03-garden-vs-track/) | — | 2026-10 |
 | 04 | [造山的人](https://leenlbma.github.io/ai-notes/posts/04-cairn-agent-control/) | — | 2026-11-03 |
+| 05 | [购物 Agent 系列总览 · 七篇串成一套课](https://leenlbma.github.io/ai-notes/posts/05-shopping-agent-overview/) | — | 2026-11 |
+| 06 | [电商购物助手 Agent 训练 · 给资深工程师的直觉课](https://leenlbma.github.io/ai-notes/posts/06-shopping-agent-training/) | — | 2026-11 |
+| 07 | [购物助手 Agent 工程实现](https://leenlbma.github.io/ai-notes/posts/07-shopping-agent-engineering/) | — | 2026-11 |
+| 08 | [购物助手 Agent 数据与评测](https://leenlbma.github.io/ai-notes/posts/08-shopping-agent-data-eval/) | — | 2026-11 |
+| 09 | [购物助手 Agent 产品视角](https://leenlbma.github.io/ai-notes/posts/09-shopping-agent-product/) | — | 2026-11 |
+| 10 | [购物 Agent 的未来](https://leenlbma.github.io/ai-notes/posts/10-shopping-agent-future/) | — | 2026-11 |
+| 11 | [电商架构师的 Agent 认知升级](https://leenlbma.github.io/ai-notes/posts/11-shopping-agent-cognition/) | — | 2026-11 |
 
 ## 目录结构
 

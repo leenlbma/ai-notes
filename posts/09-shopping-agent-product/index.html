@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>购物助手 Agent 产品视角</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --card:#ffffff; --line:#e5e2dc; --line2:#d6d2c9;
+  --ink:#171a21; --ink2:#3d4452; --mut:#6b7280; --faint:#9aa0ad;
+  --acc:#e85d26; --acc-bg:#fff1ea; --acc-ink:#9a3406;
+  --teal:#0e7c6b; --teal-bg:#e6f4f1; --teal-ink:#075e51;
+  --amber:#b7791f; --amber-bg:#fdf3d7;
+  --red:#c2410c; --red-bg:#fef0e8;
+  --blue:#1d4ed8; --blue-bg:#e8eefc;
+  --code-bg:#171a21; --code-ink:#e8eaf0;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151c; --bg2:#171b24; --card:#1b202c; --line:#2a303f; --line2:#363e50;
+    --ink:#eceef2; --ink2:#c3c8d3; --mut:#9aa3b2; --faint:#6b7486;
+    --acc:#ff7a45; --acc-bg:#3a2115; --acc-ink:#ffb38f;
+    --teal:#2dd4bf; --teal-bg:#12332e; --teal-ink:#7ee8d8;
+    --amber:#fbbf24; --amber-bg:#332a10;
+    --red:#fb923c; --red-bg:#331d0e;
+    --blue:#93b4fd; --blue-bg:#1c2a4d;
+    --code-bg:#0b0e14; --code-ink:#dbe1ee;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;margin:14px 0}
+pre .c{color:#8b93a7} pre .k{color:#ff9e7a} pre .s{color:#7ee8d8} pre .f{color:#93b4fd}
+
+.hero{padding:44px 0 8px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-ink);background:var(--acc-bg);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.18;font-weight:900;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:17px;color:var(--ink2);max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card)}
+.analogy{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr}
+.analogy div{padding:18px 20px}
+.analogy div+div{border-left:1px solid var(--line)}
+.analogy b{font-size:15px}
+.analogy p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.analogy .hl{background:var(--acc-bg)}
+@media(max-width:640px){.analogy{grid-template-columns:1fr}.analogy div+div{border-left:none;border-top:1px solid var(--line)}}
+.toc{margin:28px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:13.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+
+section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:none}
+.snum{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc);font-weight:600}
+h2{font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;margin:6px 0 10px}
+h3{font-size:17px;font-weight:700;margin:26px 0 8px}
+p{color:var(--ink2)} p b, li b{color:var(--ink)}
+.sub{color:var(--mut);font-size:15px;margin-top:0}
+ul,ol{color:var(--ink2);padding-left:22px} li{margin:5px 0}
+.callout{border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:15px}
+.callout p{margin:0;color:inherit}
+.callout.warn{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.callout.tip{background:var(--teal-bg);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.callout.note{background:var(--bg2);border:1px solid var(--line)}
+.callout b.t{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--card)}
+.card h4{margin:0 0 6px;font-size:15.5px}
+.card p{margin:0;font-size:14.5px}
+.card .ic{font-size:20px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--bg2);font-weight:700;color:var(--ink)}
+td{color:var(--ink2)}
+@media(max-width:640px){th,td{min-width:0;font-size:13.5px;padding:8px 9px}}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:.82em;background:var(--bg2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;font-size:14px}
+.flow .n{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:600;color:var(--ink)}
+.flow .arr{color:var(--faint)}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs button{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpane{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:12px;background:var(--card)}
+.tabpane h4{margin:0 0 6px} .tabpane p{margin:0 0 8px;font-size:15px}
+.verdict{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--teal-bg);color:var(--teal-ink);display:inline-block}
+.risk{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--red-bg);color:var(--red);display:inline-block;margin-left:6px}
+
+/* stepper */
+.stepper{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:18px 0}
+.stepper-head{background:var(--bg2);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.stepper-head b{font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-width:36px;height:36px;min-height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink2);padding:0 8px}
+.dots button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.stepper-body{padding:20px}
+.phase{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.phase.in{background:var(--blue-bg);color:var(--blue)}
+.phase.act{background:var(--acc-bg);color:var(--acc-ink)}
+.phase.obs{background:var(--teal-bg);color:var(--teal-ink)}
+.phase.lab{background:var(--amber-bg);color:var(--amber)}
+.stepper-body h4{margin:0 0 8px;font-size:18px}
+.stepper-body p{margin:0 0 10px;font-size:15px}
+.stepper-body .io{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;color:var(--ink2)}
+.stepper-foot{display:flex;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.btn{border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:10px 18px;font-size:15px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:0 20px 16px}
+.progress i{display:block;height:100%;background:var(--acc);transition:width .3s}
+
+/* sim */
+.sim{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--card);margin:16px 0}
+.sim-bar{height:22px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;margin:12px 0}
+.sim-bar i{display:block;height:100%;transition:width .35s}
+.slider-row{display:grid;grid-template-columns:130px 1fr 52px;gap:12px;align-items:center;margin:12px 0;font-size:14.5px}
+.slider-row label{font-weight:600;color:var(--ink)}
+.slider-row output{font-family:"JetBrains Mono",monospace;font-size:13.5px;text-align:right;color:var(--ink2)}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:36px}
+.sim-msg{font-size:14.5px;margin-top:12px;min-height:24px;color:var(--ink2)}
+.sim-msg b{color:var(--ink)}
+.persona{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.persona span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
+.persona span.on{background:var(--acc-bg);color:var(--acc-ink);border-color:var(--acc)}
+@media(max-width:560px){.slider-row{grid-template-columns:1fr 52px}.slider-row label{grid-column:1/-1}}
+
+/* level picker (autonomy sim) */
+.lvbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.lvbtns button{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 8px;font-size:14px;font-weight:700;color:var(--ink2);min-height:52px}
+.lvbtns button small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:2px}
+.lvbtns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lvbtns button.on small{color:#ffe3d3}
+@media(max-width:560px){.lvbtns{grid-template-columns:1fr 1fr}}
+
+/* bars */
+.bars{margin:16px 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar-row .bl{color:var(--ink);font-weight:600}
+.bar-track{height:16px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.bar-row output{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2)}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr 64px}.bar-row .bl{grid-column:1/-1}}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:14px 0}
+.check li{padding:11px 14px 11px 42px;position:relative;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card);font-size:15px;color:var(--ink2)}
+.check li b{color:var(--ink)}
+.check li::before{content:"✓";position:absolute;left:14px;top:10px;width:20px;height:20px;border-radius:6px;background:var(--teal-bg);color:var(--teal-ink);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.loop-diagram{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:16px 0}
+.loop-diagram .step{flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.loop-diagram .step b{display:block;font-size:14.5px;margin-bottom:4px}
+.loop-diagram .step p{margin:0;font-size:13.5px}
+.loop-diagram .arr{align-self:center;color:var(--faint);font-size:18px}
+@media(max-width:640px){.loop-diagram .arr{display:none}}
+
+/* merchant self-check toggles */
+.tgl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:640px){.tgl-grid{grid-template-columns:1fr}}
+.tgl{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:13px 15px;text-align:left;font-size:14.5px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;min-height:52px;width:100%}
+.tgl .box{flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line2);margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:transparent;background:var(--bg)}
+.tgl.on{border-color:var(--teal)}
+.tgl.on .box{background:var(--teal);border-color:var(--teal);color:#fff}
+.tgl b{color:var(--ink);display:block;font-size:14.5px}
+.tgl span.d{display:block;font-size:13px;color:var(--mut)}
+.agentview{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.7;margin:14px 0;white-space:pre-wrap;word-break:break-word}
+.agentview .ok{color:#7ee8d8}.agentview .miss{color:#ff9e7a}.agentview .dim{color:#8b93a7}
+
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:22px;color:var(--mut);font-size:14px}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="hero-tag">🛒 购物助手 Agent · 产品视角篇</span>
+  <h1>模型和系统都有了，<br><em>为什么还是做不成一个产品？</em></h1>
+  <p class="lead">前三篇讲了模型怎么训、系统怎么搭、数据和评测怎么做。但一个购物助手真正上线之后，成败往往不在算法手里，而在三件「非技术」的事上：<b>产品设计定边界、运营管日常、商家供好货</b>。这一篇就把这三方的活儿拆开讲——谁该做什么、做到什么程度、不做会出什么事。</p>
+  <div class="hero-meta">
+    <span>系列第四篇 · 训练篇 / 工程篇 / 数据评测篇 的续篇</span>
+    <span>案例贯穿：一单「500 元内买宽脚跑鞋」</span>
+    <span>核心问题：产品设计做什么 · 运营做什么 · 商家做什么</span>
+  </div>
+  <div class="analogy">
+    <div class="hl"><b>本篇 · 开店面</b><p>前三篇造好了店员，这一篇开店面——三方分工：产品设计决定<b>它是个什么产品</b>，运营决定<b>它每天转得好不好</b>，商家决定<b>它手里有没有好货可卖</b>。</p></div>
+  </div>
+  <nav class="toc">
+    <a href="#map">① 三方分工全景</a><a href="#boundary">② 产品：定边界</a><a href="#autonomy">③ 产品：放权程度</a><a href="#ux">④ 产品：交互三件套</a><a href="#trust">⑤ 产品：信任与兜底</a><a href="#coldstart">⑥ 运营：冷启动</a><a href="#triage">⑦ 运营：分诊台</a><a href="#opsdaily">⑧ 运营：日常与指标</a><a href="#merchantdata">⑨ 商家：数据要机器可读</a><a href="#merchant2">⑩ 商家：履约与新规则</a><a href="#together">⑪ 三方协同时序</a>
+  </nav>
+</header>
+
+<section id="map">
+  <span class="snum">01 / 全景</span>
+  <h2>先看全景：一个购物助手，是三方合开的店</h2>
+  <p class="sub">用户只看到一个对话框，但对话框背后站着三方。任何一方缺位，体验都会在某个地方断掉。</p>
+  <p>先用开店的类比把三方摆清楚。<b>产品设计</b>是店长兼装修队：决定这家店卖什么、不卖什么，顾客进门怎么接待，结账前要不要再确认一遍。<b>运营</b>是日常值班的人：盯货架、处理投诉、搞活动、看每天的流水和差评。<b>商家</b>是供货商：货好不好、参数写没写清、库存准不准、发货快不快——店员再会说话，货不对也白搭。</p>
+  <div class="tabs" id="roleTabs"></div>
+  <div class="tabpane" id="rolePane"></div>
+  <div class="callout note">
+    <b class="t">一个判断标准</b>
+    <p>上线后出了任何问题，先问一句：<b>这是谁的活儿？</b>推荐错了尺码，可能是产品没设计「问脚型」这一步，也可能是商家尺码表没填，也可能是模型理解错了。三方分工不清的团队，最后所有锅都甩给算法，问题永远修不完。后面第 ⑦ 节的分诊台，就是专门练这个判断的。</p>
+  </div>
+</section>
+
+<section id="boundary">
+  <span class="snum">02 / 产品设计 · 一</span>
+  <h2>产品设计第一件事：给 Agent 写一份「岗位说明书」</h2>
+  <p class="sub">传统 App 的功能边界写在 PRD 里；Agent 的边界要写得更细，因为它会自己做决定。</p>
+  <p>招一个真人导购，你会先说清三件事：你负责哪个品类、哪些事你能自己拍板、哪些事必须请示。Agent 的产品设计第一步就是这份<b>岗位说明书</b>。<b>能力边界与工具权限，前篇已讲，这里只用结论：定不定、定在哪，是产品决策，不是技术决策。</b></p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🎯</div><h4>管什么品类</h4><p>先窄后宽。第一版只做跑鞋和 3C 这类参数明确、退货成本低的品类，还是全品类通吃？范围越宽，长尾问题越多，评测集也越难建。</p></div>
+    <div class="card"><div class="ic">✋</div><h4>能自己拍板到哪一步</h4><p>只推荐？能加购物车？能下单？能付款？每放开一级，省心程度和事故成本同时上升——这是下一节的放权程度问题。</p></div>
+    <div class="card"><div class="ic">🚫</div><h4>明确不做什么</h4><p>不代买处方药、不给投资建议、不承诺「全网最低价」。写进说明书的禁区，要同步落到训练数据、护栏规则和评测用例里，三处一致才算数。</p></div>
+  </div>
+  <p>说明书还要回答一个最容易漏的问题：<b>它搞不定时怎么办？</b>搜不到合适的、预算内没货、用户需求自相矛盾（既要 300 元内又要明天到货的专业跑鞋）——是硬凑一个，还是老实说「没有，建议放宽预算或时效」？产品必须先定调：<b>宁可承认没货，不许编一个</b>。这个调，决定了后面所有团队的工作方向。</p>
+  <div class="callout tip">
+    <b class="t">工程类比</b>
+    <p>岗位说明书就是 Agent 的 <b>API 契约</b>：定义输入输出、能力范围和错误行为。契约没定就开始训模型，等于接口没冻结就写实现，后面每次变更都是全链路返工。</p>
+  </div>
+</section>
+
+<section id="autonomy">
+  <span class="snum">03 / 产品设计 · 二</span>
+  <h2>放权程度：产品设计里最贵的一个决定</h2>
+  <p class="sub">让 Agent 做多少、问多少，是在「省心」和「安全」之间划线。划在哪，按品类分，别一刀切。</p>
+  <p>从「只给建议」到「全自动下单」，放权分四档。点一点，看每一档的用户体验、事故风险和适合的品类怎么变：</p>
+  <div class="sim">
+    <div class="lvbtns" id="lvBtns"></div>
+    <div id="lvBody"></div>
+    <div class="bars" id="lvBars"></div>
+    <div class="sim-msg" id="lvMsg"></div>
+  </div>
+  <p>注意一个反直觉的点：<b>放权不是越高越好，信任才是上限。</b>新用户第一次用，默认停在 L2（代选 + 确认后付款）；用得多了、退货率低，再逐步开放 L3 的品类白名单——先从复购的日用品开始，永远不要从大额 3C 开始。放权的节奏，本质是<b>用小单换信任、用信任换权限</b>。</p>
+  <div class="callout warn">
+    <b class="t">支付护栏 · 前篇回指</b>
+    <p>支付护栏，前篇已讲，这里只用结论：<b>付款必须显式确认 + 金额上限</b>；产品定档位，闸门由工程落地、评测验收。</p>
+  </div>
+</section>
+
+<section id="ux">
+  <span class="snum">04 / 产品设计 · 三</span>
+  <h2>交互三件套：澄清、确认、接管</h2>
+  <p class="sub">对话框只是入口。购物 Agent 真正的产品形态，是三组专门设计的交互。</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">❓</div><h4>澄清：问得少而准</h4><p>宽脚跑鞋那一单，Agent 问了码数、脚型、预算、时效——四个问题封顶。多问一个，流失一批用户；少问一个，退错一批货。产品要定<b>每个品类必问的字段清单</b>，以及「用户不答就用默认值并明示」的规则。</p></div>
+    <div class="card"><div class="ic">🧾</div><h4>确认：一张看得懂的账单</h4><p>付款前的确认页不是走过场：商品、尺码、总价（含运费）、到货时间、退换政策，一屏说清，还要标出<b>和用户原话不一致的地方</b>（比如「你说要 44 码，这款偏小，建议 44.5」）。确认页设计得好，退款率直接降。</p></div>
+    <div class="card"><div class="ic">🎛️</div><h4>接管：随时能夺回方向盘</h4><p>用户中途改主意、Agent 理解错了方向，要有一键「别猜了，我自己挑」回到传统货架页，且<b>已聊出的需求（码数、预算）要带过去</b>，不能让人重说一遍。接管顺滑，失败会话也不算全输。</p></div>
+  </div>
+  <h3>还有一个隐形设计：让它「说得出理由」</h3>
+  <p>推荐时给出可核对的理由——「推荐这款是因为：宽楦、44 码有货、券后 459 在预算内、后天能到」——每条理由都对应一个真实数据字段。理由不是修辞，是<b>给用户和运营留的审计线索</b>：用户能挑错，运营能定位，商家能知道自己为什么落选。说不出理由的推荐，在产品上就不该上线。</p>
+</section>
+
+<section id="trust">
+  <span class="snum">05 / 产品设计 · 四</span>
+  <h2>信任与兜底：出错的那一刻，才是产品的真面目</h2>
+  <p class="sub">Agent 一定会出错。产品设计要回答的不是「怎么不出错」，而是「出错后用户还愿不愿意回来」。</p>
+  <ul>
+    <li><b>错了要认，而且要快。</b>买错尺码，用户点「不对」时，Agent 先道歉并直接拉起退换流程，而不是解释自己为什么会错。甩锅式话术是运营和产品共同的禁区。</li>
+    <li><b>转人工要带上下文。</b>转人工客服时，把整段轨迹（需求、已查的库存、卡在哪一步）一起传过去。让用户对第二个人重说一遍，是信任杀手。</li>
+    <li><b>兜底承诺要写明。</b>「Agent 推荐买错，无条件退」这类承诺，是产品和运营一起定的获客成本：短期赔一点退货运费，换的是用户敢把第一单交给它。没有兜底承诺的 Agent，用户永远只敢让它查价格，不敢让它下单。</li>
+    <li><b>隐私边界要可见。</b>地址、支付信息在界面上要明确「仅用于本次下单」；数据脱敏，前篇已讲，这里只用结论：产品界面上的说法，必须和数据侧的做法对得上。</li>
+  </ul>
+  <div class="callout note">
+    <b class="t">一句话总结产品侧</b>
+    <p>产品设计管四件事：<b>定边界（岗位说明书）、定档位（放权程度）、定交互（澄清/确认/接管）、定兜底（出错与转人工）</b>。这四样定完，算法和工程才知道要把模型训成什么样、护栏修在哪。</p>
+  </div>
+</section>
+
+<section id="coldstart">
+  <span class="snum">06 / 运营 · 一</span>
+  <h2>运营第一关：冷启动——先有一批好货和一小批用户</h2>
+  <p class="sub">模型上线第一天面对的不是技术问题，是鸡生蛋问题：没有好商家，用户来一次就走；没有用户，商家不愿意配合。</p>
+  <div class="loop-diagram">
+    <div class="step"><b>① 选窄场景</b><p>挑一个参数标准、需求高频、退货可控的品类切入，比如跑鞋。场景越窄，商家越好谈，评测越好做。</p></div>
+    <span class="arr">→</span>
+    <div class="step"><b>② 签种子商家</b><p>先谈下该品类里数据最规范、履约最稳的一批商家，宁缺毋滥——第一批用户的体验由他们决定。</p></div>
+    <span class="arr">→</span>
+    <div class="step"><b>③ 放种子用户</b><p>从客服咨询量大的入口导一小批真实需求进来，人工盯每一单，攒第一批真实轨迹和 bad case。</p></div>
+    <span class="arr">→</span>
+    <div class="step"><b>④ 跑通再扩品类</b><p>成功率和退款率达标，才复制到下一个品类。扩品类不是开开关，是把 ①–③ 重走一遍。</p></div>
+  </div>
+  <p>冷启动期运营还有一个隐藏任务：<b>当第一批标注员和质检员</b>。评测集，前篇已讲，这里只用结论：冷启动期人工盯下来的每一单、每一次纠错，都是最原始、最值钱的标注数据——运营在这个阶段偷懒，后面评测集就没米下锅。</p>
+</section>
+
+<section id="triage">
+  <span class="snum">07 / 运营 · 二</span>
+  <h2>运营的日常核心：Bad case 分诊台</h2>
+  <p class="sub">上线后每天都会有失败会话。运营最重要的本事，是把每个失败正确地派给对的人——而不是都堆给算法。</p>
+  <p>跟着走一遍真实的分诊流程。案例：用户投诉「助手给娃买的鞋小了，磨脚」：</p>
+  <div class="stepper">
+    <div class="stepper-head"><b id="trTitle">第 1 步 / 共 5 步</b><div class="dots" id="trDots"></div></div>
+    <div class="progress"><i id="trProg" style="width:20%"></i></div>
+    <div class="stepper-body" id="trBody"></div>
+    <div class="stepper-foot">
+      <button class="btn" id="trPrev">← 上一步</button>
+      <button class="btn pri" id="trNext">下一步 →</button>
+    </div>
+  </div>
+  <p>分诊的产出物是一张<b>归因分布表</b>：本周 bad case 里，产品问题占多少、商家数据占多少、模型占多少、履约占多少。这张表决定下周各团队的优先级——没有它，团队就会陷入「用户骂谁、谁背锅」的扯皮。<b>运营是唯一同时看得见用户原话、轨迹日志和商家数据的人，这个位置没人能替代。</b></p>
+</section>
+
+<section id="opsdaily">
+  <span class="snum">08 / 运营 · 三</span>
+  <h2>运营的另外两摊活：规则维护和指标盯盘</h2>
+  <h3>规则与知识维护：Agent 的「店内广播」</h3>
+  <ul>
+    <li><b>大促预案。</b>双 11 的凑单、预售定金、跨店满减规则一年一变，模型权重里学的是旧规则。运营要在大促前把新规则整理成结构化配置喂给系统，并用评测集回归一遍——这是运营和工程的固定配合动作，不是临时喊话。</li>
+    <li><b>政策同步。</b>平台退换政策、运费险规则、品类禁售名单有变，第一时间同步到 Agent 的知识库，并抽查它答得对不对。Agent 引用过期政策，比答错价格更伤信任。</li>
+    <li><b>商家黑白名单。</b>履约频频出问题的商家，先降权、再暂停被推荐资格。名单的进出标准由运营定，执行由系统做。</li>
+  </ul>
+  <h3>指标盯盘：看四层，不看一个总分</h3>
+  <p>四层指标，前篇已讲，这里只用结论——运营盯盘看它的线上真实版本：</p>
+  <table>
+    <tr><th>层</th><th>运营盯什么</th><th>异常时先找谁</th></tr>
+    <tr><td><b>安全层</b></td><td>越权下单、虚构价格类投诉——一票否决项，有一起就升级处理</td><td>工程（护栏）+ 产品（档位）</td></tr>
+    <tr><td><b>任务层</b></td><td>任务成功率、澄清后放弃率、接管率突然升高</td><td>先分诊，再派单</td></tr>
+    <tr><td><b>交易层</b></td><td>订单准确率、退款率、Agent 渠道客诉率</td><td>商家履约 / 商家数据居多</td></tr>
+    <tr><td><b>体验层</b></td><td>对话轮次、用户打断率、复购与回访</td><td>产品（交互）居多</td></tr>
+  </table>
+  <div class="callout tip">
+    <b class="t">运营的节奏感</b>
+    <p>日常看分诊和盯盘，大促前做预案和回归，版本上线时守灰度（和工程篇的灰度发布对齐），出事故时走兜底流程。<b>运营的工作节奏，就是 Agent 这个产品的呼吸节奏。</b></p>
+  </div>
+</section>
+
+<section id="merchantdata">
+  <span class="snum">09 / 商家 · 一</span>
+  <h2>商家第一课：你的商品页，是写给机器读的</h2>
+  <p class="sub">传统电商里，详情页是做给人看的海报；到了 Agent 时代，决定你被不被推荐的，是机器能读到的结构化字段。</p>
+  <p>这是商家侧最大的一次认知切换。人看详情图能脑补：图上写着「宽楦设计」四个大字，人一眼就懂。但 Agent 做推荐决策靠的是<b>可检索、可比较、可校验的结构化数据</b>：楦型字段填没填、尺码表全不全、库存是不是实时的。海报写得再漂亮，字段是空的，Agent 要么不敢推你，要么推错了算你数据不全。</p>
+  <p>下面这个自检就是商家视角的「Agent 可读性检查」。假设你卖那双宽脚跑鞋，逐项点开你已经做到的，看 Agent 眼里你的商品长什么样：</p>
+  <div class="sim">
+    <div class="tgl-grid" id="mcTgls"></div>
+    <div class="sim-bar"><i id="mcBar" style="background:#0e7c6b;width:12%"></i></div>
+    <div class="agentview" id="mcView"></div>
+    <div class="sim-msg" id="mcMsg"></div>
+  </div>
+  <p>要点不在分数本身，而在观念：<b>字段完整、真实、实时，就是商家在 Agent 渠道的「装修」</b>。以前装修详情页给人看，现在先把数据底子打给机器看——而且这件事没法外包给运营，尺码偏大偏小只有商家自己知道。</p>
+</section>
+
+<section id="merchant2">
+  <span class="snum">10 / 商家 · 二</span>
+  <h2>商家的另外两课：履约要兑现，规则变了</h2>
+  <h3>履约：Agent 替你许的诺，你要还</h3>
+  <ul>
+    <li><b>时效承诺。</b>Agent 敢说「后天到」，是因为商家填了 48 小时发货。填了做不到，客诉记在 Agent 头上，降权记在商家头上——运营的分诊台分得清清楚楚。</li>
+    <li><b>库存实时。</b>缺货红线，前篇已讲，这里只用结论：推了缺货款就是红线事故。库存同步延迟大的商家，Agent 会被要求先查实时库存再推荐，等于平白多一轮等待，转化吃亏的是商家自己。</li>
+    <li><b>售后配合。</b>Agent 推荐买错时走快速退换通道，是产品定的兜底承诺，需要商家在售后侧接得住：免审退、运费险、换码优先。接不住的商家，会被移出高放权档位的推荐池。</li>
+  </ul>
+  <h3>流量规则：从「讨好人」变成「讨好校验」</h3>
+  <p>以前商家研究的是人的注意力：标题堆词、主图抢眼、详情页讲故事。现在多了一个「先过机器这一关」的环节：Agent 推荐前会做<b>一致性校验</b>——标题写的参数和结构化字段对不对得上、价格和历史价差是否异常、宣称的时效和实际履约记录合不合。堆词和夸大宣传骗得过匆匆一瞥的人，骗不过逐字段比对的机器；反而是<b>数据老实、履约稳定</b>的商家，会被 Agent 反复推荐给对的人。</p>
+  <div class="callout warn">
+    <b class="t">商家要学会看的新数据</b>
+    <p>商家后台要多看一组 Agent 渠道指标：<b>被检索率</b>（字段全不全）、<b>被推荐率</b>（参数合不合需求）、<b>落选原因</b>（输在价格、时效还是尺码缺货）、<b>Agent 渠道退款率</b>（是不是自己的尺码表在坑人）。这组数据，就是商家下一轮优化商品数据的方向盘。</p>
+  </div>
+</section>
+
+<section id="together">
+  <span class="snum">11 / 协同</span>
+  <h2>三方协同时序：一件事是怎么在三方之间流转的</h2>
+  <p class="sub">分工是静态的，协同是动态的。把前面所有内容收成一条时间线：</p>
+  <div class="flow">
+    <span class="n">产品定边界与档位</span><span class="arr">→</span>
+    <span class="n">运营谈种子商家</span><span class="arr">→</span>
+    <span class="n">商家补齐结构化数据</span><span class="arr">→</span>
+    <span class="n">评测集回归过关</span><span class="arr">→</span>
+    <span class="n">小流量灰度</span><span class="arr">→</span>
+    <span class="n">分诊台日常运转</span><span class="arr">→</span>
+    <span class="n">归因表驱动三方迭代</span>
+  </div>
+  <table>
+    <tr><th>事项</th><th>产品设计</th><th>运营</th><th>商家</th></tr>
+    <tr><td>新品类上线</td><td>定岗位说明书、必问字段、放权档位</td><td>谈种子商家、备评测样本、定兜底承诺</td><td>补结构化数据、确认履约能力</td></tr>
+    <tr><td>日常 bad case</td><td>接产品类归因：改澄清、改确认页</td><td>分诊、派单、跟踪归因分布</td><td>接数据类归因：改尺码表、补字段</td></tr>
+    <tr><td>大促</td><td>定大促期临时档位（如限额下调）</td><td>喂新规则配置、跑回归、守灰度</td><td>备库存、保时效、接售后高峰</td></tr>
+    <tr><td>事故（越权下单等）</td><td>复盘档位与确认设计</td><td>执行兜底：先赔付安抚，再追因</td><td>配合快速退换</td></tr>
+  </table>
+  <h3>最后收成一张清单</h3>
+  <ul class="check">
+    <li><b>产品：</b>岗位说明书写清管什么、禁什么、搞不定怎么办；放权按品类分档，随信任逐步开放。</li>
+    <li><b>产品：</b>澄清、确认、接管三件套齐全；推荐必须说得出可核对的理由。</li>
+    <li><b>运营：</b>冷启动先窄场景 + 种子商家 + 种子用户，人工盯下来的单子就是第一批标注数据。</li>
+    <li><b>运营：</b>分诊台每天运转，归因分布表决定三方优先级；大促和政策变更走配置 + 回归，不靠喊话。</li>
+    <li><b>商家：</b>商品数据结构化、真实、实时——这是 Agent 渠道的装修，别人替不了。</li>
+    <li><b>商家：</b>时效与库存承诺要兑现，售后接得住兜底；学会看被推荐率和落选原因。</li>
+    <li><b>三方共同：</b>任何问题先归因再动手；安全层事故永远先兜底、后追责。</li>
+  </ul>
+  <div class="callout tip">
+    <b class="t">四篇合起来看</b>
+    <p>训练篇解决<b>会不会</b>，工程篇解决<b>靠不靠谱</b>，数据评测篇解决<b>学得对不对</b>，这一篇解决<b>能不能成为一个真正的产品</b>。模型和系统是店员的大脑和手脚，产品、运营、商家决定这家店开不开得下去——技术决定上限，三方协作决定下限，而用户只会为下限买单或离场。</p>
+  </div>
+</section>
+
+<footer>
+  <p><a href="../10-shopping-agent-future/">下一篇 → 第 5 篇：未来</a></p>
+</footer>
+
+</div>
+<script>
+// ---------- 01 roles tabs ----------
+var roles=[
+ {t:"🧭 产品设计",h:"产品设计：决定「它是个什么产品」",p:"核心产出是边界和体验：岗位说明书（管什么品类、禁做什么）、放权档位（能做到哪一步）、交互三件套（澄清 / 确认 / 接管）、兜底承诺（出错和转人工怎么办）。",list:["不定边界，算法不知道该把模型训成什么样","不定档位，工程不知道护栏修在哪一级","不定兜底，上线第一起事故就能打掉用户信任"],v:"关键词：边界 · 档位 · 交互 · 兜底"},
+ {t:"🛎️ 运营",h:"运营：决定「它每天转得好不好」",p:"核心产出是秩序和节奏：冷启动的种子商家与种子用户、每天运转的 bad case 分诊台、大促与政策变更的规则维护、四层指标盯盘。运营是唯一同时看得见用户原话、轨迹日志和商家数据的人。",list:["不做冷启动，上线第一天就是空货架","不做分诊，所有问题都堆给算法背锅","不维护规则，大促第一天就用旧规则卖货"],v:"关键词：冷启动 · 分诊 · 规则 · 盯盘"},
+ {t:"📦 商家",h:"商家：决定「它手里有没有好货可卖」",p:"核心产出是供给质量：结构化、真实、实时的商品数据（参数、尺码、库存、时效、售后政策），以及说到做到的履约。Agent 推荐的上限，就是商家数据的质量上限。",list:["字段不全，Agent 不敢推、推不对","库存不实时，推缺货款砸的是三方的招牌","履约不兑现，客诉算 Agent 的，降权算商家的"],v:"关键词：数据 · 库存 · 履约 · 售后"}
+];
+var rt=document.getElementById('roleTabs'),rp=document.getElementById('rolePane');
+roles.forEach(function(r,i){
+  var b=document.createElement('button');b.textContent=r.t;if(i===0)b.className='on';
+  b.onclick=function(){rt.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showRole(i)};
+  rt.appendChild(b);
+});
+function showRole(i){var r=roles[i];
+  rp.innerHTML='<h4>'+r.h+'</h4><p>'+r.p+'</p><ul style="margin:6px 0 10px">'+r.list.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><span class="verdict">'+r.v+'</span>';
+}
+showRole(0);
+
+// ---------- 03 autonomy levels ----------
+var levels=[
+ {n:"L0 只推荐",s:"给清单，不动手",ease:25,conv:30,risk:5,fit:"全品类可用，尤其高客单价、强决策品类（大家电、奢侈品）",
+  msg:"<b>L0 只推荐：</b>Agent 只做搜索、比价、讲解，用户自己下单。最安全，但和普通搜索的差别不大，用户省心有限——适合冷启动期攒信任。"},
+ {n:"L1 代选代加购",s:"选好放进购物车",ease:50,conv:55,risk:20,fit:"标品、参数明确的品类（跑鞋、耳机、纸粮油的品牌款）",
+  msg:"<b>L1 代选代加购：</b>Agent 选好商品放进购物车，结算仍由用户完成。错选的代价只是一次删除，信任门槛低，是大多数品类的默认档位。"},
+ {n:"L2 代下单 · 付款前确认",s:"确认后才付款",ease:78,conv:80,risk:45,fit:"中低客单、需求明确的品类；本系列跑鞋案例就停在这一档",
+  msg:"<b>L2 代下单、付款前确认：</b>Agent 把订单组装好，用户看确认单点一次头才付款。省心和安全的主要平衡点——工程篇的支付护栏就是为这一档修的。"},
+ {n:"L3 白名单全自动",s:"限额内免确认",ease:96,conv:92,risk:80,fit:"仅限复购日用品白名单 + 金额上限（如 200 元内），且用户主动开通",
+  msg:"<b>L3 白名单全自动：</b>只对用户亲手建的白名单（常购纸巾、猫粮）和小额限额开放，全程免确认。越权一次，信任清零——开放范围必须由产品逐品类审批，不能默认全开。"}
+];
+var lb=document.getElementById('lvBtns'),lvBody=document.getElementById('lvBody'),lvBars=document.getElementById('lvBars'),lvMsg=document.getElementById('lvMsg');
+levels.forEach(function(L,i){
+  var b=document.createElement('button');b.innerHTML=L.n+'<small>'+L.s+'</small>';if(i===2)b.className='on';
+  b.onclick=function(){lb.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showLv(i)};
+  lb.appendChild(b);
+});
+function bar(label,val,color){
+  return '<div class="bar-row"><span class="bl">'+label+'</span><span class="bar-track"><i style="width:'+val+'%;background:'+color+'"></i></span><output>'+val+'</output></div>';
+}
+function showLv(i){var L=levels[i];
+  lvBody.innerHTML='<p style="margin:4px 0 0"><b>适合品类：</b>'+L.fit+'</p>';
+  lvBars.innerHTML=bar('用户省心程度',L.ease,'#e85d26')+bar('下单转化倾向',L.conv,'#0e7c6b')+bar('出错事故成本',L.risk,'#c2410c');
+  lvMsg.innerHTML=L.msg;
+}
+showLv(2);
+
+// ---------- 07 triage stepper ----------
+var triage=[
+ {ph:"第 1 步 · 收集现场",cls:"in",h:"先把「现场」封存，别急着判责",p:"运营从客诉工单出发，调出这一单的完整轨迹：用户原话、Agent 的澄清问题、查了哪些商品、确认单长什么样、最后买了哪一款。没有轨迹，分诊就是吵架。",io:"工单：儿童鞋磨脚，要求退货\n轨迹：用户说「给 6 岁娃买运动鞋」→ Agent 未问脚长 →\n直接按年龄推荐 30 码 → 确认单未提示量脚长"},
+ {ph:"第 2 步 · 对照岗位说明书",cls:"act",h:"先查产品：这一步，本来该不该发生？",p:"翻儿童鞋品类的必问字段清单：如果清单里写了「必须问脚长（厘米）」，而 Agent 没问，那是执行问题，往下查模型或商家；如果清单里压根没写这一项——那是产品的账，先改说明书。",io:"核查结果：必问清单只有「年龄、用途」\n→ 「脚长」不在清单内 → 产品问题成立（先记一笔）"},
+ {ph:"第 3 步 · 核查商家数据",cls:"act",h:"再查商家：Agent 就算想问，有数据可依吗？",p:"就算 Agent 问了脚长，它得拿脚长去对商家的尺码表。检查这家商家的尺码表：有没有「脚长→鞋码」对照、内长标没标。数据缺失的话，问了也白问，锅在商家数据。",io:"核查结果：该商家尺码表只有「年龄段→鞋码」\n无脚长对照、无内长 → 商家数据问题成立（再记一笔）"},
+ {ph:"第 4 步 · 排除模型问题",cls:"obs",h:"最后查模型：它有没有用好已有信息？",p:"回放轨迹看模型的推理：用户补充过「娃脚偏胖」时，Agent 有没有据此建议大一码或宽楦款。如果信息给足了却没用上，才轮到算法：这条轨迹脱敏后进 bad case 集，既修模型也补评测集。",io:"核查结果：用户未提脚型，模型按清单执行无误\n→ 模型无责（这条不派给算法）"},
+ {ph:"第 5 步 · 派单与闭环",cls:"lab",h:"一个客诉，拆成三张工单",p:"分诊的结论不是「谁的错」，而是三张带验收标准的工单。用户侧先行兜底：免邮退换，不等内部定责。两周后运营复查同类客诉量，确认真的降了才关单。",io:"工单 A（产品）：儿童鞋必问清单加「脚长」→ 已上线\n工单 B（商家）：该品类尺码表补脚长对照 → 限期 7 天\n工单 C（评测）：新增用例「未问脚长不得下单」→ 进回归集\n用户侧：免邮退换 + 换码 → 当天办结"}
+];
+var trCur=0,trBody=document.getElementById('trBody'),trDots=document.getElementById('trDots'),trTitle=document.getElementById('trTitle'),trProg=document.getElementById('trProg');
+triage.forEach(function(s,i){
+  var b=document.createElement('button');b.textContent=(i+1);b.onclick=function(){trCur=i;showTr()};trDots.appendChild(b);
+});
+function showTr(){var s=triage[trCur];
+  trTitle.textContent='第 '+(trCur+1)+' 步 / 共 '+triage.length+' 步';
+  trProg.style.width=((trCur+1)/triage.length*100)+'%';
+  trBody.innerHTML='<span class="phase '+s.cls+'">'+s.ph+'</span><h4>'+s.h+'</h4><p>'+s.p+'</p><div class="io">'+s.io+'</div>';
+  trDots.querySelectorAll('button').forEach(function(x,i){x.classList.toggle('on',i===trCur)});
+  document.getElementById('trPrev').disabled=trCur===0;
+  document.getElementById('trNext').disabled=trCur===triage.length-1;
+}
+document.getElementById('trPrev').onclick=function(){if(trCur>0){trCur--;showTr()}};
+document.getElementById('trNext').onclick=function(){if(trCur<triage.length-1){trCur++;showTr()}};
+showTr();
+
+// ---------- 09 merchant self-check ----------
+var mcItems=[
+ {k:"size",b:"尺码表完整",d:"含脚长→鞋码对照、内长，并标注偏大/偏小",line:'尺码表: 脚长对照 ✓ 内长 ✓ 偏码说明 ✓',miss:'尺码表: 只有「年龄/身高→鞋码」粗对照'},
+ {k:"last",b:"楦型/脚型字段已填",d:"宽楦/标准/窄楦，适合脚型写进结构化字段，而不是只印在详情图上",line:'楦型: 宽楦(W) · 适合宽脚/高脚背',miss:'楦型: (空) ← 详情图里写了，字段没填，等于没写'},
+ {k:"stock",b:"库存实时同步",d:"库存延迟在分钟级，缺货码数不出现在可售列表里",line:'库存: 实时同步 · 44码 余 17 双',miss:'库存: 每日批量更新 ← 可能推到已售罄的码'},
+ {k:"ship",b:"发货时效如实填",d:"承诺时效与实际履约一致，不拿「48 小时」当摆设",line:'时效: 48h 发货 · 近 30 天履约率达标',miss:'时效: 填了 48h，实际平均 4 天发出 ← 会被降权'},
+ {k:"price",b:"价格与优惠结构化",d:"券、满减、到手价走系统字段，不靠客服口头解释",line:'到手价: ¥459（券后，系统可算）',miss:'优惠: 「拍下改价」← Agent 算不出到手价，不敢推'},
+ {k:"after",b:"售后政策写明",d:"退换范围、运费险、换码规则结构化，Agent 能直接引用回答",line:'售后: 7 天无理由 · 运费险 · 免费换码',miss:'售后: (空) ← Agent 答不了退换问题，只能转人工'}
+];
+var mcOn={},mcT=document.getElementById('mcTgls'),mcBar=document.getElementById('mcBar'),mcView=document.getElementById('mcView'),mcMsg=document.getElementById('mcMsg');
+mcItems.forEach(function(it){
+  mcOn[it.k]=false;
+  var b=document.createElement('button');b.className='tgl';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="box">✓</span><span><b>'+it.b+'</b><span class="d">'+it.d+'</span></span>';
+  b.onclick=function(){mcOn[it.k]=!mcOn[it.k];b.classList.toggle('on',mcOn[it.k]);b.setAttribute('aria-pressed',mcOn[it.k]);showMc()};
+  mcT.appendChild(b);
+});
+mcOn.size=true;mcOn.last=true;mcT.children[0].classList.add('on');mcT.children[0].setAttribute('aria-pressed','true');mcT.children[1].classList.add('on');mcT.children[1].setAttribute('aria-pressed','true');
+function showMc(){
+  var n=mcItems.filter(function(it){return mcOn[it.k]}).length;
+  var pct=Math.round(n/mcItems.length*100);
+  mcBar.style.width=pct+'%';mcBar.style.background=pct>=80?'#0e7c6b':(pct>=50?'#b7791f':'#c2410c');
+  var lines=['<span class="dim"># Agent 眼中的这件商品（跑鞋 · 目标用户：宽脚 / 44 码 / 500 元内）</span>'];
+  mcItems.forEach(function(it){lines.push(mcOn[it.k]?'<span class="ok">'+it.line+'</span>':'<span class="miss">'+it.miss+'</span>')});
+  mcView.innerHTML=lines.join('\n');
+  if(n===mcItems.length)mcMsg.innerHTML='<b>满分。</b>信息全、真、实时，Agent 敢推、推得准——这位商家在 Agent 渠道已经「装修」完毕，剩下的拼产品本身。';
+  else if(pct>=60)mcMsg.innerHTML='<b>能推，但带病。</b>已补 '+n+' / '+mcItems.length+' 项。缺的每一项都对应一种事故：库存不实时→推缺货，售后空白→答不了退换。按缺项逐个补，别攒着。';
+  else if(pct>=30)mcMsg.innerHTML='<b>大概率落选。</b>只补了 '+n+' / '+mcItems.length+' 项。缺的每一项都是 Agent 放弃你的理由：库存不实时怕推缺货、时效不实怕客诉、算不出到手价就不敢往预算里放——不是产品不好，是机器不敢用你。';
+  else mcMsg.innerHTML='<b>对 Agent 隐形。</b>只补了 '+n+' / '+mcItems.length+' 项。详情页海报做得再热闹，结构化字段一片空白，在 Agent 的候选集里这件商品基本不存在。';
+}
+showMc();
+</script>
+</div>
+</body>
+</html>
