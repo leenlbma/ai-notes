@@ -8,9 +8,9 @@ import hashlib
 V=hashlib.sha256(open(os.path.join(R,'assets','home.css'),'rb').read()).hexdigest()[:10]
 def page(lang):
     zh=lang=='zh';s=S[lang];pre='' if zh else '../'
+    vis=[p for p in P if lang in p and p.get('listed',True)]
     items=''
-    for p in P:
-        if lang not in p: continue
+    for p in vis:
         t=p[lang];url=f"{pre}posts/{p['slug']}/"+('' if zh else 'en/')
         alt=f"posts/{p['slug']}/en/" if zh else f"../posts/{p['slug']}/"
         en_alt=('' if 'en' not in p else f'<a class="alt" href="{alt}" hreflang="{'en' if zh else 'zh-CN'}">{'EN' if zh else '中文'}</a>')
@@ -26,7 +26,7 @@ def page(lang):
 <meta name="author" content="{S['author']}"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><link rel="stylesheet" href="{pre}assets/home.css?v={V}"><script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
 <body><header class="wrap"><div class="top"><span>{s['name']} · {S['author']}</span><span class="lang">{sw}</span></div>
 <h1>{s['name']}</h1><div class="x" aria-hidden="true"></div><p class="tag">{html.escape(s['tagline'])}</p><p class="intro">{html.escape(s['intro'])}</p>
-<div class="count"><span>{'系列' if zh else 'Series'}</span><b>{sum(lang in p for p in P):02d}</b><span>{'篇' if zh else 'essays'}</span></div></header>
+<div class="count"><span>{'系列' if zh else 'Series'}</span><b>{len(vis):02d}</b><span>{'篇' if zh else 'essays'}</span></div></header>
 <main class="wrap"><div class="label">{'目录' if zh else 'Contents'}</div><ol class="list" style="list-style:none;margin:0;padding:0">{items}</ol></main>
 <footer class="wrap"><div class="about"><div class="label">{'作者' if zh else 'Author'}</div><p>{S['author']} · {'写产品、写代码，也写下想法。' if zh else 'Writes products, code, and the thoughts in between.'}</p></div>
 <div class="sub"><div class="label">{'关注' if zh else 'Follow'}</div><p><a href="https://github.com/leenlbma/ai-notes">GitHub · Watch</a> · <a href="{pre}llms.txt">llms.txt</a></p></div>
