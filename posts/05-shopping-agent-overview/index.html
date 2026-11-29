@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>购物 Agent 系列总览 · 七篇串成一套课</title>
+<title>购物 Agent 系列总览 · 八篇串成一套课</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
 .hero p.lead{font-size:17px;color:var(--ink2);max-width:680px;margin:0}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-meta span{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card)}
-.analogy{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:repeat(6,1fr)}
+.analogy{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:repeat(7,1fr)}
 .analogy div{padding:16px 16px 14px}
 .analogy div+div{border-left:1px solid var(--line)}
 .analogy b{font-size:14.5px;display:block;line-height:1.45}
@@ -73,7 +73,7 @@ ul,ol{color:var(--ink2);padding-left:22px} li{margin:5px 0}
 .callout.warn{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
 
 /* ---- 全景图 ---- */
-.map-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 6px}
+.map-flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:22px 0 6px}
 .map-node{position:relative;text-align:left;border:1.5px solid var(--line2);background:var(--card);border-radius:var(--radius);padding:14px 14px 12px;min-height:118px;transition:border-color .15s, background .15s}
 .map-node .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);font-weight:600}
 .map-node b{display:block;font-size:16px;line-height:1.4;margin:4px 0 4px;color:var(--ink)}
@@ -120,7 +120,7 @@ ul,ol{color:var(--ink2);padding-left:22px} li{margin:5px 0}
 .handoff .from b{color:var(--mut)} .handoff .to b{color:var(--amber)}
 
 /* ---- 跑鞋线索 ---- */
-.shoe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
+.shoe{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px}
 .shoe div{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--card)}
 .shoe .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);font-weight:600}
 .shoe b{display:block;font-size:14.5px;margin:4px 0;line-height:1.45}
@@ -141,29 +141,30 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
 
 <header class="hero">
   <span class="hero-tag">购物 Agent 系列 · 总览</span>
-  <h1>七篇，讲清一件事：<br>怎么做出一个<em>真能替你买东西</em>的购物 Agent</h1>
-  <p class="lead">这套系列用同一个案例——帮用户在 500 元以内买一双适合宽脚的跑鞋——从头到尾讲了六遍：模型怎么训、系统怎么搭、数据和评测怎么做、产品运营商家怎么分工、以及这件事接下来往哪走、以及面向 Agent 时代架构师要换哪些认知。全程不堆公式，算法概念都翻译成工程师熟悉的话：API、状态机、Trace、CI、灰度。</p>
+  <h1>八篇，讲清一件事：<br>怎么做出一个<em>真能替你买东西</em>的购物 Agent</h1>
+  <p class="lead">这套系列用同一个案例——帮用户在 500 元以内买一双适合宽脚的跑鞋——从头到尾讲了七遍：模型怎么训、系统怎么搭、数据和评测怎么做、产品运营商家怎么分工、这件事接下来往哪走、面向 Agent 时代架构师要换哪些认知、以及 Agent 靠什么记住用户。全程不堆公式，算法概念都翻译成工程师熟悉的话：API、状态机、Trace、CI、灰度。</p>
   <div class="hero-meta">
-    <span>共 7 篇 · 按顺序读是一套课</span>
-    <span>同一单跑鞋，贯穿七篇</span>
+    <span>共 8 篇 · 按顺序读是一套课</span>
+    <span>同一单跑鞋，贯穿八篇</span>
     <span>零公式 · 每篇都有可动手的部分</span>
     <span>全系列约 1.5 小时读完</span>
   </div>
-  <div class="analogy" aria-label="七篇分工速览">
+  <div class="analogy" aria-label="八篇分工速览">
     <div><span class="no">第 1 篇</span><b>训练</b><p>造发动机：让模型学会怎么办事</p></div>
     <div><span class="no">第 2 篇</span><b>工程实现</b><p>造整辆车：让模型在真实系统里稳定跑</p></div>
     <div><span class="no">第 3 篇</span><b>数据与评测</b><p>油品与路试：喂什么、考什么、怎么变好</p></div>
     <div><span class="no">第 4 篇</span><b>产品视角</b><p>开店做生意：产品、运营、商家三方分工</p></div>
     <div><span class="no">第 5 篇</span><b>未来</b><p>看路往哪修：协议、托管与 Agent 互谈</p></div>
-    <div class="hl"><span class="no">第 6 篇</span><b>认知升级</b><p>换脑子：架构师七个默认假设必须换掉</p></div>
+    <div><span class="no">第 6 篇</span><b>认知升级</b><p>换脑子：架构师七个默认假设必须换掉</p></div>
+    <div class="hl"><span class="no">第 7 篇</span><b>记住</b><p>长记性：分四层记，越用越懂你</p></div>
   </div>
   <nav class="toc">
     <a href="#consumer">先说消费者</a>
     <a href="#intro">这套系列是什么</a>
     <a href="#map">一张总图</a>
-    <a href="#series">七篇串联</a>
+    <a href="#series">八篇串联</a>
     <a href="#threads">三条贯穿线</a>
-    <a href="#recap">一页记住七篇</a>
+    <a href="#recap">一页记住八篇</a>
   </nav>
 </header>
 
@@ -180,13 +181,13 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
     <li><b>没时间。</b>下单前反复确认规格、地址、发票，下单后盯物流、催售后、走退货——买东西变成了办手续。</li>
   </ul>
   <p>购物 Agent 就是冲着这些痛点来的。它不是一个更会聊天的客服，而是一个<b>能替你办事的买手</b>：你用大白话把需求说出来，它先帮你把模糊的话翻译成可执行的约束——预算多少、尺码多少、什么必须有、什么绝对不要——再拿着这份清单去搜索、比价、核库存、校验参数，把几千个选项收敛成两三个能直接拍板的方案。说不清、挑花眼、怕买贵，这三件事它先替你扛下来。</p>
-  <p>它还有一条分寸：找东西、比价格、查库存这些活全包，但<b>花钱这一步必须停下来等你点头</b>，不替你做主，也不会为了凑满减擅自往订单里塞东西——怕买错、怕被凑单，靠的就是这条规矩。下单之后也不撒手：物流到哪了、价格降了没、退换货走到哪一步，它都能替你盯着。下面这七篇，讲的就是这样一个 Agent 是怎么被一步步做出来的。</p>
+  <p>它还有一条分寸：找东西、比价格、查库存这些活全包，但<b>花钱这一步必须停下来等你点头</b>，不替你做主，也不会为了凑满减擅自往订单里塞东西——怕买错、怕被凑单，靠的就是这条规矩。下单之后也不撒手：物流到哪了、价格降了没、退换货走到哪一步，它都能替你盯着。下面这八篇，讲的就是这样一个 Agent 是怎么被一步步做出来的。</p>
 </section>
 
 <section id="intro">
   <span class="snum">00 / 总介绍</span>
   <h2>先说清楚：这套系列解决什么问题</h2>
-  <p>市面上讲 Agent 的内容大多停在某一层：要么只讲模型训练，好像训完就上线了；要么只讲框架和提示词，好像拼个 Demo 就是产品。这个系列的出发点是把六层打通——<b>一个购物助手从「模型会办事」到「生意能运转」，中间隔着的每一层，都单独成篇。</b></p>
+  <p>市面上讲 Agent 的内容大多停在某一层：要么只讲模型训练，好像训完就上线了；要么只讲框架和提示词，好像拼个 Demo 就是产品。这个系列的出发点是把七层打通——<b>一个购物助手从「模型会办事」到「生意能运转」，再到「越用越懂你」，中间隔着的每一层，都单独成篇。</b></p>
   <h3>写给谁看</h3>
   <ul>
     <li><b>资深工程师</b>：不懂算法没关系。SFT、RL、奖励函数这些词，每篇都先翻译成工程语言再讲。</li>
@@ -194,27 +195,28 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
     <li><b>商家</b>：第 4 篇讲你的商品页为什么要「写给机器读」，第 5 篇讲流量规则接下来怎么变。</li>
   </ul>
   <h3>怎么读</h3>
-  <p>七篇是<b>一条链</b>，不是七篇散文：每一篇结尾留下的问题，正是下一篇的开头。按顺序读，你会看到同一个系统被一层层补完；时间紧可以跳读，每篇都自带案例回顾，不依赖前文细节。下面先给一张总图，再逐篇串。</p>
+  <p>八篇是<b>一条链</b>，不是八篇散文：每一篇结尾留下的问题，正是下一篇的开头。按顺序读，你会看到同一个系统被一层层补完；时间紧可以跳读，每篇都自带案例回顾，不依赖前文细节。下面先给一张总图，再逐篇串。</p>
 </section>
 
 <section id="map">
   <span class="snum">01 / 全景</span>
-  <h2>一张总图：七篇拼成一个完整的购物 Agent</h2>
+  <h2>一张总图：八篇拼成一个完整的购物 Agent</h2>
   <p class="sub">点任意一篇，看它在整套系统里管哪一层、回答什么问题。</p>
-  <div class="map-flow" role="group" aria-label="七篇全景图">
+  <div class="map-flow" role="group" aria-label="八篇全景图">
     <button class="map-node" data-art="0" aria-pressed="true"><span class="no">第 1 篇</span><b>训练</b><span>模型从哪来，怎么学会购物这件事</span></button>
     <button class="map-node" data-art="1" aria-pressed="false"><span class="no">第 2 篇</span><b>工程实现</b><span>框架、Harness、护栏与上线</span></button>
     <button class="map-node" data-art="2" aria-pressed="false"><span class="no">第 3 篇</span><b>数据与评测</b><span>燃料、考卷，和越用越好的闭环</span></button>
     <button class="map-node" data-art="3" aria-pressed="false"><span class="no">第 4 篇</span><b>产品视角</b><span>产品、运营、商家三方怎么分工</span></button>
     <button class="map-node" data-art="4" aria-pressed="false"><span class="no">第 5 篇</span><b>未来</b><span>协议成栈、从应答到托管的路线图</span></button>
     <button class="map-node" data-art="5" aria-pressed="false"><span class="no">第 6 篇</span><b>认知升级</b><span>给架构师的认知升级：七个默认假设必须换掉</span></button>
+    <button class="map-node" data-art="6" aria-pressed="false"><span class="no">第 7 篇</span><b>Memory</b><span>分四层记：记住用户，越用越懂你</span></button>
   </div>
   <div class="map-detail" id="mapDetail" aria-live="polite"></div>
 </section>
 
 <section id="series">
   <span class="snum">02 / 串联</span>
-  <h2>七篇逐篇串：每篇接住上一篇的问题</h2>
+  <h2>八篇逐篇串：每篇接住上一篇的问题</h2>
   <p class="sub">每张卡片都标了两句话：它从上一篇接过什么，又给下一篇留下什么。这就是整个系列的骨架。</p>
   <div class="thread">
 
@@ -318,7 +320,7 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
       <div class="art-card">
         <span class="kicker">认知层 · 认知升级</span>
         <h3><a href="../11-shopping-agent-cognition/">电商架构师的 Agent 认知升级</a></h3>
-        <p class="pos">收束篇。接住未来篇的路线图：路线图是给人执行的，架构师的默认假设不换，Agent 系统落不了地。</p>
+        <p class="pos">接住未来篇的路线图：路线图是给人执行的，架构师的默认假设不换，Agent 系统落不了地。</p>
         <ul>
           <li><b>七个默认假设对照表</b>：流程编排→目标委托、数据一致性→上下文一致性、接口契约→意图契约……</li>
           <li><b>参考架构</b>：Agent 系统比传统电商系统多出来的五层，以及什么不该交给 Agent 的分界线</li>
@@ -326,9 +328,28 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
         </ul>
         <div class="handoff">
           <div class="from"><b>接住上一篇</b>未来篇画了接入期、托管期、编排期三段路线图；这一篇回答路线图由谁来执行：架构师的思维转过来没有。</div>
-          <div class="to"><b>回到总图</b>七篇收束：技术五层讲完了，最后一层讲人：从认知层面收束，面向架构师的思维升级。</div>
+          <div class="to"><b>留给下一篇</b>脑子换过来了，可 Agent 每次打开还是像第一次见你：它靠什么记住用户、越用越懂你？→ Memory 篇</div>
         </div>
         <a class="read-link" href="../11-shopping-agent-cognition/">读第 6 篇 · 认知升级</a>
+      </div>
+    </article>
+
+    <article class="art">
+      <span class="dot">7</span>
+      <div class="art-card">
+        <span class="kicker">记忆层 · Memory</span>
+        <h3><a href="../12-shopping-agent-memory/">购物助手 Agent 的 Memory 设计</a></h3>
+        <p class="pos">记住篇。接住认知篇：架构师换了脑子，Agent 还得长记性——Memory 不是存聊天记录，而是让助手少问一句、多对一步。</p>
+        <ul>
+          <li><b>四层记忆</b>：L1 工作记忆管当前任务，L2 情景记忆记发生过的事实，L3 语义记忆存提炼出的结论，L4 程序记忆管授权边界和做事方式。</li>
+          <li><b>一条记忆的七步生命周期</b>：写的时候带置信度抽取，读的时候按打分和 Token 预算取，忘的时候走衰减曲线加 TTL，用户随时可删。</li>
+          <li><b>同一双跑鞋三次购买</b>：从第一次被问尺码，到第三次开口就懂——四层记忆怎么一层层攒起来、又怎么互相纠错。</li>
+        </ul>
+        <div class="handoff">
+          <div class="from"><b>接住上一篇</b>认知篇换的是架构师的脑子；这一篇补上 Agent 自己的脑子：没有记忆，再好的架构也只是个健忘的助手。</div>
+          <div class="to"><b>回到总览</b>八篇收束：从训模型、搭系统，到记住用户——回到总图，把整套课再串一遍。</div>
+        </div>
+        <a class="read-link" href="../12-shopping-agent-memory/">读第 7 篇 · Memory</a>
       </div>
     </article>
 
@@ -337,9 +358,9 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
 
 <section id="threads">
   <span class="snum">03 / 贯穿线</span>
-  <h2>三条线，把七篇缝在一起</h2>
-  <h3>线一：同一单跑鞋，跑了七篇</h3>
-  <p>全系列没有换过案例。那双「500 元以内、宽脚、要能跑」的鞋，在每一篇里换一个身份出场——记住它的旅程，七篇的关系就清楚了。</p>
+  <h2>三条线，把八篇缝在一起</h2>
+  <h3>线一：同一单跑鞋，跑了八篇</h3>
+  <p>全系列没有换过案例。那双「500 元以内、宽脚、要能跑」的鞋，在每一篇里换一个身份出场——记住它的旅程，八篇的关系就清楚了。</p>
   <div class="shoe">
     <div><span class="no">第 1 篇</span><b>一份教材</b><p>它是一条 9 步训练轨迹，Agent 照着它学怎么办事、什么时候必须停下来问人。</p></div>
     <div><span class="no">第 2 篇</span><b>一次运行时实演</b><p>同一单在 Harness 里跑 8 步：参数校验、上下文裁剪、护栏拦截、状态落盘。</p></div>
@@ -347,28 +368,30 @@ footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-si
     <div><span class="no">第 4 篇</span><b>一件三方协作的事</b><p>订单出了问题，它变成工单在产品、运营、商家之间流转，谁兜底、谁改数据，都有归属。</p></div>
     <div><span class="no">第 5 篇</span><b>一次未来的交易</b><p>明天买这双鞋，可能不再是人对页面，而是你的 Agent 和商家的 Agent 按协议谈完的。</p></div>
     <div><span class="no">第 6 篇</span><b>一次委托的边界</b><p>还是那单跑鞋——“给我爸买双舒服的跑鞋，预算 500 以内”：没有按钮没有表单，Agent 自己拆任务；架构师的手艺变成把边界、护栏和兜底提前想全。</p></div>
+    <div><span class="no">第 7 篇</span><b>一段被记住的旅程</b><p>同一双鞋买到第三次：第一次问过的尺码、退过的那双、说过的预算，全被分层记了下来——Agent 开口之前，就已经知道你是谁。</p></div>
   </div>
-  <h3>线二：支付红线，七篇都没松口</h3>
-  <p>「支付不可逆，必须显式确认 + 金额上限」这条红线，在每一篇里换一种形态出现：训练篇里它是奖励函数的<b>硬约束</b>（踩了直接判负分）；工程篇里它是 Harness 的<b>护栏开关</b>（靠规则拦截，不靠模型自觉）；数据评测篇里它是<b>一票否决的安全层指标</b>；产品篇里它是<b>放权档位</b>的上限（L3 也轮不到支付自动过）；未来篇里，它变成了协议层的 <b>AP2 授权凭证</b>——红线没消失，只是从一条规则长成了行业协议。</p>
+  <h3>线二：支付红线，八篇都没松口</h3>
+  <p>「支付不可逆，必须显式确认 + 金额上限」这条红线，在每一篇里换一种形态出现：训练篇里它是奖励函数的<b>硬约束</b>（踩了直接判负分）；工程篇里它是 Harness 的<b>护栏开关</b>（靠规则拦截，不靠模型自觉）；数据评测篇里它是<b>一票否决的安全层指标</b>；产品篇里它是<b>放权档位</b>的上限（L3 也轮不到支付自动过）；未来篇里，它变成了协议层的 <b>AP2 授权凭证</b>；Memory 篇里，它沉进了 <b>L4 程序记忆</b>——红线没消失，只是从一条规则长成了行业协议，又长成了 Agent 随身带着的授权边界。</p>
   <h3>线三：同一套工程语言</h3>
-  <p>七篇共用一套翻译：SFT 是照着 SOP 练动作，RL 是在沙箱里按分数试错，离线评测是 CI，在线实验是灰度，人工抽检是 Code Review，Harness 是运行时容器。读通任何一篇，这套语言在剩下六篇里都通用。认知篇再补一层：这套语言之上还有架构师的默认假设——流程编排、数据一致性、接口契约，到了 Agent 时代都要换说法。</p>
+  <p>八篇共用一套翻译：SFT 是照着 SOP 练动作，RL 是在沙箱里按分数试错，离线评测是 CI，在线实验是灰度，人工抽检是 Code Review，Harness 是运行时容器。读通任何一篇，这套语言在剩下七篇里都通用。认知篇再补一层：这套语言之上还有架构师的默认假设——流程编排、数据一致性、接口契约，到了 Agent 时代都要换说法。</p>
   <div class="callout tip"><p><b>一句话记住这条线：</b>模型负责「想」，工程负责「管」，数据负责「喂」，评测负责「考」，产品负责「定边界」，而支付这条线，永远由规则说了算。</p></div>
 </section>
 
 <section id="recap">
   <span class="snum">04 / 收尾</span>
-  <h2>一页记住七篇</h2>
+  <h2>一页记住八篇</h2>
   <div class="recap">
     <div><span class="t">第 1 篇 · 训练</span><p>Agent 不是聊出来的，是训出来的：先照 SOP 学标准动作，再在沙箱里按多维奖励自己改；奖励怎么设，Agent 就长成什么性格。</p></div>
     <div><span class="t">第 2 篇 · 工程</span><p>把不确定的模型装进确定的系统：Harness 管循环和状态，工具层把电商 API 改成模型能用的样子，支付护栏靠规则不靠自觉。</p></div>
     <div><span class="t">第 3 篇 · 数据评测</span><p>训练、评测、回流三本账分开记；离线是 CI、在线是灰度、人工抽检是 Code Review；指标分四层，安全层一票否决。</p></div>
     <div><span class="t">第 4 篇 · 产品</span><p>购物助手是三方合开的店：产品定边界和放权档位，运营做分诊和盯盘，商家把商品数据治理成机器可读、把履约兑现。</p></div>
     <div><span class="t">第 5 篇 · 未来</span><p>协议正在分层成栈，产品形态从应答走向托管；先接入、再托管、后编排——但支付红线和评测闭环，哪个阶段都不会变。</p></div>
-    <div><span class="t">第 6 篇 · 认知</span><p>最后一层不在系统里，在架构师脑子里：七个默认假设换掉——目标委托、上下文一致性、意图契约——再拿十条建议和一张五层参考架构去评审方案。</p></div>
+    <div><span class="t">第 6 篇 · 认知</span><p>一层不在系统里，在架构师脑子里：七个默认假设换掉——目标委托、上下文一致性、意图契约——再拿十条建议和一张五层参考架构去评审方案。</p></div>
+    <div><span class="t">第 7 篇 · Memory</span><p>最后一层是记性：Memory 分四层——工作、情景、语义、程序；写时带置信度，读时按分取舍，忘时走衰减和 TTL，用户随时可删。记对了，助手少问一句、多对一步。</p></div>
   </div>
   <p style="margin-top:22px">准备好了就从第一篇开始——那双跑鞋还在等着被买下来。</p>
   <a class="read-link" href="../06-shopping-agent-training/">从第 1 篇开始读 →</a>
-  <a class="read-link ghost" href="../11-shopping-agent-cognition/" style="margin-left:8px">先看收官篇 · 认知升级</a>
+  <a class="read-link ghost" href="../12-shopping-agent-memory/" style="margin-left:8px">先看收官篇 · Memory</a>
 </section>
 
 <footer><a class="read-link" href="../06-shopping-agent-training/">下一篇 → 第 1 篇：训练</a></footer>
@@ -426,10 +449,19 @@ var ARTICLES = [
     layer: "认知层",
     title: "第 6 篇 · 电商架构师的 Agent 认知升级",
     q: "回答的问题：传统电商架构师面向 Agent 时代，架构设计上要换哪些认知、给什么建议？",
-    desc: "收束篇。不讲怎么搭 Agent，只讲架构师脑子里七个默认假设必须换掉：流程编排变目标委托、数据一致性变上下文一致性、接口契约变意图契约……再给一张 Agent 系统多出来的五层参考架构、什么不该交给 Agent 的分界，和给架构师的十条建议。",
+    desc: "认知篇。不讲怎么搭 Agent，只讲架构师脑子里七个默认假设必须换掉：流程编排变目标委托、数据一致性变上下文一致性、接口契约变意图契约……再给一张 Agent 系统多出来的五层参考架构、什么不该交给 Agent 的分界，和给架构师的十条建议。",
     points: ["可动手：七个假设对照表、架构思维自检、十条建议清单", "关键概念：概率性执行者、目标委托、上下文一致性、意图契约", "产出：读完能上手评审一份 Agent 架构方案"],
     href: "../11-shopping-agent-cognition/",
     cta: "读第 6 篇 · 认知升级"
+  },
+  {
+    layer: "记忆层",
+    title: "第 7 篇 · 购物助手 Agent 的 Memory 设计",
+    q: "回答的问题：架构师换了脑子之后，Agent 靠什么记住用户、越用越懂你？",
+    desc: "记住篇。Memory 不是把聊天记录塞进向量库，而是分四层记：L1 工作记忆管当前任务，L2 情景记忆记发生过的事实，L3 语义记忆存提炼出的结论，L4 程序记忆管授权边界和做事方式。再按一条记忆的七步生命周期讲怎么写、怎么读、怎么忘——记错尺码和预算，是会直接下错单的。",
+    points: ["可动手：四层记忆对照、七步生命周期、同一双跑鞋三次购买全程回放", "关键概念：工作/情景/语义/程序记忆、置信度抽取、衰减与 TTL、用户可删", "产出：存储选型表、六个常见坑、V1–V3 落地路线"],
+    href: "../12-shopping-agent-memory/",
+    cta: "读第 7 篇 · Memory"
   }
 ];
 

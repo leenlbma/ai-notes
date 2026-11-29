@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>购物助手 Agent 的 Memory 设计</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f7f5f2; --card:#ffffff; --ink:#141310; --ink2:#5c5852; --ink3:#8a857e;
+  --line:#e8e2da; --accent:#e94e0a; --accent-bg:#fff1e8; --accent2:#1a6b4a; --accent2-bg:#e6f4ec;
+  --blue:#1d4ed8; --blue-bg:#eff3ff; --amber:#92400e; --amber-bg:#fef6e0; --radius:14px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --bg2:#1a1917; --card:#1c1b19; --ink:#f2efe9; --ink2:#b8b2a8; --ink3:#8a857e; --line:#2e2c29; --accent:#ff6b2c; --accent-bg:#2b1a10; --accent2-bg:#14281e; --blue-bg:#16203d; --amber-bg:#2a2110; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+code,.mono{font-family:var(--mono);font-size:.86em}
+
+/* hero */
+.hero{padding:48px 0 28px;border-bottom:2px solid var(--ink)}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:20px 0 14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:18px;line-height:1.7;color:var(--ink2);max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-size:13px;border:1px solid var(--line);padding:7px 12px;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+.thesis{margin-top:26px;background:var(--accent-bg);border:1px solid #ffd8c2;border-radius:var(--radius);padding:18px 20px;display:flex;gap:16px}
+@media(prefers-color-scheme:dark){.thesis{border-color:#4a2a18}}
+.thesis b{color:var(--accent)}
+.thesis p{margin:0;font-size:15.5px;line-height:1.7}
+
+/* nav */
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink2);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);min-height:36px;display:inline-flex;align-items:center}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+
+section{padding:44px 0 8px}
+h2{font-size:26px;line-height:1.25;font-weight:900;letter-spacing:-.01em;margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--bg);background:var(--accent);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transform:translateY(-2px)}
+h2+p.sub{color:var(--ink2);margin:0 0 20px;font-size:15.5px}
+h3{font-size:17px;font-weight:800;margin:24px 0 8px}
+p{margin:10px 0}
+.small{font-size:13.5px;color:var(--ink2);line-height:1.65}
+strong{font-weight:800}
+
+/* cards & grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.65}
+.compare{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.compare th,.compare td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.6}
+.compare th{background:var(--bg2);font-weight:800}
+.compare td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:640px){.compare th,.compare td{padding:8px;font-size:13px}.compare td:first-child{white-space:normal}}
+
+/* layer stack visual */
+.stack{display:grid;gap:10px;margin:18px 0}
+.layer-row{display:flex;gap:14px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.layer-row:hover{border-color:var(--accent)}
+.layer-row.active{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 1px var(--accent)}
+.layer-badge{flex-shrink:0;width:52px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:#fff}
+.lb1{background:#e94e0a}.lb2{background:#1d4ed8}.lb3{background:#1a6b4a}.lb4{background:#7c2d12}
+.layer-row b{font-size:15px;display:block}
+.layer-row span{font-size:13px;color:var(--ink2);line-height:1.5;display:block}
+.layer-detail{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg2);margin-top:12px}
+.layer-detail h3{margin-top:0}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:14px;margin:12px 0}
+.kv dt{font-weight:700;color:var(--ink2)} .kv dd{margin:0}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:2px 3px 2px 0}
+pre{background:#141310;color:#f5efe6;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:12.8px;line-height:1.65;margin:12px 0}
+@media(prefers-color-scheme:dark){pre{background:#0a0a09;border:1px solid var(--line)}}
+pre .k{color:#ffb38a} pre .s{color:#a7e8bd} pre .c{color:#8a857e}
+
+/* lifecycle */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.flow-step{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.flow-step.active{background:var(--ink);color:var(--bg)}
+.flow-arrow{color:var(--ink3);font-weight:900}
+.flow-panel{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;background:var(--card);font-size:14.5px;line-height:1.7}
+
+/* interactive demos */
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.demo-title{font-weight:900;font-size:15px;margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;cursor:pointer;font:inherit;min-height:40px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px;font-size:14px;line-height:1.7}
+.scorebar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 12px}
+.scorebar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .5s}
+
+/* journey */
+.journey{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.j-btn{flex:1;min-width:140px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;cursor:pointer;font:inherit;text-align:left;min-height:56px}
+.j-btn.active{border-color:var(--accent);background:var(--accent-bg)}
+.j-btn b{display:block;font-size:14px}.j-btn span{font-size:12px;color:var(--ink2)}
+.j-panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.j-panel ul{margin:8px 0;padding-left:18px} .j-panel li{margin:5px 0;font-size:14.5px;line-height:1.65}
+
+.callout{border-radius:12px;padding:16px 18px;margin:16px 0;font-size:14.5px;line-height:1.7}
+.callout.warn{background:var(--amber-bg);border:1px solid #f0d48a}
+.callout.good{background:var(--accent2-bg);border:1px solid #a7d8bc}
+.callout.blue{background:var(--blue-bg);border:1px solid #b9c8f5}
+.pitfall{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pitfall:last-child{border-bottom:none}
+.pitfall .n{font-family:var(--mono);font-weight:700;color:var(--accent);flex-shrink:0}
+.road{display:grid;gap:12px}
+.road-item{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.road-item .phase{font-family:var(--mono);font-weight:700;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;height:fit-content;white-space:nowrap;font-size:13px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink3);font-size:13px;line-height:1.7}
+.decay-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:4px 0;line-height:1.65;font-size:14.5px}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">购物 Agent 系列 · 第 7 篇：Memory</span>
+  <h1>Memory 不是存聊天记录，<br>是让助手<em>少问一句、<br>多对一步</em></h1>
+  <p class="lead">很多团队做 Memory 的第一步就错了：把对话全塞进向量库，以为能搜到就是记住了。购物场景里真正有用的记忆，是分层的、有置信度的、会过期的、还能被用户删掉的。这篇把四层架构、一条记忆的完整生命周期、以及买一双跑鞋时四层如何配合，一次讲透。</p>
+  <div class="hero-meta"><span>⏱ 约 12 分钟读完</span><span>适合：Agent 架构 / 产品 / 算法</span><span>贯穿案例：一双跑鞋买三次</span></div>
+  <div class="thesis"><div style="font-size:22px">💡</div><p><b>一句话定义：</b>Memory 的价值不在「存了多少」，在「下一次决策时，省掉了哪次追问、避开了哪个错误」。如果一条记忆从来没改变过任何一次推荐、比价或下单动作，它就不该存在。</p></div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <a href="#why">为什么难</a><a href="#layers">四层架构</a><a href="#life">生命周期</a><a href="#write">怎么写</a><a href="#read">怎么读</a><a href="#forget">怎么忘</a><a href="#journey">跑鞋实战</a><a href="#pitfalls">六个坑</a><a href="#roadmap">落地路线</a>
+</nav>
+
+<section id="why">
+  <h2><span class="no">01</span>为什么购物的 Memory 特别难</h2>
+  <p class="sub">通用聊天记住你喜欢什么语气就够了。购物要记住的东西，直接连着钱、尺码和地址，记错一次的代价完全不同。</p>
+  <div class="grid3">
+    <div class="card"><h4>低频，但每次都很重</h4><p>用户一个月可能只买两三次。没有高频对话帮你慢慢校准偏好，每一次信号都很稀缺，丢一条就少一条。</p></div>
+    <div class="card"><h4>偏好会漂移，还分场景</h4><p>给自己买跑鞋要缓震，给父亲买要防滑；平时控预算，送礼时愿意加钱。同一个人在不同场景下是不同的「画像」，不能压成一张标签表。</p></div>
+    <div class="card"><h4>记错的代价是真金白银</h4><p>记错语气最多尴尬，记错鞋码、地址、过敏原、预算上限，就是退货、投诉，甚至事故。购物 Memory 必须有置信度和校验，不能「模型觉得像就写进去」。</p></div>
+  </div>
+  <table class="compare">
+    <tr><th style="width:22%"></th><th>通用对话 Agent</th><th>购物助手 Agent</th></tr>
+    <tr><td>记忆核心</td><td>语气、话题、身份</td><td>尺码 / 预算 / 品牌偏好 / 地址 / 支付与授权边界</td></tr>
+    <tr><td>时效性</td><td>弱，半年前的话题也能聊</td><td>强：价格、库存、季节、身材变化都会让旧记忆失效</td></tr>
+    <tr><td>可验证性</td><td>很难验证记对没</td><td>能验证：下单、退货、复购就是天然的对错信号</td></tr>
+    <tr><td>隐私敏感度</td><td>中</td><td>高：地址、身材、健康、消费能力，全是敏感字段，要分级</td></tr>
+  </table>
+  <div class="callout blue"><strong>一个判断标准：</strong>如果你的 Memory 设计换到订外卖、订机票场景里一字不改也能用，说明你设计的不是购物 Memory，只是一个通用聊天记忆。购物特有的那部分——交易事实、履约信息、授权边界——恰恰是最值钱也最危险的部分。</div>
+</section>
+
+<section id="layers">
+  <h2><span class="no">02</span>四层架构：别把所有记忆放一个筐里</h2>
+  <p class="sub">借用认知科学的分法，但落到工程上就是四张不同的表、四种不同的生命周期。点每一层看细节。</p>
+
+  <div class="stack" role="tablist" aria-label="四层记忆">
+    <button class="layer-row active" data-layer="0"><span class="layer-badge lb1">L1<br><small style="font-size:10px">WORK</small></span><span><b>工作记忆 Working Memory — 正在办这件事</b><span>当前会话、当前任务的槽位：想买什么、预算报了没、比到第几家。会话结束就清。</span></span></button>
+    <button class="layer-row" data-layer="1"><span class="layer-badge lb2">L2<br><small style="font-size:10px">EPISODIC</small></span><span><b>情景记忆 Episodic Memory — 发生过什么</b><span>一笔笔具体的事实：买过什么、退过什么、为什么退、聊过什么。只追加，不改写。</span></span></button>
+    <button class="layer-row" data-layer="2"><span class="layer-badge lb3">L3<br><small style="font-size:10px">SEMANTIC</small></span><span><b>语义记忆 Semantic Memory — 总结出的结论</b><span>从很多情景里提炼的稳定偏好：42 码、偏好缓震、不买真皮、预算带。购物助手的「用户画像」住在这里。</span></span></button>
+    <button class="layer-row" data-layer="3"><span class="layer-badge lb4">L4<br><small style="font-size:10px">PROCED.</small></span><span><b>程序记忆 Procedural Memory — 怎么做事</b><span>流程与边界：先比价再下单、超过 500 元要确认、生鲜只买当日达。决定 Agent 的做事方式和放权等级。</span></span></button>
+  </div>
+
+  <div class="layer-detail" id="layerDetail"></div>
+
+  <div class="callout good"><strong>四层之间的关系记一句话就行：</strong>L2 是流水账，L3 是从流水账里算出来的结论，L1 是这次要用到的那几条，L4 是用的时候必须守的规矩。很多团队只有 L3（一张画像表），没有 L2——结论错了都不知道错在哪，因为没有原始事实可以追溯、可以重算。</div>
+</section>
+
+<section id="life">
+  <h2><span class="no">03</span>一条记忆的完整生命周期</h2>
+  <p class="sub">点每个阶段，看它具体在做什么、哪里最容易出问题。</p>
+  <div class="flow" id="flowSteps">
+    <button class="flow-step active" data-f="0">1 产生</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="1">2 抽取</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="2">3 校验</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="3">4 写入</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="4">5 检索</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="5">6 使用</button><span class="flow-arrow">→</span>
+    <button class="flow-step" data-f="6">7 更新 / 遗忘</button>
+  </div>
+  <div class="flow-panel" id="flowPanel"></div>
+  <pre><span class="c">// 一条合格的记忆，至少长这样 —— 没有这几个字段，后面全是隐患</span>
+{
+  <span class="k">"id"</span>: <span class="s">"mem_8f3a"</span>,
+  <span class="k">"user_id"</span>: <span class="s">"u_1024"</span>,
+  <span class="k">"layer"</span>: <span class="s">"semantic"</span>,          <span class="c">// 属于哪一层</span>
+  <span class="k">"key"</span>: <span class="s">"shoe_size"</span>, <span class="k">"value"</span>: <span class="s">"42"</span>, <span class="k">"unit"</span>: <span class="s">"EUR"</span>,
+  <span class="k">"source"</span>: <span class="s">"order_2026-08-12"</span>,   <span class="c">// 从哪来的，能追溯</span>
+  <span class="k">"confidence"</span>: 0.92,              <span class="c">// 置信度，不是 0/1</span>
+  <span class="k">"created_at"</span>: <span class="s">"2026-08-12"</span>, <span class="k">"last_verified_at"</span>: <span class="s">"2026-11-02"</span>,
+  <span class="k">"expires_at"</span>: <span class="s">"2027-08-12"</span>,     <span class="c">// 会过期，要复核</span>
+  <span class="k">"sensitivity"</span>: <span class="s">"normal"</span>         <span class="c">// normal / sensitive / never_store</span>
+}</pre>
+</section>
+
+<section id="write">
+  <h2><span class="no">04</span>怎么写：抽取比存储难十倍</h2>
+  <p class="sub">存储是成熟基建，难的是判断「这句话值不值得记、以多大的把握记」。点下面的话，看系统应该怎么抽。</p>
+  <div class="demo">
+    <p class="demo-title">🧪 抽取演示 — 点一句用户原话</p>
+    <p class="small" style="margin:0">注意每条抽取结果里的置信度和处理方式都不一样，这才是设计的关键。</p>
+    <div class="chips" id="extractChips">
+      <button class="chip active" data-e="0">“我穿 42 码，脚有点宽”</button>
+      <button class="chip" data-e="1">“随便看看，不一定买”</button>
+      <button class="chip" data-e="2">“我老婆对花生过敏”</button>
+      <button class="chip" data-e="3">“上次那双鞋磨脚，别再推那个牌子了”</button>
+      <button class="chip" data-e="4">“预算 500 以内吧，超一点也行”</button>
+    </div>
+    <div class="result-box" id="extractResult"></div>
+  </div>
+  <h3>三条抽取纪律</h3>
+  <ul class="tight">
+    <li><strong>显式表达优先于行为推断。</strong>用户亲口说的「我不吃辣」置信度 0.95；从「买过一次辣条」推断「喜欢辣」最多 0.4，而且可能那是给别人买的。两者冲突时，显式表达赢。</li>
+    <li><strong>一次行为只记情景，不下结论。</strong>买过一次某品牌，只进 L2。要升级成 L3 的「偏好品牌」，至少要 2–3 次一致行为，或者一次行为 + 一次显式确认。</li>
+    <li><strong>给别人买的，要隔离。</strong>购物里大量订单是代买、送礼。不问清「给谁买」就写进本人画像，是错误记忆的最大来源。情景记忆里必须有 <span class="mono">for_whom</span> 字段。</li>
+  </ul>
+  <div class="callout warn"><strong>冲突怎么办？</strong>不要覆盖，要并存加权。旧记忆「预算 300 以内」和新表达「这次送人，1000 以内」不是谁对谁错，是场景不同。正确做法：L3 里存的是带场景的偏好——<span class="mono">budget_self: 300 / budget_gift: 1000</span>；实在分不清场景的，新表达降权旧记忆（不删除），等下一次行为来裁决。</div>
+</section>
+
+<section id="read">
+  <h2><span class="no">05</span>怎么读：不是把记忆全塞进 Prompt</h2>
+  <p class="sub">记忆全量注入有三个坏处：烧 Token、稀释注意力、把不相关的旧偏好带进当前决策。正确做法是按需检索、打分排序、只带最相关的几条。</p>
+  <div class="card">
+    <h4 style="margin-bottom:10px">检索打分：一条记忆该不该被想起，看四件事</h4>
+    <p style="font-size:14px;margin:0 0 4px"><strong>相关性</strong> — 和当前意图、品类是否相关（买鞋时想起鞋码，不想起忌口）</p><div class="scorebar"><i style="width:92%"></i></div>
+    <p style="font-size:14px;margin:0 0 4px"><strong>置信度</strong> — 这条记忆本身有多可信</p><div class="scorebar"><i style="width:78%"></i></div>
+    <p style="font-size:14px;margin:0 0 4px"><strong>时效性</strong> — 越近越可信，地址、尺码这类要衰减得慢，价格偏好衰减得快</p><div class="scorebar"><i style="width:64%"></i></div>
+    <p style="font-size:14px;margin:0 0 4px"><strong>重要性</strong> — 记错的代价：过敏、地址、支付边界永远优先于品牌偏好</p><div class="scorebar"><i style="width:88%"></i></div>
+    <p class="small">实用公式：<span class="mono">score = 相关性 × (0.4·置信度 + 0.3·时效 + 0.3·重要性)</span>，取 Top 5–8 条注入。安全类记忆（过敏、授权上限）不参与打分，只要品类相关就强制带上——这类记忆宁可多带，不能漏带。</p>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h4>✅ 该这么注入</h4><p>结构化注入，放在 System Prompt 的固定区，并标注来源和时间：「用户鞋码 42（来自 8 月订单，已复核）」。模型知道这条有多可信，才知道什么时候该问一句确认。</p></div>
+    <div class="card"><h4>❌ 别这么注入</h4><p>把最近 50 条对话原文拼进上下文。那不是记忆，是把总结的活儿甩给模型每次重做——贵、慢，而且每次总结的结果还不一致。</p></div>
+  </div>
+  <h3>Token 预算怎么分（单次决策，参考值）</h3>
+  <table class="compare">
+    <tr><th>部分</th><th>预算占比</th><th>说明</th></tr>
+    <tr><td>L1 工作记忆</td><td>~40%</td><td>当前任务槽位 + 最近几轮对话，必须全带</td></tr>
+    <tr><td>L3 语义记忆</td><td>~25%</td><td>Top 5–8 条偏好与事实，结构化短句</td></tr>
+    <tr><td>L2 情景摘要</td><td>~20%</td><td>相关历史订单的摘要，不是原文</td></tr>
+    <tr><td>L4 程序记忆</td><td>~15%</td><td>授权边界与流程规则，短但不可裁剪</td></tr>
+  </table>
+</section>
+
+<section id="forget">
+  <h2><span class="no">06</span>怎么忘：不会忘的 Memory 是负债</h2>
+  <p class="sub">人的记忆会淡化，系统的不会——除非你专门设计。三年前的尺码、五年前的地址、早就改了的口味，全量保留只会让推荐越来越不准，还攒着合规风险。</p>
+  <div class="grid2">
+    <div class="decay-wrap">
+      <h4 style="margin:0 0 10px;font-size:15px">不同记忆，衰减速度不同</h4>
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="记忆衰减曲线：价格偏好衰减最快，地址尺码最慢">
+        <line x1="30" y1="140" x2="305" y2="140" stroke="var(--line)" stroke-width="1.5"/><line x1="30" y1="140" x2="30" y2="12" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="30" y="160" font-size="10" fill="var(--ink3)">0</text><text x="150" y="160" font-size="10" fill="var(--ink3)">6 个月</text><text x="272" y="160" font-size="10" fill="var(--ink3)">12 个月</text>
+        <text x="4" y="20" font-size="10" fill="var(--ink3)">可信度</text>
+        <path d="M30,28 C110,55 200,115 305,132" fill="none" stroke="#e94e0a" stroke-width="2.5"/>
+        <path d="M30,28 C120,42 220,75 305,98" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <path d="M30,28 C140,34 240,48 305,62" fill="none" stroke="#1a6b4a" stroke-width="2.5"/>
+        <text x="212" y="128" font-size="11" fill="#e94e0a" font-weight="700">价格 / 促销偏好</text>
+        <text x="212" y="92" font-size="11" fill="#1d4ed8" font-weight="700">品牌偏好</text>
+        <text x="212" y="52" font-size="11" fill="#1a6b4a" font-weight="700">尺码 / 地址</text>
+      </svg>
+      <p class="small" style="margin:6px 0 0">衰减不是删除，是置信度随时间下降，低到阈值就触发复核：「你上次填的地址还是这个吗？」问一句，比默默用错强得多。</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">四种遗忘机制，缺一不可</h3>
+      <ul class="tight">
+        <li><strong>TTL 过期：</strong>每类记忆设默认寿命——促销偏好 90 天、季节偏好跨季失效、地址 12 个月复核。</li>
+        <li><strong>衰减降权：</strong>见左图。长期不被验证的记忆，检索排序自然沉底。</li>
+        <li><strong>被新事实覆盖：</strong>用户明确纠正时，旧记忆立即失效，但保留一条「曾记为 X、已纠正」的审计痕迹。</li>
+        <li><strong>用户主动删除：</strong>必须给用户一个能看、能改、能删的记忆管理页。这是合规底线（个保法 / GDPR 的删除权），也是信任设计——敢让用户看的记忆，才是记得住的记忆。</li>
+      </ul>
+      <div class="callout warn" style="margin-bottom:0"><strong>三类东西永远不要进长期记忆：</strong>支付密码与验证码（根本不该经手）、一次性敏感信息（身份证号用完即焚，只留脱敏尾号）、模型自己脑补的推断且无法验证的（比如从消费水平推断收入——既不准，又越界）。</div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <h2><span class="no">07</span>跑一遍：一双跑鞋，三次购买</h2>
+  <p class="sub">抽象讲完，看四层记忆在真实链路里怎么配合。切换三个阶段，看每一步读写了什么。</p>
+  <div class="journey">
+    <button class="j-btn active" data-j="0"><b>第一次 · 8 月</b><span>冷启动，几乎没有记忆</span></button>
+    <button class="j-btn" data-j="1"><b>第二次 · 9 月</b><span>退货事件，记忆纠错</span></button>
+    <button class="j-btn" data-j="2"><b>第三次 · 次年 3 月</b><span>复购，主动服务</span></button>
+  </div>
+  <div class="j-panel" id="jPanel"></div>
+</section>
+
+<section id="data">
+  <h2><span class="no">08</span>存储选型：一层一种存法</h2>
+  <p class="sub">四层记忆的读写模式完全不同，用一套存储硬扛是很多系统慢和乱的根源。</p>
+  <table class="compare">
+    <tr><th>层</th><th>读写模式</th><th>推荐存储</th><th>关键要求</th></tr>
+    <tr><td>L1 工作记忆</td><td>高频读写、会话级</td><td>Redis / 内存状态机</td><td>低延迟；会话结束自动过期</td></tr>
+    <tr><td>L2 情景记忆</td><td>只追加、按时间查</td><td>Postgres / 事件表 + 对象存储存原文</td><td>不可篡改；能按 user / 时间 / 品类检索</td></tr>
+    <tr><td>L3 语义记忆</td><td>低频写、每次决策读</td><td>Postgres 结构化表为主，向量库为辅</td><td>强结构（key-value + 置信度）；向量只负责模糊召回，别当主存</td></tr>
+    <tr><td>L4 程序记忆</td><td>极低频写、每次执行读</td><td>配置中心 / 规则表</td><td>变更要审计；用户改边界要二次确认</td></tr>
+  </table>
+  <div class="callout blue"><strong>关于向量库的位置，说清楚：</strong>向量库适合做 L2 的「模糊回忆」——用户说「上次买的那双磨脚的鞋」，靠语义检索把那笔订单找出来。它不适合当 L3 的主存：偏好是结构化事实（42 码就是 42 码），用向量存等于把精确的事实降级成模糊的相似度，查出来还要再猜一遍。</div>
+</section>
+
+<section id="pitfalls">
+  <h2><span class="no">09</span>六个最常见的坑</h2>
+  <p class="sub">基本都不是技术问题，是设计时少想了一步。</p>
+  <div>
+    <div class="pitfall"><span class="n">坑 1</span><div><strong>向量库万能论。</strong>把所有东西 embedding 一把梭。结果：精确事实查不准、过期记忆删不掉、用户问「你为什么记得我这个」答不上来。向量是检索手段之一，不是记忆本身。</div></div>
+    <div class="pitfall"><span class="n">坑 2</span><div><strong>记太多。</strong>把每句闲聊都抽成记忆，三个月后画像里互相矛盾的偏好有几十条，检索时谁都打不过谁。记忆要有准入门槛：这条未来改变决策的概率有多大？</div></div>
+    <div class="pitfall"><span class="n">坑 3</span><div><strong>没有置信度，全是 0/1。</strong>「亲口说的」和「模型猜的」同等对待，猜错一次就敢拿去下单。所有自动抽取的记忆必须带置信度，低置信度的只能用来「问」，不能用来「定」。</div></div>
+    <div class="pitfall"><span class="n">坑 4</span><div><strong>只写不验。</strong>记忆写进去就再没复核过。正确姿势是把每次交易当验证机会：推荐 42 码、用户没改直接下单，这条记忆的置信度 +0.05、复核时间刷新。</div></div>
+    <div class="pitfall"><span class="n">坑 5</span><div><strong>把记忆当广告画像用。</strong>为转化率优化的标签（易冲动、高客单）和为服务用户优化的记忆（预算上限、不要打扰）目标是冲突的。两套东西混在一张表里，最后一定是前者赢、用户输。物理隔离，权限隔离。</div></div>
+    <div class="pitfall"><span class="n">坑 6</span><div><strong>用户看不见、删不掉。</strong>除了合规风险，还有个实际问题：用户发现助手「记错了还改不了」的那一刻，信任直接归零，而且不会再给第二次纠正机会。</div></div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2><span class="no">10</span>落地路线：别一上来就做四层</h2>
+  <p class="sub">四层是目标形态，不是 MVP。按这个顺序做，每一步都独立有价值。</p>
+  <div class="road">
+    <div class="road-item"><span class="phase">V1 · 2–4 周</span><div><strong>先做 L1 + 显式 L3。</strong>工作记忆把单次任务办利索；长期记忆只存用户亲口说、亲手填的（尺码、地址、预算、忌口），加一个能查看和删除的记忆页。这一步就能消灭「每次都要重问尺码」这个最高频的差评点。</div></div>
+    <div class="road-item"><span class="phase">V2 · 1–2 月</span><div><strong>补 L2 + 自动抽取。</strong>订单、退货、对话统一进情景层；抽取流水线带置信度和冲突处理上线；L3 开始从 L2 自动提炼，但低置信度的要经用户确认才生效。同步上线记忆评测集（见下）。</div></div>
+    <div class="road-item"><span class="phase">V3 · 持续</span><div><strong>补 L4 + 主动服务。</strong>把授权边界和做事流程沉淀成程序记忆，Agent 才敢在你开口前动手（补货提醒、降价通知、到期复购）。没有 L4 的主动服务就是骚扰，有了 L4 才是服务。</div></div>
+  </div>
+  <h3>怎么评测 Memory 好不好</h3>
+  <table class="compare">
+    <tr><th>指标</th><th>怎么测</th><th>健康线（参考）</th></tr>
+    <tr><td>重复提问率</td><td>用户已提供过的信息，又被问一次的比例</td><td>&lt; 5%</td></tr>
+    <tr><td>错误记忆率</td><td>被用户纠正 / 导致退货的记忆 ÷ 被使用的记忆</td><td>&lt; 1%，安全类必须为 0</td></tr>
+    <tr><td>偏好命中率</td><td>用了记忆的推荐，最终成交或被采纳的比例，对照不用记忆的基线</td><td>显著高于基线，否则记忆是负资产</td></tr>
+    <tr><td>记忆覆盖率</td><td>高频决策所需字段（尺码、地址、预算）有有效记忆的用户占比</td><td>随 V2 上线后稳步爬坡，别追 100%</td></tr>
+  </table>
+  <div class="thesis" style="margin-top:20px"><div style="font-size:22px">🎯</div><p><b>最后收一句：</b>Memory 设计的水平，不看你用了多先进的向量库，看三件事——记错了能不能追溯到来源、过期了会不会自己降权、用户想删的时候删不删得掉。这三件做到了，助手才配叫「记得住」；做不到，存得越多，错得越自信。</p></div>
+</section>
+
+<footer>
+  购物助手 Agent 系列 · Memory 专题。与系列其他篇的关系：训练篇决定模型会不会用记忆，工程篇的 Harness 负责记忆的读写通道，数据与评测篇提供记忆的验证信号，产品篇决定哪些记忆可以影响放权等级。<br>
+  文中置信度、TTL、Token 占比均为设计参考值，上线前需按自己的品类和用户量校准。
+  <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)"><a href="../05-shopping-agent-overview/" style="font-size:15px;font-weight:700">下一篇 → 系列总览</a></div>
+</footer>
+</div>
+
+<script>
+var layers=[
+ {title:"L1 工作记忆 — 正在办这件事",desc:"只活在当前会话和当前任务里。装的是任务槽位：买什么、给谁买、预算、已经比过哪几家、用户刚否决了什么。它的任务是让一次多轮对话不失忆、不重复问。",kv:[["存什么","任务意图、已填槽位、本轮候选集、刚被否决的选项"],["不存什么","不做任何跨会话保留；用户随口的闲聊不进槽位"],["生命周期","会话结束或任务完成即清空；超时 30 分钟自动过期"],["存储","Redis / 会话状态机，要求毫秒级读写"],["典型翻车","把 L1 的临时信息（这次送人、预算 1000）直接写进长期画像——下次用户给自己买东西就全错了"]],tags:["意图槽位","候选集","否决记录","比价进度"]},
+ {title:"L2 情景记忆 — 发生过什么",desc:"一笔笔不可改写的事实流水：订单、支付、退货及原因、客服对话、浏览与收藏。它是整个 Memory 系统的地基——所有结论都能回到这里查原始证据。",kv:[["存什么","订单与履约事实、退货原因原文、关键对话片段、for_whom（给谁买）"],["不存什么","不存结论和标签（那是 L3 的事）；支付凭证类信息不存"],["生命周期","长期保留，只追加不修改；纠错靠追加一条更正记录"],["存储","Postgres 事件表 + 对象存储；向量索引做模糊召回"],["典型翻车","退货只记「退了」，不记原因。下次又推同款，用户会觉得你根本没在听"]],tags:["订单事实","退货原因","对话证据","代买标记"]},
+ {title:"L3 语义记忆 — 总结出的结论",desc:"从大量情景里提炼的稳定事实与偏好，也就是常说的用户画像，但必须是可追溯、带置信度的版本。每条结论都能点开看到它是从哪几笔订单、哪句话来的。",kv:[["存什么","尺码、身材、预算带、品牌偏好与雷区、忌口与过敏、常用地址"],["不存什么","一次行为推出的结论；无法验证的推断（收入、职业猜测）"],["生命周期","带 TTL 和衰减；每次被交易验证就刷新置信度"],["存储","结构化表为主存，向量只做辅助召回"],["典型翻车","把 L3 做成一张静态标签表，半年不更新——人身材变了、口味变了，推荐还按老黄历"]],tags:["尺码","预算带","品牌雷区","过敏原","地址"]},
+ {title:"L4 程序记忆 — 怎么做事",desc:"用户教给助手的做事方式和授权边界：下单前要不要确认、多少钱以内可以自己定、喜欢先比价还是直接买口碑款。它直接决定 Agent 的放权等级，是从「工具」变「买手」的关键一层。",kv:[["存什么","确认阈值（如 >500 元先问）、比价习惯、配送偏好、勿扰时段"],["不存什么","系统自己的默认 SOP 不算用户的程序记忆，两者要分开，前者是产品规则，后者是个人授权"],["生命周期","用户显式设定为主，变更需二次确认；行为推断只能提议，不能直接生效"],["存储","规则表 / 配置中心，变更全程审计"],["典型翻车","用行为推断直接放大授权（买过两次就默认免确认下单）——放权只能由用户给，不能由模型自己拿"]],tags:["确认阈值","授权边界","比价习惯","勿扰规则"]}
+];
+var ld=document.getElementById('layerDetail');
+function renderLayer(i){var L=layers[i];ld.innerHTML='<h3>'+L.title+'</h3><p style="margin:0;font-size:14.5px;line-height:1.7">'+L.desc+'</p><dl class="kv">'+L.kv.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl><div>'+L.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>';
+ document.querySelectorAll('.layer-row').forEach(function(b,j){b.classList.toggle('active',j===i)});}
+document.querySelectorAll('.layer-row').forEach(function(b){b.addEventListener('click',function(){renderLayer(+b.dataset.layer)})});
+renderLayer(0);
+
+var flows=[
+ "<strong>产生：</strong>信号无处不在——用户说的话、下的单、退的货、停留久的商品页。但「产生信号」不等于「产生记忆」。这一步只负责把原始事件完整落进 L2 情景层，先存证据，不急着下结论。",
+ "<strong>抽取：</strong>离线或准实时地从原始事件里提炼候选记忆：LLM 抽取 + 规则校验双通道。LLM 负责理解（「脚有点宽」→ 偏好宽楦），规则负责兜底（尺码必须是合法枚举、金额必须在合理区间）。候选记忆一律带置信度出生。",
+ "<strong>校验：</strong>最容易被省掉、也最不能省的一步。和已有记忆比对：冲突吗？是场景不同还是真的变了？敏感吗？该不该存？低置信度 + 高敏感的组合（比如推断出的健康信息）直接拦下，或转人工 / 转用户确认。",
+ "<strong>写入：</strong>按层落库。L3 的每条记忆必须挂上 source 指向 L2 的原始事件；L4 的写入必须有用户显式动作。写入是事务性的——写一半失败，宁可整条不要，不能留半条脏记忆。",
+ "<strong>检索：</strong>每次决策前触发，按当前意图和品类召回候选，再用相关性 × 置信度 × 时效 × 重要性打分排序。安全类记忆走强制通道，不参与打分。",
+ "<strong>使用：</strong>注入 Prompt 时标注来源与可信程度，让模型知道哪条可以拿来直接定、哪条只能拿来问。使用结果要回流：被采纳、被纠正、被忽略，都成为这条记忆的新证据。",
+ "<strong>更新 / 遗忘：</strong>置信度随验证上升、随时间衰减；TTL 到期触发复核；用户纠正立即失效旧值；用户删除则全层清除（含向量索引和备份窗口内的标记删除）。记忆系统没有这一步，就是只进不出的垃圾堆。"
+];
+var fp=document.getElementById('flowPanel');
+function renderFlow(i){fp.innerHTML=flows[i];document.querySelectorAll('.flow-step').forEach(function(b,j){b.classList.toggle('active',j===i)});}
+document.querySelectorAll('.flow-step').forEach(function(b){b.addEventListener('click',function(){renderFlow(+b.dataset.f)})});
+renderFlow(0);
+
+var extracts=[
+ "<strong>抽取结果：</strong>写入 L3 两条 —— <span class='mono'>shoe_size = 42 (EUR)</span>，置信度 <strong>0.95</strong>（显式表达）；<span class='mono'>fit_preference = 宽楦</span>，置信度 <strong>0.8</strong>（「有点宽」是模糊量词，先这么记，下次试穿反馈再校准）。同时 L2 记一条情景：用户在跑鞋咨询中自述尺码。<br><span style='color:var(--ink2)'>处理要点：直接生效，不用再确认——这是用户亲口给的硬事实。</span>",
+ "<strong>抽取结果：</strong><strong>不写入任何长期记忆。</strong>只进 L1 工作记忆：本轮意图强度 = 低（闲逛）。<br><span style='color:var(--ink2)'>处理要点：这类话每天有几十句，全记下来画像就废了。判断标准是——这句话对下一次决策有任何影响吗？没有，就让它随会话一起消失。</span>",
+ "<strong>抽取结果：</strong>写入 L3 —— <span class='mono'>household_allergy: 花生（对象：配偶）</span>，置信度 <strong>0.95</strong>，敏感级 = <strong>高</strong>，重要性 = <strong>最高</strong>。从此所有食品类推荐强制过滤花生及其制品，不参与检索打分、永不衰减，删除只能由用户本人操作。<br><span style='color:var(--ink2)'>处理要点：注意记的是「家庭成员过敏」而不是「用户过敏」，字段对象不能记错；这类记忆宁可误带，不能漏带。</span>",
+ "<strong>抽取结果：</strong>三件事一起发生 —— ① L2 追加情景：某品牌某款磨脚（带订单号）；② L3 新增 <span class='mono'>brand_blocklist += 该品牌（跑鞋品类）</span>，置信度 <strong>0.9</strong>（显式表达 + 有订单佐证）；③ 如果 L3 里已有「偏好该品牌」，触发冲突流程：旧偏好降权至失效，新雷区生效。<br><span style='color:var(--ink2)'>处理要点：「别再推了」是明确指令，必须立即在推荐层生效，而不是等离线抽取慢慢跑。</span>",
+ "<strong>抽取结果：</strong>写入 L1：本轮 <span class='mono'>budget = 500，弹性上限 ≈ 600</span>；<strong>暂不写入 L3</strong>。只有当多次购物都落在相近区间，才提炼成 L3 的 <span class='mono'>budget_band</span>。<br><span style='color:var(--ink2)'>处理要点：「超一点也行」说明预算是软约束。把它记成硬上限 500，下次 520 的好货被过滤掉，就是记忆在帮倒忙。预算类记忆要存区间和弹性，不要存一个点。</span>"
+];
+var er=document.getElementById('extractResult');
+function renderExtract(i){er.innerHTML=extracts[i];document.querySelectorAll('#extractChips .chip').forEach(function(b,j){b.classList.toggle('active',j===i)});}
+document.querySelectorAll('#extractChips .chip').forEach(function(b){b.addEventListener('click',function(){renderExtract(+b.dataset.e)})});
+renderExtract(0);
+
+var journeys=[
+ "<h3 style='margin-top:0'>第一次 · 8 月：冷启动</h3><p class='small' style='margin:0'>用户说：想买双跑鞋，预算 600，平时跑 5 公里。</p><ul><li><strong>读：</strong>L3 几乎是空的，只读到 L4 的系统默认规则（超过 500 元下单前确认）。助手老老实实追问了尺码和脚型——冷启动期多问是对的，别装熟。</li><li><strong>写 L2：</strong>完整记录这次咨询与最终订单（A 品牌缓震款，42 码）。</li><li><strong>写 L3：</strong>用户亲口说的 42 码、宽脚（置信度 0.95 / 0.8）；「预算 600」只进 L1，不进长期——一次预算说明不了什么。</li><li><strong>效果：</strong>这一单和普通导购没区别。Memory 的价值不在第一次，在于第一次的账记全了。</li></ul>",
+ "<h3 style='margin-top:0'>第二次 · 9 月：退货纠错</h3><p class='small' style='margin:0'>用户退了那双 A 品牌，原因：鞋头挤脚。来买第二双。</p><ul><li><strong>读：</strong>检索到 L3 的「宽脚 0.8」和 L2 的退货记录。这次不用再问尺码，直接按 42 码 + 宽楦款筛。</li><li><strong>写 L2：</strong>追加退货事件，原因原文「鞋头挤脚」完整保留。</li><li><strong>更新 L3：</strong>「宽脚」被真实退货验证，置信度 0.8 → <strong>0.97</strong>；新增雷区：A 品牌跑鞋楦型（只限跑鞋品类，不扩大到该品牌全部产品）；B 品牌宽楦款下单成功，成为正向证据。</li><li><strong>效果：</strong>少问了两个问题，避开了一个已知的坑。这就是「多对一步」。</li></ul>",
+ "<h3 style='margin-top:0'>第三次 · 次年 3 月：复购与主动服务</h3><p class='small' style='margin:0'>B 品牌那双已跑约 500 公里（结合两次订单间隔与用户跑量估算），新款上市且降价。</p><ul><li><strong>读：</strong>L3 给出完整画像（42 码 / 宽楦 / B 品牌正向 / 预算带 500–700 已由三次行为提炼成立）；L4 给出边界：用户设过「降价超过 15% 可以提醒我，勿扰时段 22:00 后」。</li><li><strong>动作：</strong>在非勿扰时段推一条提醒：同款新一代、宽楦、42 码有货、降价 18%，并附上「还是老尺码，不用再选」。用户两步下单。</li><li><strong>写：</strong>本次采纳回流，预算带和品牌偏好置信度再 +；提醒被采纳，L4 的这条提醒规则保留（若连续 3 次被忽略，规则自动提议关闭）。</li><li><strong>效果：</strong>从「用户找助手买鞋」变成「助手在对的时机把对的鞋送到面前」——这一步跨不过去，Agent 就只是个搜索框。</li></ul>"
+];
+var jp=document.getElementById('jPanel');
+function renderJourney(i){jp.innerHTML=journeys[i];document.querySelectorAll('.j-btn').forEach(function(b,j){b.classList.toggle('active',j===i)});}
+document.querySelectorAll('.j-btn').forEach(function(b){b.addEventListener('click',function(){renderJourney(+b.dataset.j)})});
+renderJourney(0);
+</script>
+</body>
+</html>
