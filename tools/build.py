@@ -44,7 +44,10 @@ sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.o
 open(os.path.join(R,'sitemap.xml'),'w').write(sm)
 print('ok',len(P),'posts')
 
-# check: every html carries Umami
+# Check analytics on content pages only. Count a moved page at its destination.
 import glob as _g
 for _f in _g.glob(os.path.join(R,'**','*.html'),recursive=True):
-    assert 'data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"' in open(_f,encoding='utf-8').read(), 'Missing Umami: '+_f
+    document = open(_f, encoding="utf-8").read()
+    if '<meta name="robots" content="noindex">' in document and '<meta http-equiv="refresh"' in document:
+        continue
+    assert 'data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"' in document, 'Missing Umami: '+_f
