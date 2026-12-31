@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>2026，写给团队的一封信 | AI 手记 · 05</title>
+<meta name="description" content="2026 年最后一天，写给团队的一封信。">
+<meta name="author" content="Leen Ma">
+<link rel="canonical" href="https://leenlbma.github.io/ai-notes/posts/05-2026-year-end-letter/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026，写给团队的一封信 | AI 手记">
+<meta property="og:description" content="2026 年最后一天，写给团队的一封信。">
+<meta property="og:url" content="https://leenlbma.github.io/ai-notes/posts/05-2026-year-end-letter/">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026，写给团队的一封信 | AI 手记">
+<meta name="twitter:description" content="2026 年最后一天，写给团队的一封信。">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script>
+<style>
+:root{
+  --bg:#0e0e0d;
+  --fg:#e8e6e1;
+  --mute:#8c8a85;
+  --line:#242422;
+  --r:#ff5a5f;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC",Georgia,serif;
+  --sans:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#fbfaf7;
+  --fg:#141414;
+  --mute:#8a8a86;
+  --line:#e2e0da;
+  --r:#c8102e;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:400 17px/2.15 var(--serif);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:inherit}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;background:var(--r);transform-origin:left;transform:scaleX(0)}
+.hero{
+  min-height:86svh;
+  max-width:960px;
+  margin:0 auto;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  padding:32px 28px 40px;
+}
+.meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  font:400 11px/1.6 var(--sans);
+  letter-spacing:.22em;
+  color:var(--mute);
+}
+.meta a{text-decoration:none;transition:color .2s}
+.meta a:hover{color:var(--r)}
+.meta-r{display:flex;align-items:center;gap:18px}
+.theme-btn{
+  background:transparent;
+  border:.5px solid var(--line);
+  color:var(--mute);
+  font:400 11px/1 var(--sans);
+  letter-spacing:.14em;
+  padding:6px 10px;
+  cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.theme-btn:hover{color:var(--fg);border-color:var(--mute)}
+.hero-title{
+  align-self:center;
+  padding:10vh 0 8vh;
+}
+.kicker{
+  font:300 12px/1 var(--sans);
+  letter-spacing:.32em;
+  color:var(--r);
+  margin:0 0 2.4em;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.kicker:after{content:"";width:28px;height:.5px;background:var(--r)}
+h1{
+  margin:0;
+  font-family:var(--sans);
+  font-weight:200;
+  font-size:clamp(34px,7.2vw,72px);
+  line-height:1.35;
+  letter-spacing:.06em;
+  color:var(--fg);
+}
+.hero-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:20px;
+  border-top:.5px solid var(--line);
+  padding-top:18px;
+  font:300 12px/1.8 var(--sans);
+  letter-spacing:.18em;
+  color:var(--mute);
+}
+main{
+  max-width:34em;
+  margin:0 auto;
+  padding:10vh 28px 14vh;
+}
+.letter p{
+  margin:0 0 1.55em;
+  letter-spacing:.025em;
+  overflow-wrap:break-word;
+}
+.sign{
+  margin-top:4.5em;
+  padding-top:2em;
+  border-top:.5px solid var(--line);
+  text-align:right;
+  letter-spacing:.08em;
+  color:var(--fg);
+}
+.sign span{display:block;line-height:2.1}
+.sign span:last-child{font-size:14px;color:var(--mute);letter-spacing:.14em}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.sitenav{
+  max-width:34em;
+  margin:0 auto;
+  padding:40px 28px 64px;
+  border-top:.5px solid var(--line);
+  font:13px/2 var(--sans);
+  color:var(--mute);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px 24px;
+}
+.sitenav a{color:var(--fg);text-decoration:none;border-bottom:.5px solid var(--line);transition:color .2s,border-color .2s}
+.sitenav a:hover{color:var(--r);border-color:var(--r)}
+@media(min-width:900px){
+  body{font-size:18px;line-height:2.2}
+  .hero{padding:48px 56px 48px}
+  main{padding:12vh 28px 16vh}
+}
+@media(max-width:520px){
+  body{font-size:16.5px;line-height:2.05}
+  .hero{min-height:78svh;padding:22px 22px 28px}
+  .hero-title{padding:7vh 0 6vh}
+  h1{font-size:32px;line-height:1.42;letter-spacing:.04em}
+  main{padding:7vh 22px 11vh}
+  .sitenav{padding:32px 22px 52px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"><i></i></div>
+<header class="hero">
+  <div class="meta">
+    <a href="../../">← AI 手记</a>
+    <div class="meta-r">
+      <span>05</span>
+      <button class="theme-btn" type="button" aria-label="切换深浅色">浅色</button>
+    </div>
+  </div>
+  <div class="hero-title">
+    <p class="kicker">AI 手记 · 05</p>
+    <h1>2026，写给团队的一封信</h1>
+  </div>
+  <div class="hero-foot">
+    <span>马达</span>
+    <time datetime="2026-12-31">2026.12.31</time>
+  </div>
+</header>
+<main>
+  <article class="letter">
+<p class="rv">各位同学，今天是 2026 年的最后一天。</p>
+<p class="rv">刚才在想，这段文字从哪里写起。翻了翻我们过去两年做过的事情，突然觉得挺有意思的。</p>
+<p class="rv">两年前，我们中的很多人还在做交易，研究跨境、履约、开放平台、电子凭证。谁能想到，今天我们会坐在一起讨论模型训练、强化学习、视频生成，会自己训练大模型，做出全公司都在用的 Agent 产品，甚至有了自己的学术论文和国际设计大奖。</p>
+<p class="rv">如果两年前有人告诉我这些，我大概也会觉得他有点过于乐观了。但我们真的做到了。</p>
+<p class="rv">这一年，我最骄傲的事情，是看到了大家身上发生的变化。</p>
+<p class="rv">还记得我们一起做目仔日记、开 AI 夜校的时候，从线性代数学到模型训练，一群工作了很多年的老同学，重新坐下来当学生。</p>
+<p class="rv">还记得那场不允许自己手写代码的黑马，后来我们有了 OnePoint。</p>
+<p class="rv">还有那次全员主播挑战，六支队伍跑去直播带货。一群平时坐在电脑前研究直播间的人，终于自己站到了镜头前。</p>
+<p class="rv">现在想想，我们这支团队还挺有意思的。总有人愿意折腾，总有人对新鲜事物充满好奇，也总有人愿意陪着另外一个人，把一个听起来有些不靠谱的想法做出来。</p>
+<p class="rv">我很喜欢这样的我们。</p>
+<p class="rv">我很清楚，在台上讲一句「我们要转型做 AI」，只需要几秒钟。但落到每一个具体的人身上，意味着什么。</p>
+<p class="rv">意味着你可能要暂时放下自己过去几年积累的优势，重新学习一门陌生的技术，接受一段时间的生疏，甚至重新建立对自己的信心。</p>
+<p class="rv">尤其是在手里的工作依然要交付，外面的世界又每天都在变化的时候。</p>
+<p class="rv">这件事，真的挺难的。</p>
+<p class="rv">谢谢那些愿意重新出发的老同学，也谢谢这一年加入我们的新伙伴。谢谢你们带来了新的知识、经验和视角，也谢谢大家愿意毫无保留地分享，让身边的人和自己一起成长。</p>
+<p class="rv">这一年，我们一起把天目、TieAgent、千岛、LangBridge 一点点做了起来。我们的模型开始服务越来越多的业务，我们生成的内容被越来越多的消费者看到，我们做的产品开始改变很多人的工作方式。</p>
+<p class="rv">一个用户觉得理所当然的流畅，背后可能是我们无数次的实验、调优和重构。一条十几秒的视频，背后有产品、设计、美术、算法、工程、数据和标注同学对每一个细节的反复推敲。</p>
+<p class="rv">那些藏在每一毫秒背后的思考、巧思和坚持，或许永远不会被用户察觉。而这份对极致性能近乎偏执的追求，大概就是我们做技术的浪漫吧。</p>
+<p class="rv">还有很多工作，做得越好，越不容易被人注意到。一次没有发生的故障，一个被提前发现的问题，一批被反复校验的数据，一笔被省下来的算力成本。</p>
+<p class="rv">这些工作，我都想在今天认真地说一句，谢谢。</p>
+<p class="rv">2026 年，大家辛苦了。</p>
+<p class="rv">我也想借今天这个机会，给自己做一点反思。</p>
+<p class="rv">我知道自己对新事物的热情，有时候会变成大家的压力。我想做的事情很多，对结果的要求也很高，有些时候走得太快，未必充分考虑到了每个人的感受。</p>
+<p class="rv">有些事情，我们本可以少走一些弯路。有些压力，本应该由我来承担。有些取舍，我应该更早做出决定。</p>
+<p class="rv">谢谢大家这一年的信任、理解和包容。</p>
+<p class="rv">这一年对我个人而言，也有一些很深的感触。让我比以往更加珍惜时间，更加珍惜人与人之间的缘分，也更加明白，能够和一群自己欣赏、信任的人，一起做一些彼此都相信的事情，是一件多么幸运的事。</p>
+<p class="rv">聊聊 2027 吧。</p>
+<p class="rv">坦白说，我对明年依然充满了期待。</p>
+<p class="rv">做了十几年的互联网，这两年是我少有的、能够重新找回刚入行时那种兴奋感的日子。</p>
+<p class="rv">一个新的模型发布，一种新的技术出现，一个昨天还觉得遥不可及的想法，今天晚上就可以打开电脑，亲手把它做出来。</p>
+<p class="rv">我们很幸运，职业生涯中能够遇到这样一次技术变革。更幸运的是，我们有机会亲身参与其中。</p>
+<p class="rv">明年，我有几个愿望。</p>
+<p class="rv">希望我们能做出几款真正让人喜欢、甚至离不开的产品。</p>
+<p class="rv">我希望有一天，一个普通商家拿着手机拍几张商品照片，就能做出过去需要一整个专业团队才能完成的内容。</p>
+<p class="rv">一个消费者面对琳琅满目的商品，能够拥有一个真正懂他、值得他信任的购物助手。</p>
+<p class="rv">一个普通的业务同学，也能拥有一支属于自己的 AI 团队，把那些曾经耗费大量时间和精力的工作放心地交给它们。</p>
+<p class="rv">我希望有越来越多的人，因为我们做的事情，生活和工作变得容易了一点。</p>
+<p class="rv">希望我们有勇气，去做一些别人还没做过的事情。</p>
+<p class="rv">我们有自己的模型、数据、工程体系，有丰富的业务场景，也有一群横跨不同专业、足够优秀的伙伴。这样的组合，其实很难得。</p>
+<p class="rv">我希望明年我们能多一些自己的判断，多一些原创的东西。敢于提出一个好问题，敢于挑战一个已经被广泛接受的答案，也敢于为一个真正相信的方向投入足够的耐心。</p>
+<p class="rv">或许有一天，行业里的人聊起某项技术、某种产品形态的时候，会说，这件事最早是快手电商那群人做出来的。我挺期待那一天的。</p>
+<p class="rv">更希望，一年之后，我们每个人都成为了更好的自己。</p>
+<p class="rv">AI 正在重新定义很多职业的边界。未来，一个人能够创造的价值，可能远远超出今天的想象。</p>
+<p class="rv">我希望在这支团队里，大家有机会去探索自己的可能性。工程师可以做产品，产品经理可以写代码，设计师可以创造完整的应用，算法同学可以深入经营和业务。每个人都可以沿着自己的兴趣和热爱，再往前走一步。</p>
+<p class="rv">我也希望自己能够做得更好。少一些不必要的消耗，多给大家一些完整思考和创造的时间。更及时地做出取舍，更坚定地支持那些值得长期投入的事情。</p>
+<p class="rv">最后，想说几句和工作无关的话。</p>
+<p class="rv">这一年，大家都很忙。</p>
+<p class="rv">但我希望大家记得，人生还有很多值得认真对待的事情。</p>
+<p class="rv">去陪陪父母，和喜欢的人吃饭，去一个一直想去的地方，读几本闲书，跑跑步，晒晒太阳。也可以什么都不做，心安理得地浪费一个下午。</p>
+<p class="rv">有些事情，真的不用等到忙完以后。</p>
+<p class="rv">我希望很多年以后，当我们再回忆起 2026 年，除了记得那一年 AI 发展得有多快，我们做出了多少了不起的东西，还会记得身边那群可爱的人，记得一起争论、一起犯傻、一起为某个小小的突破而兴奋的日子。</p>
+<p class="rv">然后笑着说一句，那时候，跟这帮人一起做事情，真挺开心的。</p>
+<p class="rv">谢谢大家，让我在职业生涯的第十六个年头，依然对技术充满好奇，对创造充满热情，对未来充满想象。</p>
+<p class="rv">很高兴，能和你们一起经历这个时代。</p>
+<p class="rv">2027 年，愿我们依然有仰望星空的好奇心，也有把想象变成现实的本事。</p>
+<p class="rv">愿我们做出一些值得骄傲的作品，也过上自己喜欢的生活。</p>
+<p class="rv">新年快乐，祝大家和家人健康、平安、自由、尽兴。</p>
+<div class="sign rv">
+<span>马达 </span>
+<span>2026 年 12 月 31 日</span>
+</div>
+  </article>
+</main>
+<nav class="sitenav">
+  <a href="../../">← AI 手记 · 全部文章</a>
+  <span>上一篇：<a href="../04-cairn-agent-control/">04 · 造山的人</a></span>
+  <span style="width:100%">© Leen Ma · <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> · <a href="https://github.com/leenlbma/ai-notes">GitHub</a></span>
+</nav>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(navigator.webdriver||/[?&]all/.test(location.search))document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+const bar=document.querySelector('.prog i');
+function upd(){const h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,Math.max(0,scrollY/m)):0)+')'}
+addEventListener('scroll',upd,{passive:true});upd();
+const root=document.documentElement,btn=document.querySelector('.theme-btn');
+const saved=localStorage.getItem('ai-notes-theme');
+if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved);
+function syncBtn(){btn.textContent=root.getAttribute('data-theme')==='light'?'深色':'浅色'}
+syncBtn();
+btn.addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',next);localStorage.setItem('ai-notes-theme',next);syncBtn()});
+</script>
+</body>
+</html>

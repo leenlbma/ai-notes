@@ -12,6 +12,7 @@ AI 手记：技术让事情变快，我想让它们仍然有意义。
 | 02 | [我理解的“AI 时代虚无主义”](https://leenlbma.github.io/ai-notes/posts/02-ai-nihilism/) | — | 2026-10 |
 | 03 | [在囚徒困境里，种一座花园](https://leenlbma.github.io/ai-notes/posts/03-garden-vs-track/) | — | 2026-10 |
 | 04 | [造山的人](https://leenlbma.github.io/ai-notes/posts/04-cairn-agent-control/) | — | 2026-11-03 |
+| 05 | [2026，写给团队的一封信](https://leenlbma.github.io/ai-notes/posts/05-2026-year-end-letter/) | — | 2026-12-31 |
 
 ## 目录结构
 
