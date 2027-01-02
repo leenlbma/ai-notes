@@ -2,6 +2,8 @@
 """Regenerate series homes (/ and /en/), llms.txt and sitemap.xml from posts.json.
 Optional helper: outputs are plain static files committed to the repo. Run: python3 tools/build.py"""
 import json,html,os
+from html.parser import HTMLParser
+from pathlib import Path
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=json.load(open(os.path.join(R,'posts.json'),encoding='utf-8'));S=d['series'];B=S['base'];P=list(reversed(d['posts']))
 import hashlib
@@ -22,7 +24,12 @@ def page(lang):
 <title>{title}</title><meta name="description" content="{html.escape(s['tagline'])}"><link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="zh-CN" href="{B}"><link rel="alternate" hreflang="en" href="{B}en/"><link rel="alternate" hreflang="x-default" href="{B}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(s['tagline'])}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{'zh_CN' if zh else 'en_US'}">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{html.escape(s['tagline'])}">
+<meta property="og:site_name" content="{html.escape(s['name'])}">
+<meta property="og:image" content="{B}share/{'index' if zh else 'en'}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{html.escape(s['tagline'])}">
+<link rel="icon" href="/ai-notes/icon.svg" type="image/svg+xml">
 <meta name="author" content="{S['author']}"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><link rel="stylesheet" href="{pre}assets/home.css?v={V}"><script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script></head>
 <body><header class="wrap"><div class="top"><span>{s['name']} · {S['author']}</span><span class="lang">{sw}</span></div>
 <h1>{s['name']}</h1><div class="x" aria-hidden="true"></div><p class="tag">{html.escape(s['tagline'])}</p><p class="intro">{html.escape(s['intro'])}</p>
@@ -42,12 +49,38 @@ open(os.path.join(R,'llms.txt'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
 urls=[B,B+'en/']+[u for p in P for u in ([f"{B}posts/{p['slug']}/"]+([f"{B}posts/{p['slug']}/en/"] if 'en' in p else []))]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n'
 open(os.path.join(R,'sitemap.xml'),'w').write(sm)
-print('ok',len(P),'posts')
+# Check every published page, including unlisted posts. Templates have no image file yet.
+class ShareImages(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
 
-# Check analytics on content pages only. Count a moved page at its destination.
-import glob as _g
-for _f in _g.glob(os.path.join(R,'**','*.html'),recursive=True):
-    document = open(_f, encoding="utf-8").read()
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'meta' and attrs.get('property') == 'og:image':
+            self.images.append(attrs.get('content'))
+
+root = Path(R)
+for url in urls:
+    if not (root / url.removeprefix(B) / 'index.html').is_file():
+        raise ValueError('Missing page: ' + url)
+
+for file in root.rglob('*.html'):
+    document = file.read_text(encoding='utf-8')
     if '<meta name="robots" content="noindex">' in document and '<meta http-equiv="refresh"' in document:
         continue
-    assert 'data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"' in document, 'Missing Umami: '+_f
+    if document.count('data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"') != 1:
+        raise ValueError(f'Expected one Umami script: {file}')
+    route = file.relative_to(root).parent
+    template = route.is_relative_to('templates/post')
+    if template:
+        route = Path('posts/{{SLUG}}') / route.relative_to('templates/post')
+    slug = '-'.join(route.parts) or 'index'
+    image = f'share/{slug}.jpg'
+    tags = ShareImages()
+    tags.feed(document.partition('</head>')[0])
+    if tags.images != [B + image]:
+        raise ValueError(f'{file}: expected one og:image pointing to {B}{image}')
+    if not template and not (root / image).is_file():
+        raise ValueError(f'{file}: missing {image}')
+print('ok',len(P),'posts')

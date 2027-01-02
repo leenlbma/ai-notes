@@ -31,7 +31,7 @@ tools/build.py                从 posts.json 重新生成首页、llms.txt、sit
 1. 复制模板：`cp -r templates/post posts/02-<英文-slug>`。
 2. 替换 `{{...}}` 占位符（`{{SLUG}}` 填 `02-<英文-slug>`，`{{NO}}` 填 `02`），写入正文；有英文版就填 `en/index.html`，没有就删掉 `en/` 和语言切换。
 3. 在 `posts.json` 的 `posts` 数组末尾追加一条（no、slug、date、zh/en 的 title 与 summary）。
-4. 运行 `python3 tools/build.py`，更新首页、`llms.txt`、`sitemap.xml`。
+4. 为每个语言版本准备 1200 × 630 的分享图。中文图放在 `share/posts-02-<英文-slug>.jpg`，英文图在扩展名前加 `-en`。运行 `python3 tools/build.py` 更新首页、`llms.txt`、`sitemap.xml`，脚本会检查每页的分享图地址和文件。
 5. 本地用浏览器打开检查（手机宽度 390px、深色与浅色），然后 `git add -A && git commit && git push`，GitHub Pages 约 1 分钟后生效。
 
 无需构建工具也能发布：第 4 步只是便利脚本，也可手工编辑首页和 llms.txt。
